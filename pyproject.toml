@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "market-bot"
+version = "0.1.0"
+description = "Offline, animated Raspberry Pi marketing study companion"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+pi = [
+  "Adafruit-Blinka>=8,<9",
+  "adafruit-circuitpython-pca9685>=3,<4",
+  "adafruit-circuitpython-ssd1306>=2,<3",
+  "gpiod>=2.2.2,<3; sys_platform == 'linux'",
+  "vosk==0.3.45",
+  "cffi>=1.17,<3",
+]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+market-bot = "market_bot.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]

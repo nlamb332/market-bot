@@ -1,0 +1,59 @@
+import json
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from market_bot.config import AudioConfig, RobotConfig, ServoConfig, load_config
+
+
+def test_repository_example_loads():
+    path = Path(__file__).resolve().parents[1] / "config/robot.example.json"
+    config = load_config(path)
+    assert [s.channel for s in config.servos.values()] == [0, 1, 2]
+    assert config.wake_phrase == "Hello Market Bot"
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"channel": True},
+        {"channel": 16},
+        {"min_us": 2500, "max_us": 500},
+        {"neutral": 170},
+        {"min_angle": float("nan")},
+        {"inverted": "false"},
+    ],
+)
+def test_servo_configuration_rejects_bad_values(changes):
+    with pytest.raises(ValueError):
+        replace(ServoConfig(0), **changes)
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"wake_angle": 170},
+        {"wake_phrase": "!!!"},
+        {"wake_aliases": ("!!!",)},
+        {"oled_addresses": (0x3C, 0x3C)},
+        {"question_timeout": float("inf")},
+    ],
+)
+def test_robot_configuration_rejects_bad_values(changes):
+    with pytest.raises(ValueError):
+        replace(RobotConfig(), **changes)
+
+
+def test_duplicate_channels_and_invalid_audio_rejected():
+    with pytest.raises(ValueError):
+        RobotConfig(servos={k: ServoConfig(0) for k in ("head", "left_arm", "right_arm")})
+    with pytest.raises(ValueError):
+        AudioConfig(capture_channels=1, microphone_channel=1)
+
+
+def test_unknown_keys_rejected_instead_of_silently_ignored(tmp_path):
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps({"wake_prhase": "hello"}))
+    with pytest.raises(ValueError, match="Invalid robot configuration"):
+        load_config(path)

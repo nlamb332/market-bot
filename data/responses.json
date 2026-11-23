@@ -1,0 +1,38 @@
+{
+  "content_note": "Editable original example lessons, not a transcription of Noah's course notes.",
+  "identity_triggers": ["who are you", "what is your name", "what's your name"],
+  "identity_response": "I'm Market Bot, your marketing study companion. I turn marketing topics into bite-sized lessons.",
+  "fallback_response": "I didn't catch a topic I know. Try positioning, segmentation, targeting, branding, pricing, or marketing mix.",
+  "categories": [
+    {"id": "positioning", "triggers": ["positioning", "positioning statement", "value proposition"], "responses": [
+      "Positioning describes how you want a target customer to think about your offering relative to alternatives. Start with the customer, their need, and the difference you can credibly deliver.",
+      "A positioning statement is a decision tool. Identify the target customer, the category you compete in, the benefit you promise, and the evidence supporting that promise.",
+      "A strong value proposition connects a specific customer need to a meaningful benefit. A long list of features alone does not explain why someone should choose you."
+    ]},
+    {"id": "segmentation", "triggers": ["segmentation", "customer segments", "market segments"], "responses": [
+      "Segmentation divides a market into groups with meaningfully different needs or behavior. Useful segments help you make different product, pricing, or communication decisions.",
+      "Demographics can describe a segment, but they do not always explain buying behavior. Consider needs, use occasions, constraints, and the benefits customers seek.",
+      "A practical segment should be identifiable and reachable. A group is less useful if you cannot recognize its members or serve them differently."
+    ]},
+    {"id": "targeting", "triggers": ["targeting", "target market", "target customer"], "responses": [
+      "Targeting means choosing which customer segments to serve. Compare each segment's needs and attractiveness with your ability to create and deliver value.",
+      "Choosing a target also means accepting tradeoffs. Trying to appeal equally to everyone can weaken the relevance of your product and message.",
+      "An attractive market is not automatically the right target. Consider competition, access to customers, and whether your capabilities offer an advantage."
+    ]},
+    {"id": "branding", "triggers": ["branding", "brand equity", "brand identity"], "responses": [
+      "A brand helps customers recognize an offering and form expectations about it. Consistent experiences can make that promise more credible over time.",
+      "Brand equity comes from what a brand means to customers and how that meaning changes their choices. Awareness alone does not guarantee preference.",
+      "Brand identity is what an organization intends to communicate. Brand perceptions depend on what customers actually experience and remember."
+    ]},
+    {"id": "pricing", "triggers": ["pricing", "price strategy", "willingness to pay"], "responses": [
+      "Pricing affects both the value you capture and the signal you send. Consider customer value, alternatives, costs, and the context of the purchase.",
+      "Willingness to pay can differ across customers and use cases. Understanding those differences can help you design packages rather than offering one undifferentiated price.",
+      "A discount can increase sales volume while reducing margin. Evaluate the contribution from incremental purchases and whether customers would have bought at the original price."
+    ]},
+    {"id": "marketing_mix", "triggers": ["marketing mix", "four ps", "4 ps", "four p s"], "responses": [
+      "The marketing mix connects product, price, place, and promotion. These choices should reinforce the same target customer and positioning.",
+      "Promotion cannot fix every problem. If the product, price, or distribution does not fit the customer, more communication may amplify the mismatch.",
+      "Distribution is part of the customer experience. Where and how people buy can change convenience, trust, service expectations, and the economics of your offering."
+    ]}
+  ]
+}

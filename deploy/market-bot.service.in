@@ -1,0 +1,23 @@
+[Unit]
+Description=Offline Market Bot
+After=sound.target alsa-restore.service
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=@USER@
+SupplementaryGroups=audio i2c gpio
+WorkingDirectory=@ROOT@
+ExecStart=@ROOT@/.venv/bin/python -u -m market_bot --startup-once-per-boot
+Environment=PYTHONUNBUFFERED=1
+RuntimeDirectory=market-bot
+RuntimeDirectoryPreserve=yes
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillMode=control-group
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
