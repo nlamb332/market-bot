@@ -232,7 +232,7 @@ class Speech:
                 health_check()
                 if cancelled.wait(0.05):
                     return
-            if process.returncode:
+            if process.returncode and not cancelled.is_set():
                 raise RuntimeError(f"Speaker playback failed with exit code {process.returncode}")
         finally:
             stop_process(process)

@@ -4,7 +4,7 @@ This record distinguishes software validation from physical robot validation.
 
 ## Results from implementation session, 2026-11-23
 
-- Local Windows / Python 3.13: **47 tests passed**.
+- Local Windows / Python 3.13.2: **48 tests passed**.
 - Ruff lint and formatting checks: **passed**.
 - Python compilation of source and utility scripts: **passed**.
 - Simulation device preflight: **passed**.

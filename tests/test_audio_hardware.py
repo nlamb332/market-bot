@@ -1,5 +1,6 @@
 import array
 import sys
+import threading
 from types import SimpleNamespace
 
 import pytest
@@ -79,3 +80,13 @@ def test_shutdown_attempts_other_channels_after_a_release_error():
     hardware.i2c = SimpleNamespace(deinit=lambda: released.append("bus"))
     hardware.close()
     assert released == [0, 1, 2, "pca", "bus"]
+
+
+def test_service_stop_during_playback_is_not_reported_as_speaker_failure(monkeypatch):
+    cancelled = threading.Event()
+    cancelled.set()
+    process = SimpleNamespace(poll=lambda: -15, returncode=-15, stdout=None, stderr=None)
+    monkeypatch.setattr(audio.subprocess, "Popen", lambda *a, **k: process)
+    speech = object.__new__(audio.Speech)
+    speech.card = "seeed2micvoicec"
+    speech.play("cached.wav", cancelled, lambda: None)

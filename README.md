@@ -157,7 +157,7 @@ ruff check .
 ruff format --check .
 ```
 
-Simulation uses text input and prints the spoken answer; it does not access GPIO, ALSA, a microphone, or a speech model. The final command above opens an interactive text loop requiring the wake phrase. Animation trajectories still run against a simulated backend. On restricted Windows environments, use a writable existing parent for pytest's `--basetemp` option.
+Simulation uses text input and prints the spoken answer; it does not access GPIO, ALSA, a microphone, or a speech model. The simulation command without `--text` opens an interactive text loop requiring the wake phrase. Animation trajectories still run against a simulated backend. On restricted Windows environments, use a writable existing parent for pytest's `--basetemp` option.
 
 CI checks Python 3.11/3.13, tests, formatting, simulation preflight, and Vosk import on Linux x86_64. Pi ARM64 package compatibility, microphone accuracy, actual joint travel, and physical smoothness require on-device validation.
 
