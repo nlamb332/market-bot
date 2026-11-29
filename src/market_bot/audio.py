@@ -12,6 +12,7 @@ import threading
 import time
 from pathlib import Path
 
+from .speech_timing import analyze_wav, estimated_timeline
 from .tts import SpeechCache
 
 LOG = logging.getLogger(__name__)
@@ -193,15 +194,32 @@ class Speech:
         )
         self.cache = SpeechCache(config, cache_dir, project_root or Path(cache_dir).parents[1])
         self.cache.validate()
+        self._timelines = {}
 
     def prepare(self, text):
         return self.cache.prepare(text)
 
-    def play(self, prepared, cancelled, health_check):
+    def timeline(self, prepared):
+        path = Path(prepared)
+        stat = path.stat()
+        signature = (stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino)
+        cached = self._timelines.get(path)
+        if cached is None or cached[0] != signature:
+            result = analyze_wav(path)
+            self._timelines[path] = (signature, result)
+            return result
+        return cached[1]
+
+    def play(self, prepared, cancelled, health_check, on_start=None):
+        if cancelled.is_set():
+            return
         process = subprocess.Popen(
             ["aplay", "-q", "-D", f"plughw:CARD={self.card},DEV=0", str(prepared)]
         )
         try:
+            # Process creation approximates audio onset; it is not an ALSA hardware timestamp.
+            if on_start is not None:
+                on_start(time.monotonic())
             while process.poll() is None:
                 health_check()
                 if cancelled.wait(0.05):
@@ -216,8 +234,15 @@ class SimSpeech:
     def prepare(self, text):
         return text
 
-    def play(self, prepared, cancelled, health_check):
+    def timeline(self, prepared):
+        return estimated_timeline(prepared)
+
+    def play(self, prepared, cancelled, health_check, on_start=None):
+        if cancelled.is_set():
+            return
         print(f"MARKET BOT: {prepared}", flush=True)
-        deadline = time.monotonic() + min(5, max(1.5, len(prepared.split()) / 3))
+        deadline = time.monotonic() + self.timeline(prepared).duration
+        if on_start is not None:
+            on_start(time.monotonic())
         while time.monotonic() < deadline and not cancelled.wait(0.05):
             health_check()

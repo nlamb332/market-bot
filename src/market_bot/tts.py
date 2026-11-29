@@ -33,7 +33,23 @@ def spoken_text(text):
 def valid_wav(path):
     try:
         with wave.open(str(path), "rb") as wav:
-            return wav.getnframes() > 0 and wav.getsampwidth() == 2 and wav.getnchannels() == 1
+            frames = wav.getnframes()
+            if (
+                frames <= 0
+                or wav.getsampwidth() != 2
+                or wav.getnchannels() != 1
+                or wav.getcomptype() != "NONE"
+            ):
+                return False
+            frame_size = wav.getsampwidth() * wav.getnchannels()
+            remaining = frames
+            while remaining:
+                count = min(remaining, 32768)
+                data = wav.readframes(count)
+                if len(data) != count * frame_size:
+                    return False
+                remaining -= count
+            return True
     except (OSError, EOFError, wave.Error):
         return False
 

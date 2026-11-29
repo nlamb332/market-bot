@@ -70,6 +70,19 @@ def ensure_voice(path):
         os.replace(config, config_path)
 
 
+def precache_phrases(bank):
+    """Return every distinct spoken response, including the rendered usage guide."""
+    return list(
+        dict.fromkeys(
+            [
+                bank.identity,
+                bank.fallback,
+                *[text for _, _, answers in bank.categories for text in answers],
+            ]
+        )
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-cache", action="store_true", help="Install settings/model only")
@@ -83,16 +96,8 @@ def main():
         model = Path(config.audio.piper_model)
         ensure_voice(model if model.is_absolute() else ROOT / model)
     if not args.skip_cache:
-        bank = ResponseBank.load(ROOT / "data/responses.json")
-        phrases = list(
-            dict.fromkeys(
-                [
-                    bank.identity,
-                    bank.fallback,
-                    *[t for _, _, answers in bank.categories for t in answers],
-                ]
-            )
-        )
+        bank = ResponseBank.load(ROOT / "data/responses.json", wake_phrase=config.wake_phrase)
+        phrases = precache_phrases(bank)
         cache = SpeechCache(config.audio, ROOT / ".cache/speech", ROOT)
         for index, text in enumerate(phrases, 1):
             print(f"Preparing speech {index}/{len(phrases)}...", flush=True)

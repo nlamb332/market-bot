@@ -23,6 +23,8 @@ class ServoConfig:
     neutral: float = 90
     inverted: bool = False
     talk_amplitude: float = 14
+    max_speed: float = 100
+    max_acceleration: float = 600
 
     def __post_init__(self):
         if type(self.channel) is not int or not 0 <= self.channel <= 15:
@@ -39,6 +41,8 @@ class ServoConfig:
         ):
             raise ValueError("Neutral must lie within ordered servo soft limits")
         finite(self.talk_amplitude, "talk_amplitude", 0, 45)
+        finite(self.max_speed, "max_speed", 1, 360)
+        finite(self.max_acceleration, "max_acceleration", 1, 3000)
         if type(self.inverted) is not bool:
             raise ValueError("inverted must be true or false")
 

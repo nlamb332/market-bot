@@ -8,10 +8,29 @@
   },
   "identity_triggers": [
     "who are you",
+    "what are you",
+    "who is market bot",
+    "what is market bot",
+    "what do you do",
+    "what can you do",
+    "what can you teach me",
+    "how can you help me",
+    "how do you work",
+    "how do i use you",
+    "how do i use market bot",
+    "tell me about yourself",
+    "introduce yourself",
+    "help",
+    "what topics do you know",
+    "what categories do you have",
+    "list your categories",
+    "list the categories",
+    "what can i ask you",
     "what is your name",
-    "what's your name"
+    "what's your name",
+    "whats your name"
   ],
-  "identity_response": "I'm Market Bot, your marketing study companion. I turn marketing topics into bite-sized lessons.",
+  "identity_response": "I'm Market Bot, your marketing study companion. I share short lessons from Noah's marketing class. To get started, say {wake_phrase}, wait for my arm gesture, then ask about a topic. For example, say: tell me about positioning. You can also say my wake phrase and your question together. {categories} I share one lesson at a time. To hear another, say my wake phrase and ask again.",
   "fallback_response": "I didn't catch a topic I know. Try strategy, positioning, growth, pricing, branding, or customer experience.",
   "lessons": [
     {
@@ -494,6 +513,7 @@
     {
       "id": "marketing",
       "triggers": [
+        "marketing",
         "marketing basics",
         "marketing fundamentals",
         "what is marketing",
@@ -536,6 +556,7 @@
     {
       "id": "value",
       "triggers": [
+        "value",
         "customer value",
         "perceived value",
         "value creation",

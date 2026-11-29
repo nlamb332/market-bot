@@ -43,7 +43,7 @@ class Response:
 
 
 class ResponseBank:
-    def __init__(self, data, rng=None, history_path=None):
+    def __init__(self, data, rng=None, history_path=None, wake_phrase="Hello Market Bot"):
         if not isinstance(data, dict):
             raise ValueError("Response data must be an object")
         self.rng = rng if rng is not None else random.Random()
@@ -117,6 +117,19 @@ class ResponseBank:
         for identifier, lesson in self.lessons.items():
             if unknown := set(lesson["keys"]) - ids:
                 raise ValueError(f"{identifier} refers to unknown buckets: {sorted(unknown)}")
+        # Keep the spoken guide in sync with editable buckets and the configured wake phrase.
+        names = [identifier.replace("_", " ") for identifier, _, _ in self.categories]
+        groups = [", ".join(names[start : start + 5]) for start in range(0, len(names), 5)]
+        categories_text = (
+            ". ".join(
+                ("My topics are " if index == 0 else "You can also ask about ") + group
+                for index, group in enumerate(groups)
+            )
+            + "."
+        )
+        self.identity = self.identity.replace("{wake_phrase}", wake_phrase).replace(
+            "{categories}", categories_text
+        )
         self._load_history()
 
     @staticmethod
@@ -135,8 +148,10 @@ class ResponseBank:
         return phrases
 
     @classmethod
-    def load(cls, path, rng=None, history_path=None):
-        return cls(json.loads(Path(path).read_text(encoding="utf-8")), rng, history_path)
+    def load(cls, path, rng=None, history_path=None, wake_phrase="Hello Market Bot"):
+        return cls(
+            json.loads(Path(path).read_text(encoding="utf-8")), rng, history_path, wake_phrase
+        )
 
     def _load_history(self):
         if self.history_path is None or not self.history_path.exists():
@@ -211,9 +226,29 @@ class ResponseBank:
 
     def choose(self, text):
         text = normalize(text)
-        if any(contains(text, trigger) for trigger in self.identity_triggers):
+        if any(
+            text == trigger if trigger == "help" else contains(text, trigger)
+            for trigger in self.identity_triggers
+        ):
             return Response("identity", None, self.identity)
-        matches = [c for c in self.categories if any(contains(text, t) for t in c[1])]
+        # A short alias inside a longer topic is not a second topic: "price strategy"
+        # means pricing. Separate mentions ("pricing and strategy") still both count.
+        padded = " " + text + " "
+        hits = [
+            (category, match.start(), match.start() + len(trigger))
+            for category in self.categories
+            for trigger in category[1]
+            for match in re.finditer(r"(?<= )" + re.escape(trigger) + r"(?= )", padded)
+        ]
+        owners = {
+            category[0]
+            for category, start, end in hits
+            if not any(
+                other_start <= start and end <= other_end and other_end - other_start > end - start
+                for _, other_start, other_end in hits
+            )
+        }
+        matches = [category for category in self.categories if category[0] in owners]
         if not matches:
             return Response("fallback", None, self.fallback)
         identifier, _, responses = self.rng.choice(matches)

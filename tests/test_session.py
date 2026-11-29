@@ -18,6 +18,13 @@ class FakeAnimation:
     def set_mode(self, mode):
         self.events.append(mode)
 
+    def set_speech(self, prepared):
+        self.events.append("speech cues")
+
+    def start_talking(self, timeline, started):
+        self.events.append("playback clock")
+        self.events.append("talking")
+
     def wait(self, cancelled):
         return not cancelled.is_set()
 
@@ -79,11 +86,20 @@ def exercise(
         if cancelled_during_playback:
             stop.set()
 
+    def timeline(prepared):
+        events.append("timeline")
+        return object()
+
+    def play_with_start(prepared, stop, check, on_start=None):
+        if on_start is not None:
+            on_start(0.0)
+        play(prepared, stop, check)
+
     bank = SimpleNamespace(
         choose=lambda text: Response("category", "positioning", text),
         mark_spoken=lambda response: events.append("recorded spoken"),
     )
-    speech = SimpleNamespace(prepare=prepare, play=play)
+    speech = SimpleNamespace(prepare=prepare, timeline=timeline, play=play_with_start)
     try:
         session(config, bank, animation, speech, recognition, cancelled, once=True)
     finally:
@@ -94,9 +110,15 @@ def exercise(
 def test_one_question_and_animation_spans_playback():
     events = exercise()
     assert events.count("wake") == events.count("play") == 1
-    assert events.index("talking") < events.index("play") < events.index("settle")
+    assert events.index("thinking") < events.index("prepare")
+    assert events.index("prepare") < events.index("speech cues") < events.index("talking")
+    assert events.index("speech cues") < events.index("playback clock")
+    assert events.index("talking") < events.index("play") < len(events) - 1
+    assert events.index("play") < events.index("settle", events.index("play"))
     assert events.count("capture enabled") == 2
-    assert events.index("play") < events.index("recorded spoken") < events.index("settle")
+    assert events.index("listening") < events.index("thinking")
+    assert events.index("play") < events.index("recorded spoken")
+    assert events.index("recorded spoken") < events.index("settle", events.index("play"))
 
 
 def test_wake_and_question_in_same_utterance_does_not_relisten():
@@ -108,6 +130,11 @@ def test_wake_and_question_in_same_utterance_does_not_relisten():
 def test_silence_and_cancel_do_not_speak():
     assert "play" not in exercise(question=None)
     assert "play" not in exercise(cancelled_during_wake=True)
+
+
+def test_question_timeout_returns_animation_to_idle_even_when_once():
+    events = exercise(question=None)
+    assert events[-2:] == ["idle", "capture paused"]
 
 
 def test_playback_error_propagates_for_service_recovery():

@@ -18,6 +18,7 @@ REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
 DEFAULT_TRIGGERS = {
     "marketing": [
+        "marketing",
         "marketing basics",
         "marketing fundamentals",
         "what is marketing",
@@ -28,7 +29,7 @@ DEFAULT_TRIGGERS = {
     "strategy": ["strategy", "strategic", "strategic planning", "marketing plan"],
     "goals": ["goals", "goal", "goal setting", "objectives", "objective", "issue tree"],
     "growth": ["growth", "penetration", "usage", "market size", "TAM", "SOM"],
-    "value": ["customer value", "perceived value", "value creation", "jobs to be done"],
+    "value": ["value", "customer value", "perceived value", "value creation", "jobs to be done"],
     "segmentation": ["segmentation", "segment", "segments", "customer segments", "market segments"],
     "targeting": ["targeting", "target market", "target customer", "core target"],
     "positioning": [

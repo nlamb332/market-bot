@@ -15,6 +15,12 @@ def ease(u):
     return (u - ramp / 2) / (1 - ramp)
 
 
+def _minimum_jerk(u):
+    """Quintic easing with zero velocity and acceleration at both ends."""
+    u = max(0.0, min(1.0, u))
+    return u**3 * (10 + u * (-15 + 6 * u))
+
+
 def neutral(config):
     return {name: spec.neutral for name, spec in config.servos.items()}
 
@@ -37,11 +43,25 @@ def wake_pose(config, elapsed):
     pose = neutral(config)
     if elapsed < 0:
         return pose
-    fraction = ease(elapsed / 0.4) if elapsed < 0.4 else 1.0
-    if elapsed > 0.8:
-        fraction = 1 - ease((elapsed - 0.8) / 0.4)
-    for name in ("left_arm", "right_arm"):
-        pose[name] += (config.wake_angle - pose[name]) * fraction
+    for name, delay in (("left_arm", 0.0), ("right_arm", 0.12)):
+        local = elapsed - delay
+        if local < 0:
+            fraction = 0
+        elif local < 0.35:
+            fraction = ease(local / 0.35)
+        elif local < 0.72:
+            fraction = 1
+        elif local < 1.08:
+            fraction = 1 - ease((local - 0.72) / 0.36)
+        else:
+            fraction = 0
+        pose[name] = config.servos[name].clamp(
+            pose[name] + (config.wake_angle - pose[name]) * fraction
+        )
+    head = config.servos["head"]
+    pose["head"] = head.clamp(
+        head.neutral + min(2.0, head.talk_amplitude) * math.sin(math.pi * min(1, elapsed / 1.2))
+    )
     return pose
 
 
@@ -49,6 +69,10 @@ def wake_pose(config, elapsed):
 class Eye:
     opening: float = 1.0
     gaze: float = 0.0
+    gaze_y: float = 0.0
+    width: float = 1.0
+    upper_lid: float = 0.0
+    lower_lid: float = 0.0
 
 
 def blink_opening(elapsed, start, duration=0.36):
@@ -71,38 +95,82 @@ def startup_eye(elapsed):
 
 
 class TalkingMotion:
-    """Pick spaced targets; interpolate between them, never randomize each frame."""
+    """Sparse gestures scheduled inside speech phrases, with stable rest between them."""
 
-    def __init__(self, config, rng=None):
+    def __init__(self, config, rng=None, timeline=None, initial_pose=None):
         self.config = config
         self.rng = rng if rng is not None else random.Random()
-        self.tracks = {}
-        for name, value in neutral(config).items():
-            self.tracks[name] = [value, value, 0.0, 0.0, self.rng.uniform(0.1, 0.5)]
+        self.timeline = timeline
+        self.rest = neutral(config)
+        # A fallback timeline preserves useful standalone simulation behavior.
+        if timeline is None:
+            phrases = ((0.5, 20.0),)
+        else:
+            phrases = timeline.phrases
+        self.events = []
+        available_until = -math.inf
+        for start, end in phrases:
+            span = max(0.0, end - start)
+            if span < 0.85:
+                continue
+            # Reserve phrase margins and avoid overlap so every gesture returns cleanly.
+            duration = self.rng.uniform(0.68, 0.92)
+            low = max(start + 0.12, available_until + 0.12)
+            high = end - duration - 0.12
+            if high < low:
+                continue
+            event_start = self.rng.uniform(low, high)
+            kind = self.rng.choices(("head", "left", "right", "both"), (4, 3, 3, 1))[0]
+            self.events.append((event_start, event_start + duration, kind))
+            available_until = event_start + duration
+        self.events.sort()
+        self._targets = {}
+        for start, end, kind in self.events:
+            names = {
+                "head": ("head",),
+                "left": ("left_arm",),
+                "right": ("right_arm",),
+                "both": ("left_arm", "right_arm"),
+            }[kind]
+            for name in names:
+                self._targets[(start, end, name)] = (
+                    self.config.servos[name].talk_amplitude * self.rng.uniform(0.55, 0.9),
+                    self.rng.choice((-1, 1)),
+                )
         self.next_blink = self.rng.uniform(1.2, 2.8)
         self.blink_started = -10.0
 
     def frame(self, elapsed):
-        pose = {}
-        for name, track in self.tracks.items():
-            origin, target, started, duration, due = track
-            current = (
-                target
-                if duration == 0
-                else origin + (target - origin) * ease((elapsed - started) / duration)
-            )
-            if elapsed >= due:
+        pose = dict(self.rest)
+        active = None
+        # Gestures move out and return within each selected speech interval.
+        for start, end, kind in self.events:
+            if start <= elapsed <= end:
+                active = (start, end, kind)
+                break
+        if active:
+            start, end, kind = active
+            duration = end - start
+            out = min(0.28, duration * 0.34)
+            back = min(0.3, duration * 0.34)
+            local = elapsed - start
+            if local < out:
+                shape = _minimum_jerk(local / out)
+            elif local > duration - back:
+                shape = 1 - _minimum_jerk((local - duration + back) / back)
+            else:
+                shape = 1.0
+            names = {
+                "head": ("head",),
+                "left": ("left_arm",),
+                "right": ("right_arm",),
+                "both": ("left_arm", "right_arm"),
+            }[kind]
+            for name in names:
                 spec = self.config.servos[name]
-                amplitude = self.rng.uniform(0.4, 1.0) * spec.talk_amplitude
-                # Alternate sides to avoid a long run of nearly identical targets.
-                direction = -1 if target > spec.neutral else 1
-                target = spec.clamp(spec.neutral + direction * amplitude)
-                duration = max(0.3, abs(target - current) / self.rng.uniform(45, 75))
-                pause = (
-                    self.rng.uniform(0.35, 0.9) if name == "head" else self.rng.uniform(0.9, 1.8)
-                )
-                self.tracks[name] = [current, target, elapsed, duration, elapsed + duration + pause]
-            pose[name] = self.config.servos[name].clamp(current)
+                key = (start, end, name)
+                amp, sign = self._targets[key]
+                pose[name] = spec.clamp(self.rest[name] + sign * amp * shape)
         if elapsed >= self.next_blink:
             self.blink_started = elapsed
             self.next_blink = elapsed + self.rng.uniform(2.0, 4.5)
@@ -110,15 +178,91 @@ class TalkingMotion:
         return pose, Eye(blink_opening(elapsed, self.blink_started), gaze)
 
 
+class ListeningMotion:
+    """Quiet attentive pose with occasional restrained, held head shifts."""
+
+    def __init__(self, config, rng=None, initial_pose=None):
+        self.config = config
+        self.rng = rng if rng is not None else random.Random()
+        self.rest = neutral(config)
+        self.shifts = []
+        at = self.rng.uniform(2.0, 4.0)
+        while at < 30:
+            out = self.rng.uniform(0.35, 0.55)
+            hold = self.rng.uniform(1.5, 3.0)
+            back = self.rng.uniform(0.4, 0.6)
+            self.shifts.append(
+                (
+                    at,
+                    at + out,
+                    at + out + hold,
+                    at + out + hold + back,
+                    self.rng.choice((-1, 1)) * self.rng.uniform(0.45, 1),
+                )
+            )
+            at += self.rng.uniform(5.0, 9.0)
+
+    def frame(self, elapsed):
+        pose = dict(self.rest)
+        head = self.config.servos["head"]
+        for start, reached, release, end, direction in self.shifts:
+            if start <= elapsed <= end:
+                if elapsed < reached:
+                    fraction = _minimum_jerk((elapsed - start) / (reached - start))
+                elif elapsed <= release:
+                    fraction = 1.0
+                else:
+                    fraction = 1 - _minimum_jerk((elapsed - release) / (end - release))
+                pose["head"] = head.clamp(
+                    self.rest["head"] + direction * min(4.0, head.talk_amplitude) * fraction
+                )
+                break
+        gaze = max(-1, min(1, (pose["head"] - head.neutral) / 30))
+        return pose, Eye(gaze=gaze)
+
+
 def render_eye(eye, width=128, height=32):
-    """SSD1306 horizontal-addressed, page-packed raster; no external font files."""
+    """Rasterize an expressive, clipped oval eye into SSD1306 page-packed bytes."""
+    if width <= 0 or height <= 0 or height % 8:
+        raise ValueError("eye raster dimensions must be positive and height divisible by 8")
     raster = bytearray(width * height // 8)
-    cx = width / 2 + max(-1, min(1, eye.gaze)) * 12
-    cy, ry, rx = (height - 1) / 2, max(1, 12 * eye.opening), 28
+
+    def normalized(value, low, high, default):
+        try:
+            value = float(value)
+        except (TypeError, ValueError):
+            return default
+        if not math.isfinite(value):
+            return default
+        return max(low, min(high, value))
+
+    opening = normalized(eye.opening, 0.0, 1.0, 1.0)
+    if opening == 0.0:
+        return bytes(raster)
+    gaze_x = normalized(eye.gaze, -1.0, 1.0, 0.0)
+    gaze_y = normalized(eye.gaze_y, -1.0, 1.0, 0.0)
+    eye_width = normalized(eye.width, 0.5, 1.5, 1.0)
+    upper_lid = normalized(eye.upper_lid, 0.0, 1.0, 0.0)
+    lower_lid = normalized(eye.lower_lid, 0.0, 1.0, 0.0)
+    rx = min(width * 0.48, 28 * eye_width)
+    # Keep the eye's oval outline stable while the lids cover its aperture.
+    ry = min(height * 0.48, 12.0)
+    cx = width / 2 + gaze_x * min(12, max(0, width / 2 - rx))
+    cy = (height - 1) / 2 + gaze_y * min(3, max(0, height / 4))
     for y in range(height):
         v = (y - cy) / ry
         if abs(v) <= 1:
             half = rx * math.sqrt(max(0, 1 - v * v))
             for x in range(max(0, math.ceil(cx - half)), min(width, math.floor(cx + half) + 1)):
+                # Curved lid edges follow the oval, giving expression without
+                # changing the underlying eye outline into a flat rectangle.
+                horizontal = (x - cx) / rx
+                curve = math.sqrt(max(0.0, 1 - horizontal * horizontal))
+                upper_coverage = 1 - opening * (1 - upper_lid)
+                lower_coverage = 1 - opening * (1 - lower_lid)
+                upper_edge = cy - ry * curve * (1 - upper_coverage)
+                lower_edge = cy + ry * curve * (1 - lower_coverage)
+                if y < upper_edge or y > lower_edge:
+                    continue
                 raster[x + width * (y // 8)] |= 1 << (y % 8)
     return bytes(raster)

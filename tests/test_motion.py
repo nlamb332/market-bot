@@ -6,6 +6,7 @@ import pytest
 from market_bot.config import RobotConfig, ServoConfig
 from market_bot.motion import (
     Eye,
+    ListeningMotion,
     TalkingMotion,
     ease,
     neutral,
@@ -35,17 +36,22 @@ def test_startup_is_two_parallel_windows_and_neutral_at_boundaries():
 
 def test_wake_pose_reaches_both_arms_at_120_and_returns():
     config = RobotConfig()
-    for t in (0.4, 0.6, 0.8):
-        pose = wake_pose(config, t)
-        assert pose == {"head": 90, "left_arm": 120, "right_arm": 120}
+    assert wake_pose(config, 0.05)["left_arm"] > 90
+    assert wake_pose(config, 0.05)["right_arm"] == 90
+    assert wake_pose(config, 0.55)["left_arm"] == wake_pose(config, 0.55)["right_arm"] == 120
     assert wake_pose(config, 1.2) == neutral(config)
 
 
 def test_talking_varies_all_joints_and_eyes_within_configured_limits():
     config = RobotConfig()
-    motion = TalkingMotion(config, random.Random(20))
+    timeline = type(
+        "SpeechTimeline",
+        (),
+        {"duration": 12.0, "phrases": tuple((i * 2, i * 2 + 1.8) for i in range(6))},
+    )()
+    motion = TalkingMotion(config, random.Random(20), timeline=timeline)
     poses, openings = [], []
-    for frame in range(1500):
+    for frame in range(400):
         pose, eye = motion.frame(frame / 50)
         poses.append(pose)
         openings.append(eye.opening)
@@ -55,11 +61,52 @@ def test_talking_varies_all_joints_and_eyes_within_configured_limits():
             assert abs(value - spec.neutral) <= spec.talk_amplitude + 1e-8
     assert min(openings) == 0
     assert max(openings) == 1
-    for name in config.servos:
-        assert max(p[name] for p in poses) - min(p[name] for p in poses) > 5
+    assert any(
+        max(p[name] for p in poses) - min(p[name] for p in poses) > 0 for name in config.servos
+    )
     # Changes remain bounded; targets are not randomly jumped on every frame.
     for a, b in zip(poses, poses[1:], strict=False):
         assert max(abs(a[name] - b[name]) for name in config.servos) < 3
+    # Seeded variety emerges over a set of conversational timelines, with no forced cycle.
+    moved = set()
+    for seed in range(20):
+        candidate = TalkingMotion(config, random.Random(seed), timeline=timeline)
+        for t in (i / 50 for i in range(600)):
+            pose, _ = candidate.frame(t)
+            moved.update(
+                name for name in config.servos if pose[name] != config.servos[name].neutral
+            )
+    assert moved == set(config.servos)
+
+
+def test_talking_respects_phrase_pauses_and_silent_timeline():
+    config = RobotConfig()
+    silent = type("SpeechTimeline", (), {"duration": 3.0, "phrases": ()})()
+    motion = TalkingMotion(config, random.Random(4), timeline=silent)
+    assert all(motion.frame(t)[0] == neutral(config) for t in (0, 0.5, 1, 2.9, 9))
+    timeline = type("SpeechTimeline", (), {"duration": 4.0, "phrases": ((1.0, 1.7),)})()
+    motion = TalkingMotion(config, random.Random(4), timeline=timeline)
+    rest = neutral(config)
+    assert motion.frame(0.8)[0] == rest
+    assert motion.frame(2.0)[0] == rest
+    assert motion.frame(3.9)[0] == rest
+
+
+def test_listening_keeps_arms_quiet_and_is_reproducible():
+    config = RobotConfig()
+    a = ListeningMotion(config, random.Random(3))
+    b = ListeningMotion(config, random.Random(3))
+    for t in (0, 1, 3, 3.3, 4, 10):
+        pose, _ = a.frame(t)
+        assert pose == b.frame(t)[0]
+        assert pose["left_arm"] == pose["right_arm"] == 90
+        assert abs(pose["head"] - 90) <= 4
+    _, reached, release, _, _ = a.shifts[0]
+    held = [a.frame(t)[0]["head"] for t in (reached + 0.1, (reached + release) / 2, release - 0.1)]
+    assert len(set(held)) == 1
+    shifted_start = {"head": 105, "left_arm": 115, "right_arm": 115}
+    from_shift = ListeningMotion(config, random.Random(2), initial_pose=shifted_start)
+    assert from_shift.frame(0)[0] == neutral(config)
 
 
 def test_eye_raster_closing_and_gaze_need_no_font_file():

@@ -17,6 +17,10 @@ class PiHardware:
         self._pending = None
         self._active = None
         self._last_frame = None
+        # A shadow is advanced only after every transaction for a frame has
+        # completed. If a write fails, the old shadow makes the next attempt
+        # resend every byte that might have reached the panel.
+        self._sent_frames = {}
 
     def open(self):
         import adafruit_ssd1306
@@ -64,8 +68,67 @@ class PiHardware:
     def eyes(self, eye):
         frame = render_eye(eye)
         if frame != self._last_frame:
-            self._pending = frame
             self._last_frame = frame
+            if self._active is not None and frame == self._active[0]:
+                # The newest requested frame is already in flight. Cancel any
+                # older queued frame (including a frame that would revert it).
+                self._pending = None
+            elif self._active is None and self._is_sent(frame):
+                self._pending = None
+            else:
+                # Keep only the newest request while a snapshot is being sent.
+                self._pending = frame
+
+    def _is_sent(self, frame):
+        return bool(self.displays) and all(
+            self._sent_frames.get(address) == frame for address, _ in self.displays
+        )
+
+    @staticmethod
+    def _frame_chunks(frame, shadow):
+        """Yield page-local dirty spans, merging at most two clean bytes."""
+        for page in range(4):
+            base = page * 128
+            changed = [
+                col
+                for col in range(128)
+                if shadow is None or frame[base + col] != shadow[base + col]
+            ]
+            spans = []
+            for col in changed:
+                if spans and col - spans[-1][1] <= 3:
+                    spans[-1][1] = col
+                else:
+                    spans.append([col, col])
+            for start, end in spans:
+                # A data transaction is limited to 32 bytes. Each chunk gets
+                # its own exact horizontal-addressing window.
+                for chunk_start in range(start, end + 1, 32):
+                    chunk_end = min(chunk_start + 31, end)
+                    yield page, chunk_start, chunk_end
+
+    def _frame_operations(self, frame):
+        # Group equal page/column chunks across displays, then alternate their
+        # command and data writes so one panel never gets a whole frame ahead.
+        per_display = [
+            set(self._frame_chunks(frame, self._sent_frames.get(address)))
+            for address, _ in self.displays
+        ]
+        keys = sorted(set().union(*per_display))
+        operations = []
+        for key in keys:
+            page, start, end = key
+            participants = [
+                self.displays[i][0] for i, chunks in enumerate(per_display) if key in chunks
+            ]
+            if not participants:
+                continue
+            command = bytes((0, 0x20, 0, 0x21, start, end, 0x22, page, page))
+            data = b"\x40" + frame[page * 128 + start : page * 128 + end + 1]
+            # Window setup for both addresses, followed by both data writes.
+            operations.extend((address, command) for address in participants)
+            operations.extend((address, data) for address in participants)
+        return operations
 
     def _write(self, address, payload):
         if not self.i2c.try_lock():
@@ -80,26 +143,24 @@ class PiHardware:
         if self._active is None:
             if self._pending is None:
                 return False
-            self._active = [self._pending, 0, -1]
+            frame = self._pending
             self._pending = None
-        frame, index, offset = self._active
-        address = self.displays[index][0]
-        if offset == -1:
-            # Horizontal addressing, columns 0..127, pages 0..3.
-            self._write(address, bytes((0, 0x20, 0, 0x21, 0, 127, 0x22, 0, 3)))
-            self._active[2] = 0
+            operations = self._frame_operations(frame)
+            if not operations:
+                for address, _ in self.displays:
+                    self._sent_frames[address] = frame
+                return self.pump()
+            self._active = [frame, operations, 0]
+        frame, operations, index = self._active
+        address, payload = operations[index]
+        self._write(address, payload)
+        index += 1
+        if index >= len(operations):
+            for display_address, _ in self.displays:
+                self._sent_frames[display_address] = frame
+            self._active = None
         else:
-            block = frame[offset : offset + 32]
-            self._write(address, b"\x40" + block)
-            offset += len(block)
-            if offset >= len(frame):
-                index += 1
-                if index >= len(self.displays):
-                    self._active = None
-                else:
-                    self._active[1:] = [index, -1]
-            else:
-                self._active[2] = offset
+            self._active[2] = index
         return True
 
     def close(self):

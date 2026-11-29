@@ -13,10 +13,12 @@ LOG = logging.getLogger(__name__)
 QUESTION_PREFIXES = (
     "",
     "tell me about ",
+    "tell me about the ",
     "tell me something about ",
     "teach me about ",
     "give me a lesson about ",
     "explain ",
+    "can you explain ",
     "what is ",
     "what are ",
     "i want to learn about ",
@@ -26,7 +28,16 @@ QUESTION_PREFIXES = (
 def build_grammars(config, topic_phrases):
     """Keep same-utterance wake + question support with a domain-specific language model."""
     topics = {normalize(p) for p in topic_phrases if normalize(p)} | {"who are you"}
-    questions = {prefix + topic for prefix in QUESTION_PREFIXES for topic in topics}
+    # Full questions/commands belong verbatim; don't teach "what is who are you".
+    standalone = {
+        p
+        for p in topics
+        if p.split()[0] in {"who", "what", "how", "introduce", "list", "help"}
+        or p == "tell me about yourself"
+    }
+    questions = standalone | {
+        prefix + topic for prefix in QUESTION_PREFIXES for topic in topics - standalone
+    }
     wakes = {normalize(p) for p in (config.wake_phrase, *config.wake_aliases)}
     combined = wakes | {wake + " " + question for wake in wakes for question in questions}
     return {"wake": sorted(combined) + ["[unk]"], "question": sorted(questions) + ["[unk]"]}

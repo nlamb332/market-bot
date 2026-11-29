@@ -9,6 +9,7 @@ import signal
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from .animation import Animation
@@ -52,9 +53,13 @@ def session(config, bank, animation, speech, recognition, cancelled, once=False,
             question = tail
             if not question:
                 recognition.resume("question")
+                animation.set_mode("listening")
                 state("listening")
                 question = recognition.question(cancelled, animation.check)
                 recognition.pause()
+                animation.set_mode("settle")
+                if not animation.wait(cancelled):
+                    break
             if cancelled.is_set():
                 break
             if question:
@@ -65,13 +70,20 @@ def session(config, bank, animation, speech, recognition, cancelled, once=False,
                     response.category_id,
                     response.lesson_id,
                 )
+                animation.set_mode("thinking")
                 prepared = speech.prepare(response.text)
+                timeline = speech.timeline(prepared)
                 if cancelled.is_set():
                     break
+                animation.set_speech(prepared)
                 state("speaking")
-                animation.set_mode("talking")
                 try:
-                    speech.play(prepared, cancelled, animation.check)
+                    speech.play(
+                        prepared,
+                        cancelled,
+                        animation.check,
+                        on_start=partial(animation.start_talking, timeline),
+                    )
                     if not cancelled.is_set():
                         bank.mark_spoken(response)
                 finally:
@@ -81,6 +93,7 @@ def session(config, bank, animation, speech, recognition, cancelled, once=False,
                 cancelled.wait(config.audio.cooldown_seconds)
             else:
                 LOG.info("Question timed out; returning to wake listening")
+                animation.set_mode("idle")
             if once or text is not None:
                 break
     finally:
@@ -195,7 +208,9 @@ def main(argv=None):
     try:
         config = load_config(config_path)
         history_path = None if args.simulate else ROOT / ".cache/response-history.json"
-        bank = ResponseBank.load(args.responses, random.Random(args.seed), history_path)
+        bank = ResponseBank.load(
+            args.responses, random.Random(args.seed), history_path, config.wake_phrase
+        )
         LOG.info("Loaded %s editable categories", len(bank.categories))
         if not args.simulate:
             ownership = ControllerLock()

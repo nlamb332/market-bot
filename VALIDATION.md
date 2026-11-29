@@ -2,6 +2,27 @@
 
 This record distinguishes software validation from physical robot validation.
 
+## Conversational motor choreography, 2026-11-29
+
+- Replaced independent alternating motor tracks with sparse, nonoverlapping phrase-timed head and arm gestures, quintic out/hold/return segments, and quiet listening head attention. Channels remain head 0 and arms 1/2.
+- Added bounded-chunk WAV phrase analysis with near-silence filtering, a 200 ms quiet-gap boundary, and invalidation of cached timing when the WAV changes. Playback callbacks start motor and eye cue clocks after player launch; audible onset remains approximate.
+- Added persistent per-joint commanded speed/acceleration limits and delayed-frame protection. Startup, wake, and settle completion wait for commanded neutral convergence. A completed old mode cannot signal a newly selected mode, and eye-only deadlines do not advance the motor command state.
+- Integrated with the eye-expression and voice updates present in this workspace, preserving calibrated pulse limits, channel mapping, and 50 Hz PWM. Local configurations inherit optional motion-limit defaults without being overwritten.
+- Local Windows / Python 3.13: **170 tests passed** across the combined workspace, including speech timing, motion limits, mode transitions, cancellation, and session ordering. Ruff lint, formatting checks for motor-owned files, and Python compilation passed. Simulation preflight and a complete strategy response passed.
+- A seeded 30-second, six-phrase trajectory scheduled six gestures. Peak sampled command speeds were approximately 30 degrees/second for the head and 45/51 for the arms, below the configured 100-degree/second ceiling. This is a software trace, not a physical measurement.
+- No real Pi, microphone, speaker, servo shaft motion, audible motor noise, or physical timing was exercised. The restored source workbook matches the repository asset and passes the existing catalog synchronization test. Remote GitHub CI was not run as part of this change.
+
+## Eye expressions and OLED timing, 2026-11-29
+
+- Added persistent, seeded eye behavior for idle, wake acknowledgement, listening, answer preparation, talking, and settling. Mode changes preserve blink timing and ease gaze and eyelid expressions; side glances return to center after a short fixation.
+- Cached mono PCM16 speech provides bounded-memory pause and energy cues, keyed to the playback launch clock. These are acoustic cues, not word or semantic alignment. No microphone audio is saved.
+- Eye targets have independent 20 Hz deadlines while servo targets retain their 50 Hz deadlines. OLED updates send dirty page/column spans in at most 32-byte data chunks and interleave matching transfers across separate display addresses. No bus-speed or wiring change is required.
+- Deterministic software tests cover expression continuity, persistent/full blink closure, gaze bounds and return, independent deadlines, cached WAV cues, conversation ordering, exact emulated OLED contents, changed-region transfers, and pending-frame coalescing/reversion.
+- Text-driven simulated positioning interaction: passed through wake, thinking, playback, settling, and cleanup. Focused integration tests: **33 passed**. Lint, formatting, and whitespace checks: passed.
+- An emulated small gaze change transferred 72 image-data bytes across two displays, versus 1,024 bytes for two full frames. Estimated wire time including commands was 32.4 ms at 100 kHz; this is a calculated example, not measured Pi throughput.
+- The source workbook was restored before publication. The final combined workspace passed **175 tests**, including workbook synchronization; lint, formatting, and whitespace checks also passed.
+- Actual OLED frame rate, blink appearance, paired-eye timing, and Pi 3 workload still require on-device observation. Software deadlines and emulated transfers are not physical performance measurements.
+
 ## Neural voice and domain recognition, 2026-11-29
 
 - Replaced default eSpeak synthesis with Piper 1.8.0 / Lessac medium, sentence pauses, acronym pronunciation, voice-aware cached WAVs, and an upgrade/precache script.

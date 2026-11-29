@@ -124,6 +124,92 @@ def test_recognition_vocabulary_comes_from_live_buckets_without_invented_correct
     assert bank.choose("cynic").kind == "fallback"
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Who are you?",
+        "What are you?",
+        "What do you do?",
+        "What can you do?",
+        "How do I use you?",
+        "How can you help me?",
+        "How do I use Market Bot?",
+        "Tell me about yourself.",
+        "Introduce yourself.",
+        "What topics do you know?",
+        "List your categories.",
+        "What's your name?",
+        "whats your name",
+        "Help!",
+    ],
+)
+def test_introduction_accepts_natural_questions_and_lists_every_live_category(question):
+    bank = ResponseBank.load(DATA, wake_phrase="Hello Study Buddy")
+    response = bank.choose(question)
+    assert response.kind == "identity"
+    assert "Hello Study Buddy" in response.text
+    assert "Hello Market Bot" not in response.text
+    assert "wait for my arm gesture" in response.text
+    assert "ask again" in response.text
+    assert "{" not in response.text
+    for identifier, _, _ in bank.categories:
+        assert identifier.replace("_", " ") in response.text
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("marketing", "marketing"),
+        ("strategy", "strategy"),
+        ("goals", "goals"),
+        ("growth", "growth"),
+        ("value", "value"),
+        ("segmentation", "segmentation"),
+        ("targeting", "targeting"),
+        ("positioning", "positioning"),
+        ("research", "research"),
+        ("marketing math", "marketing_math"),
+        ("pricing", "pricing"),
+        ("branding", "branding"),
+        ("advertising", "advertising"),
+        ("customer experience", "customer_experience"),
+        ("customer lifetime value", "customer_lifetime_value"),
+        ("price strategy", "pricing"),
+        ("value proposition", "positioning"),
+        ("brand identity", "branding"),
+        ("the MADE framework", "positioning"),
+        ("ad plan", "advertising"),
+    ],
+)
+def test_expected_topics_route_consistently_in_question_forms(question, expected):
+    bank = ResponseBank.load(DATA)
+    for prefix in ("", "Tell me about ", "Can you explain "):
+        for _ in range(10):
+            assert bank.choose(prefix + question).category_id == expected
+
+
+def test_all_catalog_aliases_route_to_their_own_bucket():
+    bank = ResponseBank.load(DATA)
+    for identifier, triggers, _ in bank.categories:
+        for trigger in triggers:
+            assert bank.choose("tell me about " + trigger).category_id == identifier
+
+
+def test_short_help_word_does_not_override_topic_question():
+    bank = ResponseBank.load(DATA)
+    assert bank.choose("Help me with pricing").category_id == "pricing"
+
+
+def test_guide_regenerates_after_category_edit_without_changing_stored_template():
+    data = sample()
+    data["identity_response"] = "Say {wake_phrase}. {categories}"
+    bank = ResponseBank(data)
+    assert bank.identity == "Say Hello Market Bot. My topics are a, b."
+    data["categories"].append({"id": "new_topic", "triggers": ["new topic"], "responses": ["New."]})
+    assert "new topic" in ResponseBank(data).identity
+    assert data["identity_response"] == "Say {wake_phrase}. {categories}"
+
+
 class SelectIndex:
     def __init__(self):
         self.index = 0

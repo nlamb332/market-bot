@@ -66,6 +66,16 @@ def test_corrupt_wav_is_regenerated(tmp_path, monkeypatch):
     assert [c[0] for c in calls].count("synthesize") == 2
 
 
+def test_truncated_cached_audio_is_regenerated(tmp_path, monkeypatch):
+    cache, calls = fake_voice(tmp_path, monkeypatch)
+    path = cache.prepare("Test.")
+    path.write_bytes(path.read_bytes()[:-2])
+    assert not valid_wav(path)
+    assert cache.prepare("Test.") == path
+    assert valid_wav(path)
+    assert [c[0] for c in calls].count("synthesize") == 2
+
+
 def test_model_and_delivery_changes_invalidate_old_audio(tmp_path, monkeypatch):
     cache, _ = fake_voice(tmp_path, monkeypatch)
     old = cache.prepare("A lesson.")

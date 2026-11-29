@@ -58,6 +58,24 @@ def test_wake_split_across_adjacent_final_results_is_preserved(monkeypatch):
     assert rec.wait_wake(threading.Event(), lambda: None) == "tell me about positioning"
 
 
+def test_every_wake_alias_split_boundary_preserves_the_following_question(monkeypatch):
+    config = RobotConfig()
+    ticks = iter([value for _ in range(4) for value in (1.0, 1.5)])
+    monkeypatch.setattr("market_bot.recognition.time.monotonic", lambda: next(ticks))
+    for phrase in (config.wake_phrase, *config.wake_aliases):
+        words = phrase.lower().split()
+        for boundary in range(1, len(words)):
+            rec = recognizer()
+            results = iter(
+                [
+                    (" ".join(words[:boundary]), None),
+                    (" ".join(words[boundary:]) + " pricing", None),
+                ]
+            )
+            rec._next = lambda results=results: next(results)
+            assert rec.wait_wake(threading.Event(), lambda: None) == "pricing"
+
+
 def test_old_hello_cannot_wake_later_unrelated_speech(monkeypatch):
     rec = recognizer()
     results = iter(
@@ -76,6 +94,25 @@ def test_domain_grammars_include_wake_with_question_and_unknown_escape():
     assert "tell me about pricing" in grammars["question"]
     assert "[unk]" in grammars["wake"] and "[unk]" in grammars["question"]
     assert "cynic" not in grammars["question"]
+
+
+def test_introductions_and_each_category_have_question_and_combined_wake_coverage():
+    from pathlib import Path
+
+    from market_bot.responses import ResponseBank
+
+    bank = ResponseBank.load(Path(__file__).resolve().parents[1] / "data/responses.json")
+    grammars = build_grammars(RobotConfig(), bank.recognition_phrases())
+    for question in bank.identity_triggers:
+        assert question in grammars["question"]
+        assert "hello market bot " + question in grammars["wake"]
+    assert "tell me about who are you" not in grammars["question"]
+    for identifier, _, _ in bank.categories:
+        question = "tell me about " + identifier.replace("_", " ")
+        assert question in grammars["question"]
+        assert "hello market bought " + question in grammars["wake"]
+        assert "teach me about " + identifier.replace("_", " ") in grammars["question"]
+    assert "tell me about what do you do" not in grammars["question"]
 
 
 def test_native_decoder_receives_domain_grammar_and_switches_phase(tmp_path, monkeypatch):
@@ -110,6 +147,9 @@ def test_native_decoder_receives_domain_grammar_and_switches_phase(tmp_path, mon
     rec = Recognizer(RobotConfig(), tmp_path, topic_phrases=["positioning", "ADPLAN", "ad plan"])
     assert "adplan" not in rec.grammars["question"]
     assert "ad plan" in rec.grammars["question"]
+    assert "tell me about adplan" not in rec.grammars["question"]
+    assert "hello market bot tell me about adplan" not in rec.grammars["wake"]
+    assert "[unk]" in rec.grammars["question"] and "[unk]" in rec.grammars["wake"]
     rec.resume()
     wake_decoder = rec.decoder
     rec.pause()

@@ -95,6 +95,10 @@ If capture is weak, the existing microphone gain controls still apply. `audio.mi
 
 ## Voice and recognition checks
 
+Ask "Hello Market Bot, who are you?", "What do you do?", "How do I use Market Bot?", or "List your categories" after waking it. The introduction explains the arm gesture, how to request another lesson, and all current categories in groups of five. It uses your configured wake phrase. The editable `identity_response` supports `{wake_phrase}` and `{categories}` placeholders, so the spoken guide follows category edits automatically.
+
+Bare "marketing" and "value" are supported. Specific topic phrases take priority over shorter aliases inside them: "price strategy" selects pricing, and "value proposition" selects positioning. Two separately named topics still use the existing random choice between matching buckets.
+
 The default speech engine is **Piper neural TTS**, with an additional 0.20-second pause between sentences. Piper uses its learned pronunciation and prosody; course acronyms such as ADPLAN, CLV, and TAM are expanded only when synthesizing speech. Lesson values in the workbook/JSON retain their wording. The former eSpeak engine remains available explicitly through `audio.tts_engine: "espeak"`; no automatic fallback hides a missing neural voice.
 
 To upgrade an existing installation after updating its source:
@@ -104,6 +108,15 @@ To upgrade an existing installation after updating its source:
 .venv/bin/python scripts/setup_voice.py
 .venv/bin/python scripts/test_voice.py
 ```
+
+Listen to the actual guide and representative lessons without servo or eye movement:
+
+```bash
+.venv/bin/python scripts/test_voice.py --guide
+.venv/bin/python scripts/test_voice.py --lesson LL020 --lesson LL022 --lesson LL027 --lesson LL046
+```
+
+These samples cover a long formula, a list, a question, and acronym delivery. Check phrase emphasis, pauses, intelligibility, and volume on the actual speaker. `scripts/speech_smoke.py` now checks 34 synthetic utterances across all 15 categories, introduction variants, overlapping topics, unsupported questions, and false wake examples. It exports the guide and four lesson WAVs plus a manifest under `.cache/speech-review`; CI uploads them as `voice-review-samples`. Its timing output separates preparation/cache access from offline decoding; neither measures live microphone latency or perceived naturalness. See [the voice review](docs/voice_review.md) for findings and the remaining on-device evaluation.
 
 `setup_voice.py` adds the heard wake alias **"hello market bought"**, downloads the configured Piper voice when needed, and caches all answers. It preserves existing joint settings, microphone selection, and volume, saving the original local configuration under ignored `.cache/robot-before-voice-update.json`. Existing explicitly selected TTS engines are retained. `test_voice.py` plays a cadence sample through the HAT without driving eyes or servos.
 
@@ -206,7 +219,21 @@ CI checks Python 3.11/3.13, tests, formatting, and simulation preflight. A separ
 
 ## Design and data handling
 
+### Motor choreography and tuning
+
+Channel 0 controls the head; channels 1 and 2 control the arms. Talking uses occasional head shifts, single-arm emphasis, and less frequent two-arm gestures. Each gesture moves out, holds briefly, and returns with quintic easing. There is no forced side-to-side alternation. Short speech fragments and silence do not initiate gestures. Listening holds the arms at neutral and adds small, infrequent held head shifts, capped at four commanded degrees.
+
+Before playback, the cached WAV is analyzed offline in bounded chunks to find speech phrases separated by at least 200 ms of quiet. Motor cues begin at the audio player's process launch, after speech preparation. This approximates audible onset; it is not a hardware audio timestamp or alignment to particular words. Simulation estimates its timing from text. No microphone recordings are used for gesture timing.
+
+Every joint retains speed and acceleration state across modes. Per-servo `max_speed` (commanded degrees/second, default 100) and `max_acceleration` (commanded degrees/second squared, default 600) bound target changes; the example configuration includes both. Existing local configurations inherit these defaults without replacing calibrated pulse limits, neutral, amplitude, or inversion. These are upper bounds: gesture trajectories usually move more slowly. Soft travel limits take priority over acceleration if a limit is reached. Startup, wake acknowledgement, and settling finish only after the commanded output is near neutral and nearly stopped; this may extend their nominal choreography duration.
+
+PCA9685 PWM remains at 50 Hz. With the example pulse calibration its target resolution is about 0.59 commanded degrees, so slower movement does not necessarily look smoother on SG90 servos. Start by verifying neutral, direction, and soft limits on the assembled robot. Observe a wake, a question, and several answers; adjust each joint's amplitude and limits to suit its load. Software tests do not establish physical smoothness or actual shaft speed. Stop the service before manual motor tests.
+
 One worker owns I2C, prioritizing 50 Hz servo-target updates and sending OLED frames in small chunks. Speaker playback runs on the main thread while animation continues. Native recognition-model loading overlaps startup. Capture has a bounded queue; pausing/resuming clears it and discards chunks straddling a pause boundary.
+
+The eyes keep their own blink and gaze timing across idle, wake acknowledgement, listening, answer preparation, speech, and settling. Idle includes occasional held glances; listening keeps an attentive, mostly centered expression; answer preparation adds a thoughtful glance. Expressions ease between states, and gaze is independent of the head servo. Cached speech audio supplies pause and energy cues for subtle accents; these cues do not identify words or their meaning. Audio analysis happens before playback, outside the hardware worker, and does not save microphone recordings.
+
+Eye targets have a separate 20 Hz deadline. OLED transfers send changed page/column regions in bounded chunks, alternating matching writes across separately addressed displays. Actual visible frame rate depends on I2C throughput and servo traffic. Both eyes retain identical images, including when they share address 0x3C; no wiring or bus-speed change is required. Verify blink smoothness and paired-eye timing on the Pi before treating the target rate as a hardware measurement.
 
 No raw microphone recordings are saved. Normal logs include states and selected category IDs, not speech transcripts. `--diagnostic-transcripts` is an explicit opt-in to transcript logs. Model weights, caches, local configuration, and recordings are excluded from Git. The fixed model downloader uses the official HTTPS URL, checks archive paths/sizes, and records a download digest; that digest is not independent publisher verification.
 

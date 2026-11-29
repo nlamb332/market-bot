@@ -23,6 +23,9 @@ def test_repository_example_loads():
         {"neutral": 170},
         {"min_angle": float("nan")},
         {"inverted": "false"},
+        {"max_speed": 0},
+        {"max_acceleration": float("nan")},
+        {"max_acceleration": -1},
     ],
 )
 def test_servo_configuration_rejects_bad_values(changes):

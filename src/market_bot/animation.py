@@ -5,7 +5,10 @@ import random
 import threading
 import time
 
-from .motion import Eye, TalkingMotion, ease, neutral, startup_eye, startup_pose, wake_pose
+from .eyes import EyeController
+from .motion import ListeningMotion, TalkingMotion, neutral, startup_eye, startup_pose, wake_pose
+from .speech_cues import SpeechTimeline
+from .trajectory import PoseLimiter
 
 LOG = logging.getLogger(__name__)
 
@@ -21,7 +24,15 @@ class Animation:
         self.mode, self.started = "idle", time.monotonic()
         self.last_pose = neutral(config)
         self.from_pose = self.last_pose.copy()
+        self.limiter = PoseLimiter(config)
+        self.last_frame = self.started
         self.talking = None
+        self.listening = None
+        # Facial timing survives conversational state changes and uses its own RNG.
+        self.eyes = EyeController(random.Random(seed))
+        self.speech_timeline = None
+        self._generation = 0
+        self._completed_generation = None
         self.error = None
         self.thread = threading.Thread(target=self._worker, name="market-bot-hardware", daemon=True)
 
@@ -35,16 +46,42 @@ class Animation:
         if self.error is not None:
             raise RuntimeError("Animation/hardware worker failed") from self.error
 
-    def set_mode(self, mode):
+    def set_mode(self, mode, *, timeline=None, started=None):
         self.check()
-        if mode not in ("idle", "startup", "wake", "talking", "settle"):
+        if mode not in ("idle", "startup", "wake", "listening", "thinking", "talking", "settle"):
             raise ValueError("Unknown animation mode")
         with self.lock:
-            self.mode, self.started = mode, time.monotonic()
+            self._generation += 1
+            self._completed_generation = None
+            self.mode = mode
+            self.started = time.monotonic() if started is None else started
+            self.eyes.set_mode(mode, self.started)
             self.from_pose = self.last_pose.copy()
-            self.talking = TalkingMotion(self.config, self.rng) if mode == "talking" else None
+            self.talking = (
+                TalkingMotion(self.config, self.rng, timeline, self.from_pose)
+                if mode == "talking"
+                else None
+            )
+            self.listening = (
+                ListeningMotion(self.config, self.rng, self.from_pose)
+                if mode == "listening"
+                else None
+            )
+            if mode != "talking":
+                self.speech_timeline = None
             self.done.clear()
         LOG.info("Animation: %s", mode)
+
+    def start_talking(self, timeline, started):
+        """Start motor and eye cue clocks at playback launch."""
+        self.set_mode("talking", timeline=timeline, started=started)
+
+    def set_speech(self, prepared):
+        """Analyze cached playback off the hardware thread; no microphone data is used."""
+        self.check()
+        timeline = SpeechTimeline.from_wav(prepared)
+        with self.lock:
+            self.speech_timeline = timeline
 
     def wait(self, cancelled):
         while not cancelled.is_set():
@@ -54,9 +91,13 @@ class Animation:
                 return True
         return False
 
-    def frame(self, now):
+    def frame(self, now, *, advance_servos=True):
         with self.lock:
             elapsed = max(0, now - self.started)
+            paused, emphasis = False, 0.0
+            if self.mode == "talking" and self.speech_timeline is not None:
+                paused, emphasis = self.speech_timeline.sample(elapsed)
+            eye = self.eyes.frame(now, paused=paused, emphasis=emphasis)
             if self.mode == "startup":
                 pose, eye, finished = (
                     startup_pose(self.config, elapsed),
@@ -64,45 +105,55 @@ class Animation:
                     elapsed >= 10,
                 )
             elif self.mode == "wake":
-                pose, eye, finished = wake_pose(self.config, elapsed), Eye(), elapsed >= 1.2
+                pose, finished = wake_pose(self.config, elapsed), elapsed >= 1.2
             elif self.mode == "talking":
-                pose, eye = self.talking.frame(elapsed)
+                pose, _ = self.talking.frame(elapsed)
+                finished = False
+            elif self.mode == "listening":
+                pose, _ = self.listening.frame(elapsed)
                 finished = False
             elif self.mode == "settle":
-                u = ease(elapsed / 0.45)
-                pose = {
-                    name: self.from_pose[name] + (target - self.from_pose[name]) * u
-                    for name, target in neutral(self.config).items()
-                }
-                eye, finished = Eye(), elapsed >= 0.45
+                pose = neutral(self.config)
+                finished = elapsed >= 0.45
             else:
-                pose, eye, finished = neutral(self.config), Eye(), False
-            self.last_pose = pose
+                pose, finished = neutral(self.config), False
+            if advance_servos:
+                self.last_pose = self.limiter.step(pose, max(0.0, now - self.last_frame))
+                self.last_frame = max(now, self.last_frame)
+            finished = finished and advance_servos and self.limiter.at_rest(neutral(self.config))
             if finished:
+                self._completed_generation = self._generation
                 self.mode = "idle"
-            return pose, eye, finished
+                self.eyes.set_mode("idle", now)
+            return self.last_pose.copy(), eye, finished
 
     def _worker(self):
         try:
             self.hardware.open()
             self.ready.set()
-            next_servo, next_eye = time.monotonic(), 0.0
+            next_servo = next_eye = time.monotonic()
             while not self.stop.is_set():
                 now = time.monotonic()
-                if now >= next_servo:
-                    pose, eye, finished = self.frame(now)
-                    self.hardware.servos(pose)
-                    if now >= next_eye or finished:
+                servo_due, eye_due = now >= next_servo, now >= next_eye
+                if servo_due or eye_due:
+                    pose, eye, finished = self.frame(now, advance_servos=servo_due)
+                    if servo_due or finished:
+                        self.hardware.servos(pose)
+                    if servo_due:
+                        next_servo += max(1, int((now - next_servo) / 0.02) + 1) * 0.02
+                    if eye_due or finished:
                         self.hardware.eyes(eye)
-                        next_eye = now + 1 / 12
+                    if eye_due:
+                        next_eye += max(1, int((now - next_eye) / 0.05) + 1) * 0.05
                     if finished:
-                        self.done.set()
-                    next_servo += max(1, int((now - next_servo) / 0.02) + 1) * 0.02
+                        with self.lock:
+                            if self._completed_generation == self._generation:
+                                self.done.set()
                 # 32-byte OLED chunks take about 3 ms at a 100 kHz bus.
                 # Re-check time between chunks rather than blocking on a full frame.
                 if next_servo - time.monotonic() > 0.004 and self.hardware.pump():
                     continue
-                self.stop.wait(min(0.005, max(0, next_servo - time.monotonic())))
+                self.stop.wait(min(0.005, max(0, min(next_servo, next_eye) - time.monotonic())))
         except BaseException as error:
             self.error = error
             self.ready.set()

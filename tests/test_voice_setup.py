@@ -37,3 +37,20 @@ def test_voice_migration_preserves_explicit_engine_and_casefolds_wake_alias(tmp_
     result = upgrade(path, tmp_path / "backup")
     assert result["wake_aliases"] == ["HELLO MARKET BOUGHT"]
     assert result["audio"]["tts_engine"] == "espeak"
+
+
+def test_precache_includes_rendered_identity_guide_and_each_lesson_once():
+    from market_bot.responses import ResponseBank
+
+    root = Path(__file__).resolve().parents[1]
+    setup = runpy.run_path(str(root / "scripts/setup_voice.py"))
+    bank = ResponseBank.load(root / "data/responses.json", wake_phrase="Hello Study Buddy")
+    phrases = setup["precache_phrases"](bank)
+
+    assert bank.identity in phrases
+    assert "Hello Study Buddy" in phrases[phrases.index(bank.identity)]
+    assert "{categories}" not in phrases[phrases.index(bank.identity)]
+    expected = {bank.fallback}
+    expected.update(text for _, _, answers in bank.categories for text in answers)
+    assert set(phrases) == expected | {bank.identity}
+    assert len(phrases) == len(set(phrases))
