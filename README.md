@@ -122,6 +122,8 @@ These samples cover a long formula, a list, a question, and acronym delivery. Ch
 
 For Piper, `audio.length_scale` controls speed (1.0 normal, 1.1 slower), and `audio.sentence_silence` controls added seconds between sentences. `words_per_minute` applies only to eSpeak. After changing Piper settings or lesson text, rerun `scripts/setup_voice.py` to refresh the cache. Voice contents, engine version, speed, and pause settings are included in cache keys, so old eSpeak audio is not reused for Piper.
 
+Cached WAVs are checked for a complete PCM payload in bounded chunks. Corrupt or truncated audio is regenerated before playback, including files whose headers remain readable.
+
 Recognition builds separate Vosk grammars for wake listening and the question, using the actual bucket aliases and identity triggers. Both bare topics and common question forms are included, including a wake phrase and question in one utterance. "Position" is a positioning alias; "ad plan" supports the ADPLAN framework. An unknown-word route remains available so unsupported speech can fall back. Vocabulary filtering skips words absent from the installed model: hints cannot teach a model a new pronunciation. No rule maps the unrelated word "cynic" to positioning.
 
 A wake prefix split by a short pause (such as a separate "hello" result) is carried forward for at most two seconds. Decoder state and old audio are reset between listening phases. The `sleeping` / `listening` log state is emitted after capture resumes, so it indicates readiness to speak.

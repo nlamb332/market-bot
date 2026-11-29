@@ -2,6 +2,14 @@
 
 This record distinguishes software validation from physical robot validation.
 
+## Delegated voice implementation, 2026-11-29
+
+- Three Luna agents reviewed recognition grammar and wake handling, spoken response delivery, and the introduction/category guide. The guide accepts 22 identity/help phrases and includes all 15 live categories with the configured wake phrase.
+- Added exact category aliases and specific-phrase routing so bare marketing/value work and price strategy consistently selects pricing. Added regression coverage for category wrappers, complete identity questions, every default wake split boundary, dictionary filtering, and the unknown-word route.
+- Cached speech validation now reads PCM in bounded chunks and rejects a truncated payload even when its WAV header remains readable; invalid cached speech is regenerated. Setup precaches the rendered guide, fallback, and unique lesson answers. Synthetic speech cases use the configured wake phrase and alias.
+- Final combined local Windows/Python 3.13 suite: **175 tests passed**, including the restored source workbook consistency check. Ruff lint and full formatting checks passed. All 54 lesson values and memberships remain synchronized with the workbook. A complete simulated introduction interaction and simulation preflight passed.
+- The 34-case native speech smoke suite and five exported answer samples remain unexecuted locally: Piper/Vosk models and physical Pi microphone/speaker validation were unavailable. No measured acoustic accuracy, cadence, or perceived naturalness is claimed. GitHub publication was not retried during this delegated implementation.
+
 ## Conversational motor choreography, 2026-11-29
 
 - Replaced independent alternating motor tracks with sparse, nonoverlapping phrase-timed head and arm gestures, quintic out/hold/return segments, and quiet listening head attention. Channels remain head 0 and arms 1/2.

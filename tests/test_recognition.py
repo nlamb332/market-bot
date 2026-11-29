@@ -1,6 +1,7 @@
 import json
 import sys
 import threading
+from itertools import count
 from types import SimpleNamespace
 
 from market_bot.config import RobotConfig
@@ -60,8 +61,8 @@ def test_wake_split_across_adjacent_final_results_is_preserved(monkeypatch):
 
 def test_every_wake_alias_split_boundary_preserves_the_following_question(monkeypatch):
     config = RobotConfig()
-    ticks = iter([value for _ in range(4) for value in (1.0, 1.5)])
-    monkeypatch.setattr("market_bot.recognition.time.monotonic", lambda: next(ticks))
+    clock = count(1.0, 0.5)
+    monkeypatch.setattr("market_bot.recognition.time.monotonic", lambda: next(clock))
     for phrase in (config.wake_phrase, *config.wake_aliases):
         words = phrase.lower().split()
         for boundary in range(1, len(words)):
