@@ -9,6 +9,7 @@ This record distinguishes software validation from physical robot validation.
 - Ruff lint, Ruff formatting, Python compilation, and Git whitespace checks: **passed**.
 - Workbook-to-JSON synchronization check: **passed**.
 - Simulation preflight and a full text-driven `Hello Market Bot, tell me about strategy` interaction: **passed**. With seed 19, strategy selected LL030 and completed simulated playback and settle.
+- The animation boundary unit test uses a fixed clock: CI exposed floating-point cancellation when adding ten seconds to a real uptime and subtracting it again. The test now checks the same choreography boundaries deterministically.
 - Physical microphone recognition, speaker playback, servos, and on-Pi history persistence were not exercised in this session. GitHub CI status is recorded separately from these local checks.
 
 ## Results from implementation session, 2026-11-23

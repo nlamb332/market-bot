@@ -7,7 +7,10 @@ from market_bot.config import RobotConfig
 from market_bot.motion import neutral
 
 
-def test_animation_modes_finish_at_exact_choreography_boundaries():
+def test_animation_modes_finish_at_exact_choreography_boundaries(monkeypatch):
+    # A real uptime plus 10 can subtract back to just under 10 on some hosts.
+    # Keep this choreography test independent of the host's clock magnitude.
+    monkeypatch.setattr("market_bot.animation.time.monotonic", lambda: 0.0)
     config = RobotConfig()
     animation = Animation(config, object(), seed=3)
     animation.set_mode("startup")
