@@ -2,6 +2,15 @@
 
 This record distinguishes software validation from physical robot validation.
 
+## Lessons and weighted selection, 2026-11-29
+
+- Imported the exact Lessons-only workbook: **54 indexed lessons, 15 buckets**, with each bucket containing at least three lessons. The stored workbook SHA-256 and import check verify the JSON source.
+- Local Windows / Python 3.13: **73 tests passed**, including weighted draws, recovery after peer lessons are heard, shared lessons across buckets, uniform category conflicts, history restoration, invalid history, failed writes, and cancellation/playback failure handling.
+- Ruff lint, Ruff formatting, Python compilation, and Git whitespace checks: **passed**.
+- Workbook-to-JSON synchronization check: **passed**.
+- Simulation preflight and a full text-driven `Hello Market Bot, tell me about strategy` interaction: **passed**. With seed 19, strategy selected LL030 and completed simulated playback and settle.
+- Physical microphone recognition, speaker playback, servos, and on-Pi history persistence were not exercised in this session. GitHub CI status is recorded separately from these local checks.
+
 ## Results from implementation session, 2026-11-23
 
 - Local Windows / Python 3.13.2: **48 tests passed**.

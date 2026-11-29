@@ -93,17 +93,32 @@ If capture is weak, the existing microphone gain controls still apply. `audio.mi
 
 ## Editable categories and answers
 
-Edit `data/responses.json`. Six original example categories are included: positioning, segmentation, targeting, branding, pricing, and marketing mix. They are sample content, not Noah's course notes. Add as many categories as desired; each needs a unique `id`, nonempty `triggers`, and nonempty `responses` list.
+The reviewed source is [`docs/Market_Bot_Lessons_and_Buckets.xlsx`](docs/Market_Bot_Lessons_and_Buckets.xlsx), containing only the **Lessons** tab. Its 54 lessons and 15 buckets replace the example answers in `data/responses.json`. Each lesson has a stable ID, a spoken `value`, and one or more bucket `keys`. The wording and memberships match the workbook; every remaining bucket has at least three lessons.
+
+The buckets are marketing fundamentals, strategy, goals, growth, customer value, segmentation, targeting, positioning, research, marketing math, pricing, branding, advertising, customer experience, and customer lifetime value. Say, for example, "Hello Market Bot, tell me about strategy." The same lesson can be reached through several buckets without duplicating its value.
 
 ```json
 {
-  "id": "positioning",
-  "triggers": ["positioning", "value proposition"],
-  "responses": ["Your first lesson.", "Your second lesson."]
+  "id": "LL027",
+  "value": "Marketing strategy is broken into targeting and positioning: who are we for, and why are we better?",
+  "keys": ["strategy", "targeting", "positioning"]
 }
 ```
 
-The router normalizes case/punctuation and matches whole words/phrases. “Repositioning” does not match “positioning.” If several categories match, choose uniformly among distinct categories, then randomly among that category's responses. Multiple matching aliases never give one category additional weight. Duplicate normalized triggers across categories are rejected to make the editable data unambiguous.
+The `categories` list defines the spoken `triggers` for each bucket ID. It draws its answers from the keys on the lesson records. The router normalizes case/punctuation and matches whole words/phrases. "Repositioning" does not match "positioning." If several categories match, it chooses uniformly among distinct categories, then makes a weighted random draw within that bucket. Multiple matching aliases never give one category additional weight. Duplicate normalized triggers across categories are rejected.
+
+All lessons initially have equal weight. After successful playback, that lesson's weight drops relative to less-heard peers: one extra play gives one-quarter weight, two extra plays one-ninth. These are relative draw weights, not absolute probabilities. The penalty recovers as the other lessons in the bucket are heard. Repeats remain possible, and a shared lesson is downweighted in every bucket containing it. Only completed playback is counted; selecting, preparing, cancelling, or failing to play an answer does not consume it. Identity and fallback answers do not affect lesson weights.
+
+On the Pi, usage is saved atomically to ignored `.cache/response-history.json` and restored on restart. Deleting that file while the app/service is stopped resets the history. A missing or damaged history file starts fresh; a write error retains in-memory behavior and logs a warning. Simulation uses fresh in-memory history and does not modify Pi usage history.
+
+After editing the workbook, rebuild the JSON and verify the import:
+
+```bash
+.venv/bin/python scripts/import_lessons.py
+.venv/bin/python scripts/import_lessons.py --check
+```
+
+The importer uses the Python standard library, preserves Value and Keys, checks bucket sizes, and retains customized triggers on later imports. CI checks that the workbook and JSON agree. Restart the service after importing. Direct JSON edits are supported, but changes to values/keys must also be reflected in the workbook to pass the sync check. Older custom files using per-category `responses` lists remain supported by the router.
 
 The `identity_triggers`/`identity_response` fields handle “Who are you?” before category matching. `fallback_response` handles unrecognized topics. Restart the app/service after editing responses or configuration. Generated speech is cached under ignored `.cache/speech`; changed response text creates a new cache entry automatically.
 

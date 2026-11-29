@@ -1,10 +1,13 @@
 import copy
+import json
 import random
+import runpy
+from collections import Counter
 from pathlib import Path
 
 import pytest
 
-from market_bot.responses import ResponseBank, normalize, wake_tail
+from market_bot.responses import Response, ResponseBank, normalize, wake_tail
 
 DATA = Path(__file__).resolve().parents[1] / "data/responses.json"
 
@@ -51,6 +54,9 @@ def test_each_conflicting_category_is_present_once_regardless_of_alias_count():
             self.calls.append(values)
             return values[-1]
 
+        def choices(self, values, weights, k):
+            return [values[-1]]
+
     chooser = ChooseLast()
     response = ResponseBank(sample(), chooser).choose("price pricing price positioning")
     assert [c[0] for c in chooser.calls[0]] == ["a", "b"]
@@ -77,8 +83,210 @@ def test_invalid_data_rejected(change):
         ResponseBank(data)
 
 
-def test_example_content_is_loadable_and_has_multiple_answers():
+def test_reviewed_content_matches_workbook_and_has_fifteen_populated_buckets():
     bank = ResponseBank.load(DATA, random.Random(1))
-    assert len(bank.categories) == 6
-    assert all(len(answers) >= 2 for _, _, answers in bank.categories)
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    root = DATA.parent.parent
+    importer = runpy.run_path(str(root / "scripts/import_lessons.py"))
+    workbook = root / data["source_document"]["path"]
+    assert importer["build_catalog"](workbook, data) == data
+    assert len(bank.categories) == 15
+    assert len(bank.lessons) == 54
+    assert [lesson["id"] for lesson in data["lessons"]] == [f"LL{i:03}" for i in range(1, 55)]
+    assert all(len(answers) >= 3 for _, _, answers in bank.categories)
+    assert not {"distribution", "ai", "incentives", "global_marketing"} & {
+        c[0] for c in bank.categories
+    }
+    for identifier, _, answers in bank.categories:
+        assert answers == [
+            lesson["value"] for lesson in data["lessons"] if identifier in lesson["keys"]
+        ]
+        response = bank.choose(next(c[1][0] for c in bank.categories if c[0] == identifier))
+        assert response.kind == "category"
     assert bank.choose("who are you").kind == "identity"
+    response = bank.choose("Tell me something useful about strategy")
+    assert response.category_id == "strategy"
+    assert response.lesson_id in bank.lessons
+
+
+def test_common_verb_made_does_not_accidentally_select_positioning():
+    bank = ResponseBank.load(DATA, random.Random(7))
+    assert bank.choose("How is pricing made?").category_id == "pricing"
+    assert bank.choose("Tell me about the MADE framework").category_id == "positioning"
+
+
+class SelectIndex:
+    def __init__(self):
+        self.index = 0
+        self.weights = []
+
+    def choice(self, values):
+        return values[0]
+
+    def choices(self, values, weights, k):
+        self.weights = weights
+        return [values[self.index]]
+
+
+def indexed():
+    data = sample()
+    data["lessons"] = [
+        {"id": "shared", "value": "Shared lesson.", "keys": ["a", "b"]},
+        {"id": "a2", "value": "Another A lesson.", "keys": ["a"]},
+        {"id": "b2", "value": "Another B lesson.", "keys": ["b"]},
+    ]
+    for category in data["categories"]:
+        del category["responses"]
+    return data
+
+
+def test_selected_but_unplayed_response_keeps_full_weight():
+    rng = SelectIndex()
+    bank = ResponseBank(sample(), rng)
+    bank.choose("pricing")
+    bank.choose("pricing")
+    assert rng.weights == [1.0, 1.0]
+
+
+def test_playback_reduces_weight_without_banning_repeats_and_recovers_after_peers():
+    rng = SelectIndex()
+    bank = ResponseBank(sample(), rng)
+    first = bank.choose("pricing")
+    bank.mark_spoken(first)
+    bank.choose("pricing")
+    assert rng.weights == [0.25, 1.0]
+    bank.mark_spoken(first)
+    bank.choose("pricing")
+    assert rng.weights == pytest.approx([1 / 9, 1.0])
+    rng.index = 1
+    second = bank.choose("pricing")
+    bank.mark_spoken(second)
+    bank.choose("pricing")
+    assert rng.weights == [0.25, 1.0]
+    bank.mark_spoken(second)
+    bank.choose("pricing")
+    assert rng.weights == [1.0, 1.0]
+
+
+def test_shared_lesson_is_downweighted_across_its_buckets():
+    rng = SelectIndex()
+    bank = ResponseBank(indexed(), rng)
+    bank.mark_spoken(bank.choose("pricing"))
+    bank.choose("positioning")
+    assert rng.weights == [0.25, 1.0]
+    assert bank.choose("pricing").lesson_id == "shared"
+
+
+def test_random_sampling_favors_unheard_phrases_but_keeps_all_answers_possible():
+    bank = ResponseBank(sample(), random.Random(27))
+    first = bank.choose("pricing")
+    bank.mark_spoken(first)
+    results = Counter(bank.choose("pricing").text for _ in range(4000))
+    assert 600 < results[first.text] < 1000  # About 20%, versus 50% before playback.
+    assert len(results) == 2
+
+
+def test_bucket_conflicts_stay_uniform_even_when_phrase_weights_change():
+    bank = ResponseBank(sample(), random.Random(83))
+    bank.mark_spoken(bank.choose("pricing"))
+    results = Counter(bank.choose("pricing and positioning").category_id for _ in range(4000))
+    assert 1800 < results["a"] < 2200
+    assert 1800 < results["b"] < 2200
+
+
+def test_history_survives_restart_and_updates_shared_bucket_counts(tmp_path):
+    path = tmp_path / "nested" / "history.json"
+    bank = ResponseBank(indexed(), SelectIndex(), path)
+    bank.mark_spoken(bank.choose("pricing"))
+    restarted_rng = SelectIndex()
+    restarted = ResponseBank(indexed(), restarted_rng, path)
+    restarted.choose("pricing")
+    assert restarted_rng.weights == [0.25, 1.0]
+    restarted.choose("positioning")
+    assert restarted_rng.weights == [0.25, 1.0]
+    assert len(list(path.parent.iterdir())) == 1  # No abandoned temporary writes.
+
+
+@pytest.mark.parametrize(
+    "history",
+    [
+        "not json",
+        "[]",
+        '{"version": 2}',
+        '{"version": 1, "buckets": []}',
+        '{"version": 1, "buckets": {"a": {"shared": -1}}}',
+        '{"version": 1, "buckets": {"a": {"shared": true}}}',
+    ],
+)
+def test_invalid_history_does_not_stop_voice_routing(tmp_path, history):
+    path = tmp_path / "history.json"
+    path.write_text(history)
+    rng = SelectIndex()
+    bank = ResponseBank(indexed(), rng, path)
+    bank.choose("pricing")
+    assert rng.weights == [1.0, 1.0]
+
+
+def test_history_ignores_deleted_ids_and_starts_new_lessons_at_full_weight(tmp_path):
+    path = tmp_path / "history.json"
+    path.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "buckets": {"a": {"shared": 1, "deleted": 9}, "deleted_bucket": {"gone": 2}},
+            }
+        )
+    )
+    rng = SelectIndex()
+    bank = ResponseBank(indexed(), rng, path)
+    bank.choose("pricing")
+    assert rng.weights == [0.25, 1.0]
+    assert "deleted" not in bank._spoken_counts["a"]
+
+
+def test_failed_history_write_keeps_previous_file_and_in_memory_penalty(tmp_path, monkeypatch):
+    path = tmp_path / "history.json"
+    path.write_text('{"version": 1, "buckets": {}}')
+    before = path.read_bytes()
+    rng = SelectIndex()
+    bank = ResponseBank(indexed(), rng, path)
+
+    def fail(*args):
+        raise OSError("simulated write failure")
+
+    monkeypatch.setattr("market_bot.responses.os.replace", fail)
+    bank.mark_spoken(bank.choose("pricing"))
+    bank.choose("pricing")
+    assert rng.weights == [0.25, 1.0]
+    assert path.read_bytes() == before
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_identity_and_unknown_topics_do_not_change_lesson_history():
+    bank = ResponseBank(indexed(), random.Random(5))
+    before = copy.deepcopy(bank._spoken_counts)
+    bank.mark_spoken(bank.choose("who are you"))
+    bank.mark_spoken(bank.choose("unknown subject"))
+    assert bank._spoken_counts == before
+    with pytest.raises(ValueError):
+        bank.mark_spoken(Response("category", "a", "Wrong text.", "shared"))
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda d: d.update(lessons=[]),
+        lambda d: d["lessons"].append(copy.deepcopy(d["lessons"][0])),
+        lambda d: d["lessons"][0].update(keys=[]),
+        lambda d: d["lessons"][0].update(keys=["a", "a"]),
+        lambda d: d["lessons"][0].update(keys=["missing"]),
+        lambda d: d["lessons"][0].update(value=""),
+        lambda d: d["categories"][0].update(responses=["Ambiguous source"]),
+        lambda d: d["categories"].append({"id": "unused", "triggers": ["unused"]}),
+    ],
+)
+def test_invalid_indexed_content_is_rejected(change):
+    data = indexed()
+    change(data)
+    with pytest.raises(ValueError):
+        ResponseBank(data)

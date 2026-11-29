@@ -1,38 +1,652 @@
 {
-  "content_note": "Editable original example lessons, not a transcription of Noah's course notes.",
-  "identity_triggers": ["who are you", "what is your name", "what's your name"],
+  "schema_version": 2,
+  "content_note": "Noah's condensed, reviewed lessons. Values and bucket keys are imported verbatim from the Lessons tab.",
+  "source_document": {
+    "path": "docs/Market_Bot_Lessons_and_Buckets.xlsx",
+    "sha256": "62298dd404b4368636cb1544cd281e80c1bc0b7c0360cf863f1b9f5f3d7c28be",
+    "sheet": "Lessons"
+  },
+  "identity_triggers": [
+    "who are you",
+    "what is your name",
+    "what's your name"
+  ],
   "identity_response": "I'm Market Bot, your marketing study companion. I turn marketing topics into bite-sized lessons.",
-  "fallback_response": "I didn't catch a topic I know. Try positioning, segmentation, targeting, branding, pricing, or marketing mix.",
+  "fallback_response": "I didn't catch a topic I know. Try strategy, positioning, growth, pricing, branding, or customer experience.",
+  "lessons": [
+    {
+      "id": "LL001",
+      "value": "The core of marketing is getting people to choose us over the competition. This can be broken down into designing, communicating, and delivering value.",
+      "keys": [
+        "marketing",
+        "strategy",
+        "value"
+      ]
+    },
+    {
+      "id": "LL002",
+      "value": "First movers can cover many segments, but as new entrants arrive, it is critical to wrap your arms around the segment you care most about, rather than fighting for all.",
+      "keys": [
+        "strategy",
+        "segmentation",
+        "targeting"
+      ]
+    },
+    {
+      "id": "LL003",
+      "value": "Choosing your segment is, in essence, asking who we provide the best solution for relative to our competitors. One way to determine this is attribute-value mapping.",
+      "keys": [
+        "strategy",
+        "segmentation",
+        "targeting",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL004",
+      "value": "The steps in a marketing plan are goals, segmentation, positioning, tactics, and execution.",
+      "keys": [
+        "strategy",
+        "goals",
+        "segmentation",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL005",
+      "value": "Sales growth can come from increasing the number of consumers, usage per consumer, or price.",
+      "keys": [
+        "growth",
+        "goals",
+        "pricing"
+      ]
+    },
+    {
+      "id": "LL006",
+      "value": "Penetration is a key lever for future growth, but returns can diminish as you collect more of the market.",
+      "keys": [
+        "growth",
+        "strategy"
+      ]
+    },
+    {
+      "id": "LL007",
+      "value": "Increasing usage can be cheaper and easier than increasing penetration, but may yield less long-term reward.",
+      "keys": [
+        "growth",
+        "strategy",
+        "customer_lifetime_value"
+      ]
+    },
+    {
+      "id": "LL008",
+      "value": "Issue trees are a powerful tool for determining where to concentrate efforts in alignment with big-picture goals.",
+      "keys": [
+        "goals",
+        "strategy",
+        "research"
+      ]
+    },
+    {
+      "id": "LL009",
+      "value": "Identify where you are in the goal structure and how it connects above and below. The full chain is vision, a three-to-five-year goal, an annual goal, and a marketing objective.",
+      "keys": [
+        "goals",
+        "strategy"
+      ]
+    },
+    {
+      "id": "LL010",
+      "value": "Lowering retail price by X percent can reduce profit by more than X percent. Work back through retailer, wholesaler, and distributor margins to understand the impact.",
+      "keys": [
+        "pricing",
+        "marketing_math"
+      ]
+    },
+    {
+      "id": "LL011",
+      "value": "The seven tactical levers are product, service, brand, incentives, price, communication, and distribution.",
+      "keys": [
+        "marketing",
+        "strategy"
+      ]
+    },
+    {
+      "id": "LL012",
+      "value": "Commoditization hurts profits as differentiation becomes more dependent on price. You can fight commoditization by differentiating within any of the seven tactical levers.",
+      "keys": [
+        "strategy",
+        "value",
+        "positioning",
+        "pricing"
+      ]
+    },
+    {
+      "id": "LL013",
+      "value": "Customer-perceived value can be functional, monetary, or psychological.",
+      "keys": [
+        "value",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL014",
+      "value": "Ranking segments is a good way to acknowledge their value while demonstrating that they should not be targeted equally. Funding toward each segment should reflect its relative fit.",
+      "keys": [
+        "segmentation",
+        "targeting",
+        "strategy"
+      ]
+    },
+    {
+      "id": "LL015",
+      "value": "Going after a second segment may be better achieved by starting a new brand specifically for that segment.",
+      "keys": [
+        "targeting",
+        "segmentation",
+        "branding",
+        "strategy"
+      ]
+    },
+    {
+      "id": "LL016",
+      "value": "Contribution margin equals net sales minus variable costs.",
+      "keys": [
+        "marketing_math",
+        "pricing"
+      ]
+    },
+    {
+      "id": "LL017",
+      "value": "Operating margin equals operating profit divided by net sales.",
+      "keys": [
+        "marketing_math"
+      ]
+    },
+    {
+      "id": "LL018",
+      "value": "When calculating your unit-level profit, you need to appropriately allocate your fixed costs across the units sold.",
+      "keys": [
+        "marketing_math",
+        "pricing"
+      ]
+    },
+    {
+      "id": "LL019",
+      "value": "Customer lifetime value includes acquisition cost, retention costs, length of retention, and the annual profit resulting from customer spending, discounted to today's value.",
+      "keys": [
+        "customer_lifetime_value",
+        "marketing_math",
+        "growth"
+      ]
+    },
+    {
+      "id": "LL020",
+      "value": "Break-even cannibalization is the new product's unit contribution margin divided by the existing product's unit contribution margin. It is the maximum share of new-product unit sales that can replace existing-product sales without reducing total contribution, before added fixed costs.",
+      "keys": [
+        "marketing_math",
+        "growth",
+        "branding"
+      ]
+    },
+    {
+      "id": "LL021",
+      "value": "Break-even volume equals fixed costs divided by unit contribution margin.",
+      "keys": [
+        "marketing_math",
+        "pricing",
+        "goals"
+      ]
+    },
+    {
+      "id": "LL022",
+      "value": "The five Cs of situation analysis are company, customers, collaborators, competitors, and context.",
+      "keys": [
+        "strategy",
+        "research",
+        "marketing"
+      ]
+    },
+    {
+      "id": "LL023",
+      "value": "Situation analysis helps connect your goals to an appropriate strategy.",
+      "keys": [
+        "strategy",
+        "research",
+        "goals"
+      ]
+    },
+    {
+      "id": "LL024",
+      "value": "A lot of work goes into situation analysis. Distill it to a single slide of the most important factors for more effective communication.",
+      "keys": [
+        "strategy",
+        "research"
+      ]
+    },
+    {
+      "id": "LL025",
+      "value": "Jumping to tactics is a trap. Ensure strategy is defined first: who are we for, and why are we better?",
+      "keys": [
+        "strategy",
+        "targeting",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL026",
+      "value": "Do not get fooled by the total addressable market. Make sure your strategy aligns with your serviceable obtainable market.",
+      "keys": [
+        "strategy",
+        "targeting",
+        "growth"
+      ]
+    },
+    {
+      "id": "LL027",
+      "value": "Marketing strategy is broken into targeting and positioning: who are we for, and why are we better?",
+      "keys": [
+        "strategy",
+        "targeting",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL028",
+      "value": "Who loves us, and who do we love? We love segments that provide value to the firm, and segments love us when they receive the most value.",
+      "keys": [
+        "targeting",
+        "segmentation",
+        "value",
+        "strategy"
+      ]
+    },
+    {
+      "id": "LL029",
+      "value": "As a planning rule of thumb, the core target should account for more than half of future growth.",
+      "keys": [
+        "targeting",
+        "growth",
+        "strategy"
+      ]
+    },
+    {
+      "id": "LL030",
+      "value": "A positioning statement includes the strategic target, frame of reference, value proposition, and reasons to believe.",
+      "keys": [
+        "positioning",
+        "strategy",
+        "targeting"
+      ]
+    },
+    {
+      "id": "LL031",
+      "value": "Defining your frame of reference is important for establishing where you are competing and what options might be chosen over you.",
+      "keys": [
+        "positioning",
+        "strategy"
+      ]
+    },
+    {
+      "id": "LL032",
+      "value": "Larger frames of reference can come with larger markets, but can stretch your brand's believability in the eyes of the customer.",
+      "keys": [
+        "positioning",
+        "branding",
+        "growth"
+      ]
+    },
+    {
+      "id": "LL033",
+      "value": "Segments are characterized by needs. Demographic, psychographic, and behavioral factors help describe and reach those segments.",
+      "keys": [
+        "segmentation",
+        "targeting",
+        "research"
+      ]
+    },
+    {
+      "id": "LL034",
+      "value": "Customer segments need quirky, alliterative names.",
+      "keys": [
+        "segmentation"
+      ]
+    },
+    {
+      "id": "LL035",
+      "value": "Segmentation involves both qualitative and quantitative research. Qualitative research reveals needs, while quantitative research helps cluster and prioritize segments.",
+      "keys": [
+        "segmentation",
+        "research",
+        "targeting"
+      ]
+    },
+    {
+      "id": "LL036",
+      "value": "More customer data can enable better segmentation through machine-learning algorithms. This works best on first-party data.",
+      "keys": [
+        "segmentation",
+        "research"
+      ]
+    },
+    {
+      "id": "LL037",
+      "value": "Incentivization and goal clarity are critical for long-term growth. The Calyx example shows how optimizing for click-throughs can attract customers who are disappointed by the experience and do not return.",
+      "keys": [
+        "goals",
+        "customer_experience",
+        "customer_lifetime_value",
+        "advertising"
+      ]
+    },
+    {
+      "id": "LL038",
+      "value": "Brands are associated with attributes, like a cup being filled. Once an attribute is in the cup, it is difficult to remove.",
+      "keys": [
+        "branding",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL039",
+      "value": "The benefit ladder starts with features, moves to functional benefits, and then reaches emotions or psychological benefits.",
+      "keys": [
+        "positioning",
+        "value",
+        "branding"
+      ]
+    },
+    {
+      "id": "LL040",
+      "value": "The MADE framework stands for meaningful, authentic, different, and enduring. These are criteria for evaluating your brand attributes and associations.",
+      "keys": [
+        "positioning",
+        "branding"
+      ]
+    },
+    {
+      "id": "LL041",
+      "value": "Laddering up to emotions or purpose must be authentic. In the Dove example discussed in class, the Real Beauty commitment existed internally for years before becoming an ad.",
+      "keys": [
+        "branding",
+        "positioning",
+        "advertising"
+      ]
+    },
+    {
+      "id": "LL042",
+      "value": "Even though consumers claim to want purpose-driven brands, their purchase habits do not always reflect this.",
+      "keys": [
+        "branding",
+        "research",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL043",
+      "value": "Competing on price can do long-term damage to brand equity. Price is a quality signal to customers.",
+      "keys": [
+        "pricing",
+        "branding",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL044",
+      "value": "The easiest way to get an ad approved is to cast an executive from the company.",
+      "keys": [
+        "advertising"
+      ]
+    },
+    {
+      "id": "LL045",
+      "value": "Creative briefs are the most important alignment tool for ad strategy, but are rarely well thought out. No brief means no strategy.",
+      "keys": [
+        "advertising",
+        "strategy",
+        "goals"
+      ]
+    },
+    {
+      "id": "LL046",
+      "value": "When reviewing an ad, do not nitpick the creative elements. Use ADPLAN: attention, distinction, positioning, linkage, amplification, and net equity.",
+      "keys": [
+        "advertising",
+        "positioning",
+        "branding"
+      ]
+    },
+    {
+      "id": "LL047",
+      "value": "Just because an ad matches the industry standard does not mean it is good. Car ads can appear highly uniform because they are easy to say yes to, no one gets in trouble, and there are few incentives to innovate.",
+      "keys": [
+        "advertising",
+        "branding"
+      ]
+    },
+    {
+      "id": "LL048",
+      "value": "Marketing starts with the job the customer is trying to get done. Understand the problem they are solving, rather than defining the opportunity only by the product you sell.",
+      "keys": [
+        "marketing",
+        "value",
+        "strategy",
+        "research"
+      ]
+    },
+    {
+      "id": "LL049",
+      "value": "Connect each goal to a specific customer behavior. Identify why the target does not behave that way today, then add drivers or remove barriers to solve that impediment.",
+      "keys": [
+        "goals",
+        "strategy",
+        "growth"
+      ]
+    },
+    {
+      "id": "LL050",
+      "value": "Distribution is a strategic choice. Compare direct and intermediary channels on customer reach, control, customer data, margins, and the resources needed to serve the market.",
+      "keys": [
+        "strategy",
+        "value"
+      ]
+    },
+    {
+      "id": "LL051",
+      "value": "Map the customer journey to find pain points and opportunities to differentiate. Pay special attention to peak moments and the ending, because they can strongly shape how the experience is remembered.",
+      "keys": [
+        "customer_experience",
+        "research",
+        "value"
+      ]
+    },
+    {
+      "id": "LL052",
+      "value": "Customer satisfaction depends on the experience relative to expectations. Those expectations can be set by the best experiences customers have elsewhere, even outside your category.",
+      "keys": [
+        "customer_experience",
+        "value",
+        "branding"
+      ]
+    },
+    {
+      "id": "LL053",
+      "value": "Brand equity is the value added by the associations in customers' minds beyond functional benefits. Consistent brand cues help build familiarity, trust, and differentiation over time.",
+      "keys": [
+        "branding",
+        "value",
+        "advertising",
+        "positioning"
+      ]
+    },
+    {
+      "id": "LL054",
+      "value": "Lower-income customers can be a valuable commercial segment. Understand the benefits they value and design the tradeoffs around those needs, rather than assuming that you are the customer or simply stripping out quality.",
+      "keys": [
+        "segmentation",
+        "targeting",
+        "value",
+        "pricing"
+      ]
+    }
+  ],
   "categories": [
-    {"id": "positioning", "triggers": ["positioning", "positioning statement", "value proposition"], "responses": [
-      "Positioning describes how you want a target customer to think about your offering relative to alternatives. Start with the customer, their need, and the difference you can credibly deliver.",
-      "A positioning statement is a decision tool. Identify the target customer, the category you compete in, the benefit you promise, and the evidence supporting that promise.",
-      "A strong value proposition connects a specific customer need to a meaningful benefit. A long list of features alone does not explain why someone should choose you."
-    ]},
-    {"id": "segmentation", "triggers": ["segmentation", "customer segments", "market segments"], "responses": [
-      "Segmentation divides a market into groups with meaningfully different needs or behavior. Useful segments help you make different product, pricing, or communication decisions.",
-      "Demographics can describe a segment, but they do not always explain buying behavior. Consider needs, use occasions, constraints, and the benefits customers seek.",
-      "A practical segment should be identifiable and reachable. A group is less useful if you cannot recognize its members or serve them differently."
-    ]},
-    {"id": "targeting", "triggers": ["targeting", "target market", "target customer"], "responses": [
-      "Targeting means choosing which customer segments to serve. Compare each segment's needs and attractiveness with your ability to create and deliver value.",
-      "Choosing a target also means accepting tradeoffs. Trying to appeal equally to everyone can weaken the relevance of your product and message.",
-      "An attractive market is not automatically the right target. Consider competition, access to customers, and whether your capabilities offer an advantage."
-    ]},
-    {"id": "branding", "triggers": ["branding", "brand equity", "brand identity"], "responses": [
-      "A brand helps customers recognize an offering and form expectations about it. Consistent experiences can make that promise more credible over time.",
-      "Brand equity comes from what a brand means to customers and how that meaning changes their choices. Awareness alone does not guarantee preference.",
-      "Brand identity is what an organization intends to communicate. Brand perceptions depend on what customers actually experience and remember."
-    ]},
-    {"id": "pricing", "triggers": ["pricing", "price strategy", "willingness to pay"], "responses": [
-      "Pricing affects both the value you capture and the signal you send. Consider customer value, alternatives, costs, and the context of the purchase.",
-      "Willingness to pay can differ across customers and use cases. Understanding those differences can help you design packages rather than offering one undifferentiated price.",
-      "A discount can increase sales volume while reducing margin. Evaluate the contribution from incremental purchases and whether customers would have bought at the original price."
-    ]},
-    {"id": "marketing_mix", "triggers": ["marketing mix", "four ps", "4 ps", "four p s"], "responses": [
-      "The marketing mix connects product, price, place, and promotion. These choices should reinforce the same target customer and positioning.",
-      "Promotion cannot fix every problem. If the product, price, or distribution does not fit the customer, more communication may amplify the mismatch.",
-      "Distribution is part of the customer experience. Where and how people buy can change convenience, trust, service expectations, and the economics of your offering."
-    ]}
+    {
+      "id": "marketing",
+      "triggers": [
+        "marketing basics",
+        "marketing fundamentals",
+        "what is marketing",
+        "marketing mix",
+        "seven ts",
+        "seven t s"
+      ]
+    },
+    {
+      "id": "strategy",
+      "triggers": [
+        "strategy",
+        "strategic",
+        "strategic planning",
+        "marketing plan"
+      ]
+    },
+    {
+      "id": "goals",
+      "triggers": [
+        "goals",
+        "goal",
+        "goal setting",
+        "objectives",
+        "objective",
+        "issue tree"
+      ]
+    },
+    {
+      "id": "growth",
+      "triggers": [
+        "growth",
+        "penetration",
+        "usage",
+        "market size",
+        "TAM",
+        "SOM"
+      ]
+    },
+    {
+      "id": "value",
+      "triggers": [
+        "customer value",
+        "perceived value",
+        "value creation",
+        "jobs to be done"
+      ]
+    },
+    {
+      "id": "segmentation",
+      "triggers": [
+        "segmentation",
+        "segment",
+        "segments",
+        "customer segments",
+        "market segments"
+      ]
+    },
+    {
+      "id": "targeting",
+      "triggers": [
+        "targeting",
+        "target market",
+        "target customer",
+        "core target"
+      ]
+    },
+    {
+      "id": "positioning",
+      "triggers": [
+        "positioning",
+        "positioning statement",
+        "frame of reference",
+        "value proposition",
+        "reasons to believe",
+        "benefit ladder",
+        "made framework"
+      ]
+    },
+    {
+      "id": "research",
+      "triggers": [
+        "research",
+        "customer insights",
+        "market research",
+        "qualitative",
+        "quantitative"
+      ]
+    },
+    {
+      "id": "marketing_math",
+      "triggers": [
+        "marketing math",
+        "contribution margin",
+        "operating margin",
+        "break even",
+        "breakeven",
+        "cannibalization",
+        "markup"
+      ]
+    },
+    {
+      "id": "pricing",
+      "triggers": [
+        "pricing",
+        "price",
+        "prices",
+        "price strategy",
+        "willingness to pay"
+      ]
+    },
+    {
+      "id": "branding",
+      "triggers": [
+        "branding",
+        "brand",
+        "brand equity",
+        "brand identity",
+        "brand architecture",
+        "brand extension"
+      ]
+    },
+    {
+      "id": "advertising",
+      "triggers": [
+        "advertising",
+        "ad",
+        "ads",
+        "creative brief",
+        "ADPLAN"
+      ]
+    },
+    {
+      "id": "customer_experience",
+      "triggers": [
+        "customer experience",
+        "experience",
+        "service",
+        "customer journey",
+        "satisfaction",
+        "service recovery"
+      ]
+    },
+    {
+      "id": "customer_lifetime_value",
+      "triggers": [
+        "customer lifetime value",
+        "lifetime value",
+        "CLV",
+        "c l v",
+        "retention",
+        "customer retention"
+      ]
+    }
   ]
 }

@@ -60,7 +60,10 @@ def session(config, bank, animation, speech, recognition, cancelled, once=False,
             if question:
                 response = bank.choose(question)
                 LOG.info(
-                    "Selected response kind=%s category=%s", response.kind, response.category_id
+                    "Selected response kind=%s category=%s lesson=%s",
+                    response.kind,
+                    response.category_id,
+                    response.lesson_id,
                 )
                 prepared = speech.prepare(response.text)
                 if cancelled.is_set():
@@ -69,6 +72,8 @@ def session(config, bank, animation, speech, recognition, cancelled, once=False,
                 animation.set_mode("talking")
                 try:
                     speech.play(prepared, cancelled, animation.check)
+                    if not cancelled.is_set():
+                        bank.mark_spoken(response)
                 finally:
                     if not cancelled.is_set():
                         animation.set_mode("settle")
@@ -180,7 +185,8 @@ def main(argv=None):
     signal.signal(signal.SIGTERM, lambda *_: cancelled.set())
     try:
         config = load_config(config_path)
-        bank = ResponseBank.load(args.responses, random.Random(args.seed))
+        history_path = None if args.simulate else ROOT / ".cache/response-history.json"
+        bank = ResponseBank.load(args.responses, random.Random(args.seed), history_path)
         LOG.info("Loaded %s editable categories", len(bank.categories))
         if not args.simulate:
             ownership = ControllerLock()

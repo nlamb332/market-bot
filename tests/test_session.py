@@ -45,9 +45,16 @@ class FakeRecognition:
         return self.answer
 
 
-def exercise(wake="", question="positioning", playback_error=False, cancelled_during_wake=False):
+def exercise(
+    wake="",
+    question="positioning",
+    playback_error=False,
+    cancelled_during_wake=False,
+    cancelled_during_playback=False,
+    events=None,
+):
     config = RobotConfig()
-    events = []
+    events = [] if events is None else events
     recognition = FakeRecognition(events, wake, question)
     animation = FakeAnimation(events)
     cancelled = threading.Event()
@@ -69,8 +76,13 @@ def exercise(wake="", question="positioning", playback_error=False, cancelled_du
         events.append("play")
         if playback_error:
             raise RuntimeError("speaker failed")
+        if cancelled_during_playback:
+            stop.set()
 
-    bank = SimpleNamespace(choose=lambda text: Response("category", "positioning", text))
+    bank = SimpleNamespace(
+        choose=lambda text: Response("category", "positioning", text),
+        mark_spoken=lambda response: events.append("recorded spoken"),
+    )
     speech = SimpleNamespace(prepare=prepare, play=play)
     try:
         session(config, bank, animation, speech, recognition, cancelled, once=True)
@@ -84,6 +96,7 @@ def test_one_question_and_animation_spans_playback():
     assert events.count("wake") == events.count("play") == 1
     assert events.index("talking") < events.index("play") < events.index("settle")
     assert events.count("capture enabled") == 2
+    assert events.index("play") < events.index("recorded spoken") < events.index("settle")
 
 
 def test_wake_and_question_in_same_utterance_does_not_relisten():
@@ -98,8 +111,16 @@ def test_silence_and_cancel_do_not_speak():
 
 
 def test_playback_error_propagates_for_service_recovery():
+    events = []
     with pytest.raises(RuntimeError, match="speaker failed"):
-        exercise(playback_error=True)
+        exercise(playback_error=True, events=events)
+    assert "recorded spoken" not in events
+
+
+def test_cancelled_playback_does_not_consume_a_phrase():
+    events = exercise(cancelled_during_playback=True)
+    assert "play" in events
+    assert "recorded spoken" not in events
 
 
 def test_startup_marker_is_specific_to_current_boot(tmp_path):
