@@ -1,6 +1,6 @@
 {
   "wake_phrase": "Hello Market Bot",
-  "wake_aliases": [],
+  "wake_aliases": ["hello market bought"],
   "wake_angle": 120,
   "startup_amplitude": 30,
   "question_timeout": 8,
@@ -14,6 +14,10 @@
     "pcm_volume": 100,
     "voice": "en-us",
     "words_per_minute": 150,
+    "tts_engine": "piper",
+    "piper_model": "models/piper/en_US-lessac-medium.onnx",
+    "length_scale": 1.0,
+    "sentence_silence": 0.20,
     "sample_rate": 16000,
     "capture_channels": 2,
     "microphone_channel": 1,

@@ -49,6 +49,8 @@ bash scripts/setup_pi.sh
 
 This installs OS audio tools, a dedicated `.venv`, Pi libraries, and the small Vosk English model. It copies `config/robot.example.json` to `config/robot.json` only if a local configuration is absent. It writes the installed dependency versions to ignored `requirements.installed.txt`, then runs device checks. Version ranges are intentional until the native packages are physically verified on this Pi; the Vosk package is pinned to its available 0.3.45 release.
 
+Setup also installs Piper 1.8.0, downloads the US English Lessac medium neural voice, and generates cached audio for all 54 lessons plus identity and fallback answers. This first pass needs internet and can take several minutes on a Pi 3; progress is printed for every phrase. Cached playback and recognition run offline afterward.
+
 The script does not replace the working HAT driver or ALSA mixer routing. It assumes I2C and the ReSpeaker overlay already work. If permissions require adjustment, add the normal Pi user to `audio`, `i2c`, and `gpio`, then log out and back in. Run the app as that normal user, not with sudo.
 
 ```bash
@@ -90,6 +92,32 @@ This uses real hardware and speaker but supplies text instead of using the micro
 Say the wake phrase, wait for the arm gesture, then ask a topic. Confirm the reply, eye/head/arm animation, and return to listening. Repeat without `--once` for continuous operation. Use `--skip-startup` only when deliberately skipping the boot test during manual development. Use `--diagnostic-transcripts` only when you want recognized speech included in logs.
 
 If capture is weak, the existing microphone gain controls still apply. `audio.microphone_channel` selects left 0 or right 1 from stereo capture, so a stronger microphone can be used without averaging the two channels. Card identity is discovered by name, not by a changeable card number. `audio.pcm_volume` defaults to the previously preferred 100.
+
+## Voice and recognition checks
+
+The default speech engine is **Piper neural TTS**, with an additional 0.20-second pause between sentences. Piper uses its learned pronunciation and prosody; course acronyms such as ADPLAN, CLV, and TAM are expanded only when synthesizing speech. Lesson values in the workbook/JSON retain their wording. The former eSpeak engine remains available explicitly through `audio.tts_engine: "espeak"`; no automatic fallback hides a missing neural voice.
+
+To upgrade an existing installation after updating its source:
+
+```bash
+.venv/bin/python -m pip install -e '.[pi]'
+.venv/bin/python scripts/setup_voice.py
+.venv/bin/python scripts/test_voice.py
+```
+
+`setup_voice.py` adds the heard wake alias **"hello market bought"**, downloads the configured Piper voice when needed, and caches all answers. It preserves existing joint settings, microphone selection, and volume, saving the original local configuration under ignored `.cache/robot-before-voice-update.json`. Existing explicitly selected TTS engines are retained. `test_voice.py` plays a cadence sample through the HAT without driving eyes or servos.
+
+For Piper, `audio.length_scale` controls speed (1.0 normal, 1.1 slower), and `audio.sentence_silence` controls added seconds between sentences. `words_per_minute` applies only to eSpeak. After changing Piper settings or lesson text, rerun `scripts/setup_voice.py` to refresh the cache. Voice contents, engine version, speed, and pause settings are included in cache keys, so old eSpeak audio is not reused for Piper.
+
+Recognition builds separate Vosk grammars for wake listening and the question, using the actual bucket aliases and identity triggers. Both bare topics and common question forms are included, including a wake phrase and question in one utterance. "Position" is a positioning alias; "ad plan" supports the ADPLAN framework. An unknown-word route remains available so unsupported speech can fall back. Vocabulary filtering skips words absent from the installed model: hints cannot teach a model a new pronunciation. No rule maps the unrelated word "cynic" to positioning.
+
+A wake prefix split by a short pause (such as a separate "hello" result) is carried forward for at most two seconds. Decoder state and old audio are reset between listening phases. The `sleeping` / `listening` log state is emitted after capture resumes, so it indicates readiness to speak.
+
+```bash
+.venv/bin/python -m market_bot --skip-startup --once --diagnostic-transcripts
+```
+
+Try "Hello Market Bot, tell me about positioning," then repeat for pricing or strategy. These changes require a new real-microphone check at the intended distance; a synthetic speech test does not establish accuracy for a human speaker in the room.
 
 ## Editable categories and answers
 
@@ -174,7 +202,7 @@ ruff format --check .
 
 Simulation uses text input and prints the spoken answer; it does not access GPIO, ALSA, a microphone, or a speech model. The simulation command without `--text` opens an interactive text loop requiring the wake phrase. Animation trajectories still run against a simulated backend. On restricted Windows environments, use a writable existing parent for pytest's `--basetemp` option.
 
-CI checks Python 3.11/3.13, tests, formatting, simulation preflight, and Vosk import on Linux x86_64. Pi ARM64 package compatibility, microphone accuracy, actual joint travel, and physical smoothness require on-device validation.
+CI checks Python 3.11/3.13, tests, formatting, and simulation preflight. A separate Linux x86_64 check installs real Piper and Vosk, synthesizes sample speech, and tests wake/topic decoding against the downloaded models. Pi ARM64 runtime performance, microphone accuracy, actual joint travel, and physical smoothness require on-device validation. Piper 1.8.0 publishes ARM64 stable-ABI wheels; this is package availability, not a Pi performance measurement.
 
 ## Design and data handling
 
@@ -183,3 +211,5 @@ One worker owns I2C, prioritizing 50 Hz servo-target updates and sending OLED fr
 No raw microphone recordings are saved. Normal logs include states and selected category IDs, not speech transcripts. `--diagnostic-transcripts` is an explicit opt-in to transcript logs. Model weights, caches, local configuration, and recordings are excluded from Git. The fixed model downloader uses the official HTTPS URL, checks archive paths/sizes, and records a download digest; that digest is not independent publisher verification.
 
 References: [Vosk](https://alphacephei.com/vosk/), [English model](https://alphacephei.com/vosk/models), [PCA9685](https://docs.circuitpython.org/projects/pca9685/en/latest/), [SSD1306](https://docs.circuitpython.org/projects/ssd1306/en/latest/), [boot services](https://learn.adafruit.com/python-virtual-environment-usage-on-raspberry-pi/automatically-running-at-boot).
+
+Speech references: [Piper Python API](https://github.com/OHF-Voice/piper1-gpl/blob/v1.8.0/docs/API_PYTHON.md), [Piper 1.8.0 platform wheels](https://pypi.org/project/piper-tts/1.8.0/#files), [Vosk runtime vocabulary adaptation](https://alphacephei.com/vosk/adaptation).

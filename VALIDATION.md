@@ -2,6 +2,15 @@
 
 This record distinguishes software validation from physical robot validation.
 
+## Neural voice and domain recognition, 2026-11-29
+
+- Replaced default eSpeak synthesis with Piper 1.8.0 / Lessac medium, sentence pauses, acronym pronunciation, voice-aware cached WAVs, and an upgrade/precache script.
+- Added the observed "hello market bought" alias, bounded split-wake handling, separate domain grammars generated from live response aliases, dictionary filtering, and the positioning alias "position".
+- Local Windows / Python 3.13: **93 tests passed**, including cache invalidation, sentence spacing, failed synthesis cleanup, wake alias/split handling, decoder phase selection, and preservation of local configuration during migration.
+- Local lint, formatting, compilation, workbook synchronization, and Git whitespace checks: **passed**.
+- Native Windows dependency validation was blocked by automatic approval review after an unrelated Visual Studio telemetry endpoint was attempted. That endpoint was not retried. Local unit tests use isolated speech fakes; they are not evidence of native audio quality.
+- A Linux CI integration check uses actual Piper/Vosk models and synthesized audio to exercise wake parsing and topic routing. Its result must be inspected separately. Real HAT microphone accuracy, perceived voice quality, and Pi 3 latency remain on-device checks.
+
 ## Lessons and weighted selection, 2026-11-29
 
 - Imported the exact Lessons-only workbook: **54 indexed lessons, 15 buckets**, with each bucket containing at least three lessons. The stored workbook SHA-256 and import check verify the JSON source.

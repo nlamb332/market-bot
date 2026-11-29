@@ -11,6 +11,7 @@ if [[ ! -e config/robot.json ]]; then
     cp config/robot.example.json config/robot.json
 fi
 .venv/bin/python scripts/download_model.py
+.venv/bin/python scripts/setup_voice.py
 .venv/bin/python -m pip freeze > requirements.installed.txt
 .venv/bin/python -m market_bot --doctor
 printf '\nSetup complete. Review config/robot.json, then test in the foreground.\n'

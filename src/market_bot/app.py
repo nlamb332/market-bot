@@ -34,8 +34,8 @@ def session(config, bank, animation, speech, recognition, cancelled, once=False,
         while not cancelled.is_set():
             animation.check()
             animation.set_mode("idle")
-            state("sleeping")
             recognition.resume()
+            state("sleeping")
             if text is None:
                 tail = recognition.wait_wake(cancelled, animation.check)
             else:
@@ -51,8 +51,8 @@ def session(config, bank, animation, speech, recognition, cancelled, once=False,
                 break
             question = tail
             if not question:
+                recognition.resume("question")
                 state("listening")
-                recognition.resume()
                 question = recognition.question(cancelled, animation.check)
                 recognition.pause()
             if cancelled.is_set():
@@ -113,6 +113,15 @@ def doctor(config, root, simulate):
     ):
         print(name, importlib.metadata.version(name))
     from vosk import KaldiRecognizer  # noqa: F401
+
+    if config.audio.tts_engine == "piper":
+        print("piper-tts", importlib.metadata.version("piper-tts"))
+        from piper import PiperVoice  # noqa: F401
+
+        from .tts import SpeechCache
+
+        SpeechCache(config.audio, root / ".cache/speech", root).validate()
+        print("Neural voice:", config.audio.piper_model)
 
     model = Path(config.model_path)
     if not model.is_absolute():
@@ -194,14 +203,18 @@ def main(argv=None):
         if args.doctor:
             doctor(config, ROOT, args.simulate)
             return 0
-        speech = SimSpeech() if args.simulate else Speech(config.audio, ROOT / ".cache/speech")
+        speech = (
+            SimSpeech() if args.simulate else Speech(config.audio, ROOT / ".cache/speech", ROOT)
+        )
         hardware = SimHardware(config) if args.simulate else PiHardware(config)
         animation = Animation(config, hardware, seed=args.seed)
         if args.simulate or args.text is not None:
             recognition = TextRecognizer(config)
         else:
             loader = ThreadPoolExecutor(max_workers=1, thread_name_prefix="market-bot-model")
-            future = loader.submit(Recognizer, config, ROOT, args.diagnostic_transcripts)
+            future = loader.submit(
+                Recognizer, config, ROOT, args.diagnostic_transcripts, bank.recognition_phrases()
+            )
         animation.start()
         marker = Path(os.environ.get("RUNTIME_DIRECTORY", str(ROOT / ".cache"))) / "startup-boot-id"
         key = boot_key()

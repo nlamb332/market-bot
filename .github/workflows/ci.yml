@@ -25,5 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install vosk==0.3.45
-      - run: python -c "from vosk import Model, KaldiRecognizer; print('Vosk Python 3.13 import passed (x86_64); Pi validation is separate')"
+      - run: python -m pip install -e . vosk==0.3.45 piper-tts==1.8.0
+      - run: python scripts/download_model.py
+      - run: python scripts/setup_voice.py --skip-cache
+      - run: python scripts/speech_smoke.py

@@ -1,7 +1,6 @@
 """ALSA audio with stable card IDs, bounded capture, and cached offline TTS."""
 
 import array
-import hashlib
 import logging
 import queue
 import re
@@ -12,6 +11,8 @@ import tempfile
 import threading
 import time
 from pathlib import Path
+
+from .tts import SpeechCache
 
 LOG = logging.getLogger(__name__)
 
@@ -175,9 +176,12 @@ class Microphone:
 
 
 class Speech:
-    def __init__(self, config, cache_dir):
+    def __init__(self, config, cache_dir, project_root=None):
         self.config, self.cache_dir = config, Path(cache_dir)
-        for tool in ("espeak-ng", "aplay", "amixer"):
+        tools = ["aplay", "amixer"]
+        if config.tts_engine == "espeak":
+            tools.append("espeak-ng")
+        for tool in tools:
             if shutil.which(tool) is None:
                 raise RuntimeError(f"Missing {tool}; run scripts/setup_pi.sh")
         self.card = find_card(config.card_contains)
@@ -187,41 +191,11 @@ class Speech:
             stdout=subprocess.DEVNULL,
             timeout=10,
         )
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.cache = SpeechCache(config, cache_dir, project_root or Path(cache_dir).parents[1])
+        self.cache.validate()
 
     def prepare(self, text):
-        signature = f"espeak-ng-v1|{self.config.voice}|{self.config.words_per_minute}|{text}"
-        path = self.cache_dir / (hashlib.sha256(signature.encode()).hexdigest() + ".wav")
-        if path.exists() and path.stat().st_size > 44:
-            return path
-        temporary = None
-        try:
-            with tempfile.NamedTemporaryFile(
-                dir=self.cache_dir, suffix=".wav", delete=False
-            ) as stream:
-                temporary = Path(stream.name)
-            subprocess.run(
-                [
-                    "espeak-ng",
-                    "-v",
-                    self.config.voice,
-                    "-s",
-                    str(self.config.words_per_minute),
-                    "-a",
-                    "100",
-                    "-w",
-                    str(temporary),
-                    "--",
-                    text,
-                ],
-                check=True,
-                timeout=30,
-            )
-            temporary.replace(path)
-            return path
-        finally:
-            if temporary is not None:
-                temporary.unlink(missing_ok=True)
+        return self.cache.prepare(text)
 
     def play(self, prepared, cancelled, health_check):
         process = subprocess.Popen(

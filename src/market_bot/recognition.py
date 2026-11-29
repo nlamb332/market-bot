@@ -6,13 +6,34 @@ import time
 from pathlib import Path
 
 from .audio import Microphone
-from .responses import wake_tail
+from .responses import normalize, wake_tail
 
 LOG = logging.getLogger(__name__)
 
+QUESTION_PREFIXES = (
+    "",
+    "tell me about ",
+    "tell me something about ",
+    "teach me about ",
+    "give me a lesson about ",
+    "explain ",
+    "what is ",
+    "what are ",
+    "i want to learn about ",
+)
+
+
+def build_grammars(config, topic_phrases):
+    """Keep same-utterance wake + question support with a domain-specific language model."""
+    topics = {normalize(p) for p in topic_phrases if normalize(p)} | {"who are you"}
+    questions = {prefix + topic for prefix in QUESTION_PREFIXES for topic in topics}
+    wakes = {normalize(p) for p in (config.wake_phrase, *config.wake_aliases)}
+    combined = wakes | {wake + " " + question for wake in wakes for question in questions}
+    return {"wake": sorted(combined) + ["[unk]"], "question": sorted(questions) + ["[unk]"]}
+
 
 class Recognizer:
-    def __init__(self, config, project_root, diagnostics=False):
+    def __init__(self, config, project_root, diagnostics=False, topic_phrases=()):
         from vosk import KaldiRecognizer, Model, SetLogLevel
 
         SetLogLevel(-1)
@@ -24,6 +45,38 @@ class Recognizer:
         self.config, self.diagnostics = config, diagnostics
         self.model = Model(str(model_path))
         self.recognizer_type = KaldiRecognizer
+        grammars = build_grammars(config, topic_phrases)
+        words = {
+            word
+            for phrases in grammars.values()
+            for phrase in phrases
+            if phrase != "[unk]"
+            for word in phrase.split()
+        }
+        supported = {word for word in words if self.model.vosk_model_find_word(word) >= 0}
+        missing = sorted(words - supported)
+        if missing:
+            LOG.info("Recognition vocabulary skips model-unknown words: %s", ", ".join(missing))
+        self.grammars = {
+            phase: [
+                phrase
+                for phrase in phrases
+                if phrase == "[unk]" or set(phrase.split()) <= supported
+            ]
+            for phase, phrases in grammars.items()
+        }
+        if len(self.grammars["wake"]) <= 1:
+            raise RuntimeError("The speech model cannot represent any configured wake phrase")
+        self.decoders = {}
+        for phase, phrases in self.grammars.items():
+            self.decoders[phase] = KaldiRecognizer(
+                self.model, config.audio.sample_rate, json.dumps(phrases)
+            )
+        LOG.info(
+            "Domain recognition ready: %s wake phrases, %s question phrases",
+            len(self.grammars["wake"]),
+            len(self.grammars["question"]),
+        )
         self.microphone = Microphone(config.audio)
         self.decoder = None
 
@@ -34,8 +87,9 @@ class Recognizer:
         self.microphone.set_paused(True)
         self.decoder = None
 
-    def resume(self):
-        self.decoder = self.recognizer_type(self.model, self.config.audio.sample_rate)
+    def resume(self, phase="wake"):
+        self.decoder = self.decoders[phase]
+        self.decoder.Reset()
         self.microphone.set_paused(False)
 
     def _next(self):
@@ -52,13 +106,30 @@ class Recognizer:
 
     def wait_wake(self, cancelled, health_check):
         phrases = [self.config.wake_phrase, *self.config.wake_aliases]
+        # A short pause after "Hello" can make Vosk finalize it separately.
+        prefixes = {
+            " ".join(words[:end])
+            for phrase in phrases
+            for words in [normalize(phrase).split()]
+            for end in range(1, len(words))
+        }
+        carry, carried_at = "", 0.0
         while not cancelled.is_set():
             health_check()
             final, _ = self._next()
             if final:
-                tail = wake_tail(final, phrases)
+                now = time.monotonic()
+                candidate = (carry + " " + final) if carry and now - carried_at <= 2.0 else final
+                tail = wake_tail(candidate, phrases)
                 if tail is not None:
                     return tail
+                words = normalize(candidate).split()
+                carry = max(
+                    (p for p in prefixes if " ".join(words[-len(p.split()) :]) == p),
+                    key=len,
+                    default="",
+                )
+                carried_at = now
         return None
 
     def question(self, cancelled, health_check):
@@ -94,7 +165,7 @@ class TextRecognizer:
     def pause(self):
         pass
 
-    def resume(self):
+    def resume(self, phase="wake"):
         pass
 
     def wait_wake(self, cancelled, health_check):

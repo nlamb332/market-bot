@@ -57,3 +57,18 @@ def test_unknown_keys_rejected_instead_of_silently_ignored(tmp_path):
     path.write_text(json.dumps({"wake_prhase": "hello"}))
     with pytest.raises(ValueError, match="Invalid robot configuration"):
         load_config(path)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"tts_engine": "unknown"},
+        {"piper_model": ""},
+        {"length_scale": float("nan")},
+        {"sentence_silence": -1},
+        {"length_scale": 0.1},
+    ],
+)
+def test_invalid_neural_voice_settings_are_rejected(change):
+    with pytest.raises(ValueError):
+        replace(AudioConfig(), **change)

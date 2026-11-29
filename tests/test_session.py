@@ -30,7 +30,7 @@ class FakeRecognition:
     def start(self):
         self.events.append("mic started")
 
-    def resume(self):
+    def resume(self, phase="wake"):
         self.paused = False
         self.events.append("capture enabled")
 

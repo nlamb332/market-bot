@@ -59,6 +59,10 @@ class AudioConfig:
     pcm_volume: int = 100
     voice: str = "en-us"
     words_per_minute: int = 150
+    tts_engine: str = "piper"
+    piper_model: str = "models/piper/en_US-lessac-medium.onnx"
+    length_scale: float = 1.0
+    sentence_silence: float = 0.20
     sample_rate: int = 16000
     capture_channels: int = 2
     microphone_channel: int = 1
@@ -69,6 +73,12 @@ class AudioConfig:
             raise ValueError("audio.card_contains must identify the HAT")
         if not isinstance(self.voice, str) or not self.voice.strip():
             raise ValueError("audio.voice must not be empty")
+        if self.tts_engine not in ("piper", "espeak"):
+            raise ValueError("audio.tts_engine must be piper or espeak")
+        if not isinstance(self.piper_model, str) or not self.piper_model.strip():
+            raise ValueError("audio.piper_model must not be empty")
+        finite(self.length_scale, "audio.length_scale", 0.5, 2)
+        finite(self.sentence_silence, "audio.sentence_silence", 0, 1)
         for key, low, high in (
             ("pcm_volume", 0, 100),
             ("words_per_minute", 80, 300),
@@ -96,7 +106,7 @@ class RobotConfig:
     )
     audio: AudioConfig = field(default_factory=AudioConfig)
     wake_phrase: str = "Hello Market Bot"
-    wake_aliases: tuple[str, ...] = ()
+    wake_aliases: tuple[str, ...] = ("hello market bought",)
     wake_angle: float = 120
     startup_amplitude: float = 30
     question_timeout: float = 8

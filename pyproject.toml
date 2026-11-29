@@ -17,6 +17,7 @@ pi = [
   "gpiod>=2.2.2,<3; sys_platform == 'linux'",
   "vosk==0.3.45",
   "cffi>=1.17,<3",
+  "piper-tts==1.8.0",
 ]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 

@@ -222,3 +222,10 @@ class ResponseBank:
         weights = [1.0 / (1 + counts[key]) ** 2 for key in lesson_ids]
         index = self.rng.choices(range(len(responses)), weights=weights, k=1)[0]
         return Response("category", identifier, responses[index], lesson_ids[index])
+
+    def recognition_phrases(self):
+        """Use the same editable topic vocabulary for recognition and answer routing."""
+        return sorted(
+            set(self.identity_triggers)
+            | {trigger for _, triggers, _ in self.categories for trigger in triggers}
+        )

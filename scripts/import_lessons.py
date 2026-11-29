@@ -34,6 +34,7 @@ DEFAULT_TRIGGERS = {
     "positioning": [
         "positioning",
         "positioning statement",
+        "position",
         "frame of reference",
         "value proposition",
         "reasons to believe",
@@ -59,7 +60,7 @@ DEFAULT_TRIGGERS = {
         "brand architecture",
         "brand extension",
     ],
-    "advertising": ["advertising", "ad", "ads", "creative brief", "ADPLAN"],
+    "advertising": ["advertising", "ad", "ads", "creative brief", "ADPLAN", "ad plan"],
     "customer_experience": [
         "customer experience",
         "experience",

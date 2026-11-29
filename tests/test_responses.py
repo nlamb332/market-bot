@@ -115,6 +115,15 @@ def test_common_verb_made_does_not_accidentally_select_positioning():
     assert bank.choose("Tell me about the MADE framework").category_id == "positioning"
 
 
+def test_recognition_vocabulary_comes_from_live_buckets_without_invented_corrections():
+    bank = ResponseBank.load(DATA, random.Random(7))
+    assert "positioning" in bank.recognition_phrases()
+    assert "position" in bank.recognition_phrases()
+    assert "who are you" in bank.recognition_phrases()
+    assert bank.choose("tell me about position").category_id == "positioning"
+    assert bank.choose("cynic").kind == "fallback"
+
+
 class SelectIndex:
     def __init__(self):
         self.index = 0
