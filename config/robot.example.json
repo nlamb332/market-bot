@@ -16,7 +16,7 @@
     "words_per_minute": 150,
     "tts_engine": "piper",
     "piper_model": "models/piper/en_US-lessac-medium.onnx",
-    "length_scale": 1.0,
+    "length_scale": 1.1,
     "sentence_silence": 0.20,
     "sample_rate": 16000,
     "capture_channels": 2,
@@ -25,7 +25,7 @@
   },
   "servos": {
     "head": {"channel": 0, "min_us": 750, "max_us": 2250, "min_angle": 45, "max_angle": 135, "neutral": 90, "inverted": false, "talk_amplitude": 14, "max_speed": 100, "max_acceleration": 600},
-    "left_arm": {"channel": 1, "min_us": 750, "max_us": 2250, "min_angle": 45, "max_angle": 135, "neutral": 90, "inverted": false, "talk_amplitude": 18, "max_speed": 100, "max_acceleration": 600},
-    "right_arm": {"channel": 2, "min_us": 750, "max_us": 2250, "min_angle": 45, "max_angle": 135, "neutral": 90, "inverted": false, "talk_amplitude": 18, "max_speed": 100, "max_acceleration": 600}
+    "left_arm": {"channel": 1, "min_us": 750, "max_us": 2250, "min_angle": 30, "max_angle": 150, "neutral": 90, "inverted": false, "talk_amplitude": 18, "max_speed": 100, "max_acceleration": 600},
+    "right_arm": {"channel": 2, "min_us": 750, "max_us": 2250, "min_angle": 30, "max_angle": 150, "neutral": 90, "inverted": false, "talk_amplitude": 18, "max_speed": 100, "max_acceleration": 600}
   }
 }

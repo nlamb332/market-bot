@@ -61,7 +61,7 @@ Doctor validates configuration, required package versions/import, model presence
 
 ## Joint limits and physical validation
 
-Edit `config/robot.json` before using mounted joints. Default soft limits are 45–135 commanded degrees, neutral 90, startup amplitude 30. The startup stays within 60–120 with these defaults. The wake gesture explicitly requires 120 to be inside both arms' soft limits.
+Edit `config/robot.json` before using mounted joints. Default arm soft limits are 30–150 commanded degrees (120 degrees total travel); the head uses 45–135. Neutral is 90 and startup amplitude is 30. The startup stays within 60–120 with these defaults. The wake gesture explicitly requires 120 to be inside both arms' soft limits. These limits define allowed travel; talking gestures use smaller excursions. Existing local configurations retain their explicit calibrated limits when the source is updated.
 
 `min_us` and `max_us` map nominal 0 and 180 command values to pulses. Defaults 750–2250 us are an initial range, **not a measured 180-degree physical range**. Each joint has separate calibration, inversion, neutral, and limits. Set `inverted` for the physically mirrored arm if needed. The pulse resolution is approximately 4.88 us at 50 Hz; this software cannot guarantee perfectly smooth slow SG90 movement.
 
@@ -120,7 +120,7 @@ These samples cover a long formula, a list, a question, and acronym delivery. Ch
 
 `setup_voice.py` adds the heard wake alias **"hello market bought"**, downloads the configured Piper voice when needed, and caches all answers. It preserves existing joint settings, microphone selection, and volume, saving the original local configuration under ignored `.cache/robot-before-voice-update.json`. Existing explicitly selected TTS engines are retained. `test_voice.py` plays a cadence sample through the HAT without driving eyes or servos.
 
-For Piper, `audio.length_scale` controls speed (1.0 normal, 1.1 slower), and `audio.sentence_silence` controls added seconds between sentences. `words_per_minute` applies only to eSpeak. After changing Piper settings or lesson text, rerun `scripts/setup_voice.py` to refresh the cache. Voice contents, engine version, speed, and pause settings are included in cache keys, so old eSpeak audio is not reused for Piper.
+For Piper, `audio.length_scale` controls speed; the default is 1.1 for roughly 10% longer speech than the 1.0 baseline. `audio.sentence_silence` controls added seconds between sentences. `words_per_minute` applies only to eSpeak. Existing local configurations retain an explicit `length_scale`; set it to 1.1 to apply the slower pace. After changing Piper settings or lesson text, rerun `scripts/setup_voice.py` to refresh the cache. Voice contents, engine version, speed, and pause settings are included in cache keys, so old eSpeak audio is not reused for Piper.
 
 Cached WAVs are checked for a complete PCM payload in bounded chunks. Corrupt or truncated audio is regenerated before playback, including files whose headers remain readable.
 

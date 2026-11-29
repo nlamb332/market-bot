@@ -82,7 +82,7 @@ def test_model_and_delivery_changes_invalidate_old_audio(tmp_path, monkeypatch):
     cache.model_path.write_bytes(b"test model version two")
     replacement = SpeechCache(cache.config, cache.cache_dir, tmp_path)
     assert replacement.prepare("A lesson.") != old
-    slower = SpeechCache(replace(cache.config, length_scale=1.1), cache.cache_dir, tmp_path)
+    slower = SpeechCache(replace(cache.config, length_scale=1.2), cache.cache_dir, tmp_path)
     assert slower.prepare("A lesson.") != replacement.prepare("A lesson.")
 
 

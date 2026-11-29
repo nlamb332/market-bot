@@ -65,7 +65,7 @@ class AudioConfig:
     words_per_minute: int = 150
     tts_engine: str = "piper"
     piper_model: str = "models/piper/en_US-lessac-medium.onnx"
-    length_scale: float = 1.0
+    length_scale: float = 1.1
     sentence_silence: float = 0.20
     sample_rate: int = 16000
     capture_channels: int = 2
@@ -104,8 +104,8 @@ class RobotConfig:
     servos: dict[str, ServoConfig] = field(
         default_factory=lambda: {
             "head": ServoConfig(0),
-            "left_arm": ServoConfig(1),
-            "right_arm": ServoConfig(2),
+            "left_arm": ServoConfig(1, min_angle=30, max_angle=150),
+            "right_arm": ServoConfig(2, min_angle=30, max_angle=150),
         }
     )
     audio: AudioConfig = field(default_factory=AudioConfig)

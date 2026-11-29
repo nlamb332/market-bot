@@ -24,7 +24,7 @@ def upgrade_config(path, backup_dir):
     audio = revised.setdefault("audio", {})
     audio.setdefault("tts_engine", "piper")
     audio.setdefault("piper_model", "models/piper/en_US-lessac-medium.onnx")
-    audio.setdefault("length_scale", 1.0)
+    audio.setdefault("length_scale", 1.1)
     audio.setdefault("sentence_silence", 0.20)
     if revised != data:
         backup_dir.mkdir(parents=True, exist_ok=True)
