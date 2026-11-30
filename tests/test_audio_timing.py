@@ -3,6 +3,7 @@ import threading
 import pytest
 
 from market_bot.audio import SimSpeech, Speech
+from market_bot.config import AudioConfig
 from market_bot.speech_timing import SpeechTimeline
 
 
@@ -29,11 +30,13 @@ class FakeProcess:
 def make_speech():
     speech = Speech.__new__(Speech)
     speech.card = "TestCard"
+    speech.config = AudioConfig()
     speech._timelines = {}
     return speech
 
 
 def test_speech_play_callback_after_launch_and_cleanup(monkeypatch):
+    monkeypatch.setattr("market_bot.audio.subprocess.run", lambda *a, **k: None)
     proc = FakeProcess()
     launched = []
     monkeypatch.setattr(

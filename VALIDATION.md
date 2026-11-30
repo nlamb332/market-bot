@@ -2,6 +2,12 @@
 
 This record distinguishes software validation from physical robot validation.
 
+## Cold-boot playback volume, 2026-11-30
+
+- User-provided mixer snapshots show quiet PCM at 80/127 (63%, -23.5 dB), versus loud PCM at 127/127 (100%, 0 dB). Restarting the service restores loud playback, which remains loud after Ethernet is disconnected. The process that changes PCM during boot has not been identified.
+- Speech now reapplies the configured PCM level immediately before every playback as well as at initialization. The mixer command completes before the player launches and before the animation callback. A mixer failure prevents playback, and cancellation is checked again after the mixer operation.
+- Regression tests simulate external mixer resets between responses at configured levels of both 100% and 65%, and verify that failed mixer configuration prevents player launch. Local suite: **202 tests passed**; Ruff lint and formatting checks passed for the changed Python files. On-device cold-boot verification remains pending installation on the Pi.
+
 ## Tested travel speeds and expressive arm motion, 2026-11-30
 
 - Main animation now uses finite moves with brief cosine velocity ramps between held targets. Cruise settings are 400 commanded degrees/second for the head and 150 for both arms. Short moves and endpoint ramps can be slower; these are command rates, not measured shaft speeds.

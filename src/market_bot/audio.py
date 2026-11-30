@@ -186,15 +186,18 @@ class Speech:
             if shutil.which(tool) is None:
                 raise RuntimeError(f"Missing {tool}; run scripts/setup_pi.sh")
         self.card = find_card(config.card_contains)
+        self._apply_volume()
+        self.cache = SpeechCache(config, cache_dir, project_root or Path(cache_dir).parents[1])
+        self.cache.validate()
+        self._timelines = {}
+
+    def _apply_volume(self):
         subprocess.run(
-            ["amixer", "-c", self.card, "sset", "PCM", f"{config.pcm_volume}%"],
+            ["amixer", "-c", self.card, "sset", "PCM", f"{self.config.pcm_volume}%"],
             check=True,
             stdout=subprocess.DEVNULL,
             timeout=10,
         )
-        self.cache = SpeechCache(config, cache_dir, project_root or Path(cache_dir).parents[1])
-        self.cache.validate()
-        self._timelines = {}
 
     def prepare(self, text):
         return self.cache.prepare(text)
@@ -211,6 +214,11 @@ class Speech:
         return cached[1]
 
     def play(self, prepared, cancelled, health_check, on_start=None):
+        if cancelled.is_set():
+            return
+        # Boot-time mixer restoration can overwrite the value set at construction.
+        # Reapply immediately before playback, before starting the animation clock.
+        self._apply_volume()
         if cancelled.is_set():
             return
         process = subprocess.Popen(

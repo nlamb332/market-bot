@@ -1,6 +1,7 @@
 import array
 import sys
 import threading
+from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
@@ -197,3 +198,46 @@ def test_service_stop_during_playback_is_not_reported_as_speaker_failure(monkeyp
     speech = object.__new__(audio.Speech)
     speech.card = "seeed2micvoicec"
     speech.play("cached.wav", cancelled, lambda: None)
+
+
+@pytest.mark.parametrize("volume", [100, 65])
+def test_playback_restores_volume_after_external_mixer_reset(monkeypatch, volume):
+    speech = object.__new__(audio.Speech)
+    speech.card = "seeed2micvoicec"
+    speech.config = replace(AudioConfig(), pcm_volume=volume)
+    mixer = {"volume": 63}
+    played = []
+
+    def apply(command, **kwargs):
+        assert command == ["amixer", "-c", speech.card, "sset", "PCM", f"{volume}%"]
+        assert kwargs["check"] and kwargs["timeout"] == 10
+        mixer["volume"] = volume
+
+    def launch(command):
+        assert command == ["aplay", "-q", "-D", "plughw:CARD=seeed2micvoicec,DEV=0", "cached.wav"]
+        played.append(mixer["volume"])
+        return SimpleNamespace(poll=lambda: 0, returncode=0, stdout=None, stderr=None)
+
+    monkeypatch.setattr(audio.subprocess, "run", apply)
+    monkeypatch.setattr(audio.subprocess, "Popen", launch)
+    for _ in range(2):
+        mixer["volume"] = 63  # A boot/session service restores its own mixer state.
+        speech.play("cached.wav", threading.Event(), lambda: None)
+    assert played == [volume, volume]
+
+
+def test_playback_does_not_launch_when_volume_restore_fails(monkeypatch):
+    speech = object.__new__(audio.Speech)
+    speech.card = "seeed2micvoicec"
+    speech.config = AudioConfig()
+
+    def fail(*args, **kwargs):
+        raise audio.subprocess.CalledProcessError(1, args[0])
+
+    def unexpected_playback(*args, **kwargs):
+        pytest.fail("Playback started despite failed mixer configuration")
+
+    monkeypatch.setattr(audio.subprocess, "run", fail)
+    monkeypatch.setattr(audio.subprocess, "Popen", unexpected_playback)
+    with pytest.raises(audio.subprocess.CalledProcessError):
+        speech.play("cached.wav", threading.Event(), lambda: None)

@@ -91,7 +91,7 @@ This uses real hardware and speaker but supplies text instead of using the micro
 
 Say the wake phrase, wait for the arm gesture, then ask a topic. Confirm the reply, eye/head/arm animation, and return to listening. Repeat without `--once` for continuous operation. Use `--skip-startup` only when deliberately skipping the boot test during manual development. Use `--diagnostic-transcripts` only when you want recognized speech included in logs.
 
-If capture is weak, the existing microphone gain controls still apply. `audio.microphone_channel` selects left 0 or right 1 from stereo capture, so a stronger microphone can be used without averaging the two channels. Card identity is discovered by name, not by a changeable card number. `audio.pcm_volume` defaults to the previously preferred 100.
+If capture is weak, the existing microphone gain controls still apply. `audio.microphone_channel` selects left 0 or right 1 from stereo capture, so a stronger microphone can be used without averaging the two channels. Card identity is discovered by name, not by a changeable card number. `audio.pcm_volume` defaults to the previously preferred 100. The app applies this setting at initialization and immediately before every response, because another boot/session process can restore a quieter PCM level after the app starts. After setting the desired mixer levels on the Pi, `sudo alsactl store seeed2micvoicec` also saves the working HAT state for ALSA restoration.
 
 ## Voice and recognition checks
 
