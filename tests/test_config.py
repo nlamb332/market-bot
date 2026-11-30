@@ -12,6 +12,29 @@ def test_repository_example_loads():
     config = load_config(path)
     assert [s.channel for s in config.servos.values()] == [0, 1, 2]
     assert config.wake_phrase == "Hello Market Bot"
+    assert config.servos["head"].max_speed == 400
+    assert config.servos["left_arm"].max_speed == config.servos["right_arm"].max_speed == 150
+    for name in ("left_arm", "right_arm"):
+        assert config.servos[name].min_angle == 45
+        assert config.servos[name].max_angle == 135
+        assert config.servos[name].talk_amplitude == 45
+
+
+def test_missing_motor_rates_inherit_defaults_by_joint_without_changing_calibration(tmp_path):
+    data = {
+        "servos": {
+            "head": {"channel": 0, "inverted": True, "min_us": 900},
+            "left_arm": {"channel": 1},
+            "right_arm": {"channel": 2, "max_speed": 75},
+        }
+    }
+    path = tmp_path / "robot.json"
+    path.write_text(json.dumps(data))
+    config = load_config(path)
+    assert config.servos["head"].max_speed == 400
+    assert config.servos["head"].inverted and config.servos["head"].min_us == 900
+    assert config.servos["left_arm"].max_speed == 150
+    assert config.servos["right_arm"].max_speed == 75
 
 
 @pytest.mark.parametrize(

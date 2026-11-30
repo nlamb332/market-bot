@@ -2,6 +2,7 @@ from types import SimpleNamespace
 
 from market_bot.animation import Animation
 from market_bot.config import RobotConfig
+from market_bot.motion import neutral
 
 
 def test_eye_only_frame_does_not_advance_the_commanded_motor_state(monkeypatch):
@@ -16,6 +17,50 @@ def test_eye_only_frame_does_not_advance_the_commanded_motor_state(monkeypatch):
     assert animation.limiter.velocity == velocity
     assert animation.last_frame == 0.2
     assert not done
+
+
+def test_main_startup_reaches_tested_cruise_rates_and_finishes_at_rest(monkeypatch):
+    clock = SimpleNamespace(now=0.0)
+    monkeypatch.setattr("market_bot.animation.time.monotonic", lambda: clock.now)
+    config = RobotConfig()
+    animation = Animation(config, object(), seed=3)
+    animation.set_mode("startup")
+    previous = neutral(config)
+    peaks = dict.fromkeys(previous, 0.0)
+    for frame in range(1, 551):
+        clock.now = frame / 50
+        pose, _, done = animation.frame(clock.now)
+        for name, spec in config.servos.items():
+            speed = abs(pose[name] - previous[name]) / 0.02
+            peaks[name] = max(peaks[name], speed)
+            assert speed <= spec.max_speed + 1e-7
+            assert spec.min_angle <= pose[name] <= spec.max_angle
+        previous = pose
+        if done:
+            break
+    assert done and pose == neutral(config)
+    assert peaks["head"] >= 399
+    assert peaks["left_arm"] >= 149 and peaks["right_arm"] >= 149
+
+
+def test_mode_change_during_travel_finishes_and_returns_without_resetting_pose(monkeypatch):
+    clock = SimpleNamespace(now=0.0)
+    monkeypatch.setattr("market_bot.animation.time.monotonic", lambda: clock.now)
+    config = RobotConfig()
+    animation = Animation(config, object(), seed=3)
+    animation.set_mode("wake")
+    previous, _, _ = animation.frame(0.02)
+    clock.now = 0.02
+    animation.set_mode("settle")
+    for frame in range(2, 101):
+        clock.now = frame / 50
+        pose, _, done = animation.frame(clock.now)
+        for name, spec in config.servos.items():
+            assert abs(pose[name] - previous[name]) <= spec.max_speed * 0.02 + 1e-7
+        previous = pose
+        if done:
+            break
+    assert done and pose == neutral(config)
 
 
 def test_completed_old_mode_does_not_signal_a_new_mode_waiter(monkeypatch):

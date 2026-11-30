@@ -24,8 +24,8 @@
     "cooldown_seconds": 0.35
   },
   "servos": {
-    "head": {"channel": 0, "min_us": 750, "max_us": 2250, "min_angle": 45, "max_angle": 135, "neutral": 90, "inverted": false, "talk_amplitude": 14, "max_speed": 100, "max_acceleration": 600},
-    "left_arm": {"channel": 1, "min_us": 750, "max_us": 2250, "min_angle": 30, "max_angle": 150, "neutral": 90, "inverted": false, "talk_amplitude": 18, "max_speed": 100, "max_acceleration": 600},
-    "right_arm": {"channel": 2, "min_us": 750, "max_us": 2250, "min_angle": 30, "max_angle": 150, "neutral": 90, "inverted": false, "talk_amplitude": 18, "max_speed": 100, "max_acceleration": 600}
+    "head": {"channel": 0, "min_us": 750, "max_us": 2250, "min_angle": 45, "max_angle": 135, "neutral": 90, "inverted": false, "talk_amplitude": 14, "max_speed": 400, "max_acceleration": 20000},
+    "left_arm": {"channel": 1, "min_us": 750, "max_us": 2250, "min_angle": 45, "max_angle": 135, "neutral": 90, "inverted": false, "talk_amplitude": 45, "max_speed": 150, "max_acceleration": 7500},
+    "right_arm": {"channel": 2, "min_us": 750, "max_us": 2250, "min_angle": 45, "max_angle": 135, "neutral": 90, "inverted": false, "talk_amplitude": 45, "max_speed": 150, "max_acceleration": 7500}
   }
 }

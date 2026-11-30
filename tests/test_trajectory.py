@@ -4,7 +4,7 @@ import pytest
 
 from market_bot.config import RobotConfig
 from market_bot.motion import neutral
-from market_bot.trajectory import PoseLimiter
+from market_bot.trajectory import PoseLimiter, TravelProfile
 
 
 def test_speed_acceleration_and_continuity_through_abrupt_target_changes():
@@ -58,3 +58,32 @@ def test_worker_stall_does_not_create_large_catchup_jump():
     assert limiter.step(target, 0) == pose
     with pytest.raises(ValueError):
         limiter.step(target, float("nan"))
+
+
+@pytest.mark.parametrize("name", ["head", "left_arm", "right_arm"])
+@pytest.mark.parametrize("target", [60, 90.1, 120])
+def test_travel_profiles_finish_exactly_with_bounded_speed_and_acceleration(name, target):
+    spec = RobotConfig().servos[name]
+    profile = TravelProfile(spec.neutral, target, spec)
+    previous_position, previous_velocity = profile.sample(0)
+    dt = 0.0001
+    elapsed = dt
+    while elapsed <= profile.duration + dt:
+        position, velocity = profile.sample(elapsed)
+        assert min(spec.neutral, target) <= position <= max(spec.neutral, target)
+        assert abs(velocity) <= spec.max_speed + 1e-7
+        assert abs(velocity - previous_velocity) <= spec.max_acceleration * dt + 1e-6
+        assert abs(position - previous_position) <= spec.max_speed * dt + 1e-7
+        previous_position, previous_velocity = position, velocity
+        elapsed += dt
+    assert profile.sample(profile.duration + 1) == (target, 0)
+
+
+def test_in_flight_profile_cannot_be_mistaken_for_rest_near_its_start():
+    base = RobotConfig()
+    config = replace(
+        base, servos={name: replace(spec, max_acceleration=1) for name, spec in base.servos.items()}
+    )
+    limiter = PoseLimiter(config)
+    limiter.step({name: 100 for name in config.servos}, 0.02)
+    assert not limiter.at_rest(neutral(config))

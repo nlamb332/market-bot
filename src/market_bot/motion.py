@@ -4,6 +4,8 @@ import math
 import random
 from dataclasses import dataclass
 
+from .trajectory import TravelProfile
+
 
 def ease(u):
     u = max(0.0, min(1.0, u))
@@ -13,12 +15,6 @@ def ease(u):
     if u > 1 - ramp:
         return 1 - (1 - u) ** 2 / (2 * ramp * (1 - ramp))
     return (u - ramp / 2) / (1 - ramp)
-
-
-def _minimum_jerk(u):
-    """Quintic easing with zero velocity and acceleration at both ends."""
-    u = max(0.0, min(1.0, u))
-    return u**3 * (10 + u * (-15 + 6 * u))
 
 
 def neutral(config):
@@ -31,9 +27,14 @@ def startup_pose(config, elapsed):
     if 0 <= elapsed < 10:
         names = ("head",) if elapsed < 5 else ("left_arm", "right_arm")
         local = elapsed if elapsed < 5 else elapsed - 5
-        # Two cycles with an envelope that begins/ends at rest.
-        envelope = math.sin(math.pi * local / 5) ** 2
-        offset = config.startup_amplitude * envelope * math.sin(4 * math.pi * local / 5)
+        # Held goals let the motor planner use the tested travel speeds instead
+        # of tracking a slow sine wave through thousands of small corrections.
+        if 0.35 <= local < 1.25:
+            offset = config.startup_amplitude
+        elif 2.25 <= local < 3.25:
+            offset = -config.startup_amplitude
+        else:
+            offset = 0
         for name in names:
             pose[name] = config.servos[name].clamp(pose[name] + offset)
     return pose
@@ -47,21 +48,13 @@ def wake_pose(config, elapsed):
         local = elapsed - delay
         if local < 0:
             fraction = 0
-        elif local < 0.35:
-            fraction = ease(local / 0.35)
         elif local < 0.72:
             fraction = 1
-        elif local < 1.08:
-            fraction = 1 - ease((local - 0.72) / 0.36)
         else:
             fraction = 0
         pose[name] = config.servos[name].clamp(
             pose[name] + (config.wake_angle - pose[name]) * fraction
         )
-    head = config.servos["head"]
-    pose["head"] = head.clamp(
-        head.neutral + min(2.0, head.talk_amplitude) * math.sin(math.pi * min(1, elapsed / 1.2))
-    )
     return pose
 
 
@@ -95,7 +88,7 @@ def startup_eye(elapsed):
 
 
 class TalkingMotion:
-    """Sparse gestures scheduled inside speech phrases, with stable rest between them."""
+    """Frequent arm-led gestures inside speech phrases, with held poses and short rests."""
 
     def __init__(self, config, rng=None, timeline=None, initial_pose=None):
         self.config = config
@@ -111,20 +104,21 @@ class TalkingMotion:
         available_until = -math.inf
         for start, end in phrases:
             span = max(0.0, end - start)
-            if span < 0.85:
+            if span < 0.81:
                 continue
-            # Reserve phrase margins and avoid overlap so every gesture returns cleanly.
-            duration = self.rng.uniform(0.68, 0.92)
-            low = max(start + 0.12, available_until + 0.12)
-            high = end - duration - 0.12
-            if high < low:
-                continue
-            event_start = self.rng.uniform(low, high)
-            kind = self.rng.choices(("head", "left", "right", "both"), (4, 3, 3, 1))[0]
-            self.events.append((event_start, event_start + duration, kind))
-            available_until = event_start + duration
+            # Fill long phrases with several gestures, rather than selecting
+            # just one gesture at a random point anywhere in the phrase.
+            event_start = max(start + 0.08, available_until + 0.12)
+            while end - 0.08 - event_start >= 0.65:
+                duration = min(self.rng.uniform(0.85, 1.1), end - 0.08 - event_start)
+                kind = self.rng.choices(("head", "left", "right", "both"), (1, 4, 4, 3))[0]
+                self.events.append((event_start, event_start + duration, kind))
+                available_until = event_start + duration
+                event_start = available_until + self.rng.uniform(0.12, 0.25)
         self.events.sort()
         self._targets = {}
+        self._return_at = {}
+        fitted_events = []
         for start, end, kind in self.events:
             names = {
                 "head": ("head",),
@@ -132,11 +126,27 @@ class TalkingMotion:
                 "right": ("right_arm",),
                 "both": ("left_arm", "right_arm"),
             }[kind]
+            fits = True
             for name in names:
-                self._targets[(start, end, name)] = (
-                    self.config.servos[name].talk_amplitude * self.rng.uniform(0.55, 0.9),
-                    self.rng.choice((-1, 1)),
-                )
+                key = (start, end, name)
+                spec = self.config.servos[name]
+                amplitude = spec.talk_amplitude * self.rng.uniform(0.55, 1.0)
+                sign = self.rng.choice((-1, 1))
+                # Reduce amplitude for a short speech interval or a calibrated
+                # slower joint so the return still finishes before the pause.
+                for _ in range(12):
+                    target = spec.clamp(self.rest[name] + sign * amplitude)
+                    travel = TravelProfile(self.rest[name], target, spec).duration
+                    if 2 * travel + 0.08 <= end - start:
+                        break
+                    amplitude *= 0.8
+                else:
+                    fits = False
+                self._targets[key] = (amplitude, sign)
+                self._return_at[key] = end - travel - 0.04
+            if fits:
+                fitted_events.append((start, end, kind))
+        self.events = fitted_events
         self.next_blink = self.rng.uniform(1.2, 2.8)
         self.blink_started = -10.0
 
@@ -150,16 +160,6 @@ class TalkingMotion:
                 break
         if active:
             start, end, kind = active
-            duration = end - start
-            out = min(0.28, duration * 0.34)
-            back = min(0.3, duration * 0.34)
-            local = elapsed - start
-            if local < out:
-                shape = _minimum_jerk(local / out)
-            elif local > duration - back:
-                shape = 1 - _minimum_jerk((local - duration + back) / back)
-            else:
-                shape = 1.0
             names = {
                 "head": ("head",),
                 "left": ("left_arm",),
@@ -170,12 +170,47 @@ class TalkingMotion:
                 spec = self.config.servos[name]
                 key = (start, end, name)
                 amp, sign = self._targets[key]
-                pose[name] = spec.clamp(self.rest[name] + sign * amp * shape)
+                if elapsed < self._return_at[key]:
+                    pose[name] = spec.clamp(self.rest[name] + sign * amp)
         if elapsed >= self.next_blink:
             self.blink_started = elapsed
             self.next_blink = elapsed + self.rng.uniform(2.0, 4.5)
         gaze = max(-1, min(1, (pose["head"] - self.config.servos["head"].neutral) / 30))
         return pose, Eye(blink_opening(elapsed, self.blink_started), gaze)
+
+
+class IdleMotion:
+    """Recurring restrained arm gestures with quiet holds; no finite idle time limit."""
+
+    def __init__(self, config, rng=None):
+        self.config = config
+        self.rng = rng if rng is not None else random.Random()
+        self.rest = neutral(config)
+        self.next_at = self.rng.uniform(2.5, 4.5)
+        self.active = None
+
+    def frame(self, elapsed):
+        pose = dict(self.rest)
+        if self.active is not None and elapsed >= self.active[1]:
+            self.active = None
+            self.next_at = elapsed + self.rng.uniform(2.5, 4.5)
+        if self.active is None and elapsed >= self.next_at:
+            names = self.rng.choices(
+                (("left_arm",), ("right_arm",), ("left_arm", "right_arm")), (4, 4, 1)
+            )[0]
+            targets = {}
+            travel = 0.0
+            for name in names:
+                spec = self.config.servos[name]
+                amplitude = min(24.0, spec.talk_amplitude) * self.rng.uniform(0.55, 1.0)
+                target = spec.clamp(self.rest[name] + self.rng.choice((-1, 1)) * amplitude)
+                targets[name] = target
+                travel = max(travel, TravelProfile(self.rest[name], target, spec).duration)
+            return_at = elapsed + travel + 0.04 + self.rng.uniform(0.35, 0.65)
+            self.active = (return_at, return_at + travel + 0.04, targets)
+        if self.active is not None and elapsed < self.active[0]:
+            pose.update(self.active[2])
+        return pose, Eye()
 
 
 class ListeningMotion:
@@ -186,18 +221,21 @@ class ListeningMotion:
         self.rng = rng if rng is not None else random.Random()
         self.rest = neutral(config)
         self.shifts = []
+        head = config.servos["head"]
         at = self.rng.uniform(2.0, 4.0)
         while at < 30:
-            out = self.rng.uniform(0.35, 0.55)
             hold = self.rng.uniform(1.5, 3.0)
-            back = self.rng.uniform(0.4, 0.6)
+            direction = self.rng.choice((-1, 1)) * self.rng.uniform(0.45, 1)
+            target = head.clamp(head.neutral + direction * min(4.0, head.talk_amplitude))
+            out = TravelProfile(head.neutral, target, head).duration + 0.04
+            back = TravelProfile(target, head.neutral, head).duration + 0.04
             self.shifts.append(
                 (
                     at,
                     at + out,
                     at + out + hold,
                     at + out + hold + back,
-                    self.rng.choice((-1, 1)) * self.rng.uniform(0.45, 1),
+                    direction,
                 )
             )
             at += self.rng.uniform(5.0, 9.0)
@@ -205,17 +243,12 @@ class ListeningMotion:
     def frame(self, elapsed):
         pose = dict(self.rest)
         head = self.config.servos["head"]
-        for start, reached, release, end, direction in self.shifts:
+        for start, _reached, release, end, direction in self.shifts:
             if start <= elapsed <= end:
-                if elapsed < reached:
-                    fraction = _minimum_jerk((elapsed - start) / (reached - start))
-                elif elapsed <= release:
-                    fraction = 1.0
-                else:
-                    fraction = 1 - _minimum_jerk((elapsed - release) / (end - release))
-                pose["head"] = head.clamp(
-                    self.rest["head"] + direction * min(4.0, head.talk_amplitude) * fraction
-                )
+                if elapsed <= release:
+                    pose["head"] = head.clamp(
+                        self.rest["head"] + direction * min(4.0, head.talk_amplitude)
+                    )
                 break
         gaze = max(-1, min(1, (pose["head"] - head.neutral) / 30))
         return pose, Eye(gaze=gaze)

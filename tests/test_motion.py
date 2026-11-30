@@ -15,6 +15,7 @@ from market_bot.motion import (
     startup_pose,
     wake_pose,
 )
+from market_bot.trajectory import PoseLimiter
 
 
 def test_startup_is_two_parallel_windows_and_neutral_at_boundaries():
@@ -64,9 +65,15 @@ def test_talking_varies_all_joints_and_eyes_within_configured_limits():
     assert any(
         max(p[name] for p in poses) - min(p[name] for p in poses) > 0 for name in config.servos
     )
-    # Changes remain bounded; targets are not randomly jumped on every frame.
-    for a, b in zip(poses, poses[1:], strict=False):
-        assert max(abs(a[name] - b[name]) for name in config.servos) < 3
+    # Choreography requests held poses; only the planner's bounded output goes
+    # to the hardware, so a new goal cannot create a full-angle output jump.
+    limiter = PoseLimiter(config)
+    previous = neutral(config)
+    for goal in poses:
+        actual = limiter.step(goal, 0.02)
+        for name, spec in config.servos.items():
+            assert abs(actual[name] - previous[name]) <= spec.max_speed * 0.02 + 1e-8
+        previous = actual
     # Seeded variety emerges over a set of conversational timelines, with no forced cycle.
     moved = set()
     for seed in range(20):

@@ -6,7 +6,15 @@ import threading
 import time
 
 from .eyes import EyeController
-from .motion import ListeningMotion, TalkingMotion, neutral, startup_eye, startup_pose, wake_pose
+from .motion import (
+    IdleMotion,
+    ListeningMotion,
+    TalkingMotion,
+    neutral,
+    startup_eye,
+    startup_pose,
+    wake_pose,
+)
 from .speech_cues import SpeechTimeline
 from .trajectory import PoseLimiter
 
@@ -28,6 +36,7 @@ class Animation:
         self.last_frame = self.started
         self.talking = None
         self.listening = None
+        self.idle = IdleMotion(config, self.rng)
         # Facial timing survives conversational state changes and uses its own RNG.
         self.eyes = EyeController(random.Random(seed))
         self.speech_timeline = None
@@ -67,6 +76,7 @@ class Animation:
                 if mode == "listening"
                 else None
             )
+            self.idle = IdleMotion(self.config, self.rng) if mode == "idle" else None
             if mode != "talking":
                 self.speech_timeline = None
             self.done.clear()
@@ -112,6 +122,9 @@ class Animation:
             elif self.mode == "listening":
                 pose, _ = self.listening.frame(elapsed)
                 finished = False
+            elif self.mode == "idle":
+                pose, _ = self.idle.frame(elapsed)
+                finished = False
             elif self.mode == "settle":
                 pose = neutral(self.config)
                 finished = elapsed >= 0.45
@@ -124,6 +137,8 @@ class Animation:
             if finished:
                 self._completed_generation = self._generation
                 self.mode = "idle"
+                self.started = now
+                self.idle = IdleMotion(self.config, self.rng)
                 self.eyes.set_mode("idle", now)
             return self.last_pose.copy(), eye, finished
 

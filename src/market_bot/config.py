@@ -23,8 +23,8 @@ class ServoConfig:
     neutral: float = 90
     inverted: bool = False
     talk_amplitude: float = 14
-    max_speed: float = 100
-    max_acceleration: float = 600
+    max_speed: float = 150
+    max_acceleration: float = 7500
 
     def __post_init__(self):
         if type(self.channel) is not int or not 0 <= self.channel <= 15:
@@ -41,8 +41,8 @@ class ServoConfig:
         ):
             raise ValueError("Neutral must lie within ordered servo soft limits")
         finite(self.talk_amplitude, "talk_amplitude", 0, 45)
-        finite(self.max_speed, "max_speed", 1, 360)
-        finite(self.max_acceleration, "max_acceleration", 1, 3000)
+        finite(self.max_speed, "max_speed", 1, 600)
+        finite(self.max_acceleration, "max_acceleration", 1, 60000)
         if type(self.inverted) is not bool:
             raise ValueError("inverted must be true or false")
 
@@ -103,9 +103,9 @@ class AudioConfig:
 class RobotConfig:
     servos: dict[str, ServoConfig] = field(
         default_factory=lambda: {
-            "head": ServoConfig(0),
-            "left_arm": ServoConfig(1, min_angle=30, max_angle=150),
-            "right_arm": ServoConfig(2, min_angle=30, max_angle=150),
+            "head": ServoConfig(0, max_speed=400, max_acceleration=20000),
+            "left_arm": ServoConfig(1, min_angle=45, max_angle=135, talk_amplitude=45),
+            "right_arm": ServoConfig(2, min_angle=45, max_angle=135, talk_amplitude=45),
         }
     )
     audio: AudioConfig = field(default_factory=AudioConfig)
@@ -159,7 +159,24 @@ def load_config(path):
         if not isinstance(data, dict):
             raise ValueError("Robot configuration must be an object")
         if "servos" in data:
-            data["servos"] = {name: ServoConfig(**value) for name, value in data["servos"].items()}
+            defaults = RobotConfig().servos
+            data["servos"] = {
+                name: ServoConfig(
+                    **{
+                        **(
+                            {
+                                "max_speed": defaults[name].max_speed,
+                                "max_acceleration": defaults[name].max_acceleration,
+                                "talk_amplitude": defaults[name].talk_amplitude,
+                            }
+                            if name in defaults
+                            else {}
+                        ),
+                        **value,
+                    }
+                )
+                for name, value in data["servos"].items()
+            }
         if "audio" in data:
             data["audio"] = AudioConfig(**data["audio"])
         for key in ("wake_aliases", "oled_addresses"):
