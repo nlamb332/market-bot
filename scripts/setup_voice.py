@@ -8,22 +8,26 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from market_bot.config import load_config
+from market_bot.config import DEFAULT_WAKE_ALIASES, load_config
 from market_bot.responses import ResponseBank, normalize
 from market_bot.tts import SpeechCache
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def upgrade_config(path, backup_dir):
+def upgrade_config(path, backup_dir, voice=None):
     data = json.loads(path.read_text(encoding="utf-8"))
     revised = json.loads(json.dumps(data))
     aliases = revised.setdefault("wake_aliases", [])
-    if normalize("hello market bought") not in {normalize(p) for p in aliases}:
-        aliases.append("hello market bought")
+    for alias in DEFAULT_WAKE_ALIASES:
+        if normalize(alias) not in {normalize(p) for p in aliases}:
+            aliases.append(alias)
     audio = revised.setdefault("audio", {})
     audio.setdefault("tts_engine", "piper")
-    audio.setdefault("piper_model", "models/piper/en_US-lessac-medium.onnx")
+    audio.setdefault("piper_model", "models/piper/en_US-kusal-medium.onnx")
+    if voice is not None:
+        audio["tts_engine"] = "piper"
+        audio["piper_model"] = f"models/piper/{voice}.onnx"
     audio.setdefault("length_scale", 1.1)
     audio.setdefault("sentence_silence", 0.20)
     if revised != data:
@@ -85,12 +89,17 @@ def precache_phrases(bank):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--voice",
+        choices=("en_US-kusal-medium",),
+        help="Select Kusal, keeping volume and cadence settings",
+    )
     parser.add_argument("--skip-cache", action="store_true", help="Install settings/model only")
     args = parser.parse_args()
     path = ROOT / "config/robot.json"
     if not path.exists():
         shutil.copy2(ROOT / "config/robot.example.json", path)
-    upgrade_config(path, ROOT / ".cache")
+    upgrade_config(path, ROOT / ".cache", voice=args.voice)
     config = load_config(path)
     if config.audio.tts_engine == "piper":
         model = Path(config.audio.piper_model)

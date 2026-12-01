@@ -12,7 +12,7 @@ from market_bot.config import RobotConfig, load_config
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def update_config(path, backup_dir):
+def update_config(path, backup_dir, *, full_speaking_range=False):
     path, backup_dir = Path(path), Path(backup_dir)
     original = path.read_bytes()
     config = load_config(path)
@@ -24,6 +24,12 @@ def update_config(path, backup_dir):
         joint["max_speed"] = defaults.max_speed
         joint["max_acceleration"] = defaults.max_acceleration
         if name in ("left_arm", "right_arm"):
+            if full_speaking_range:
+                spec = config.servos[name]
+                joint["talk_amplitude"] = max(
+                    spec.neutral - spec.min_angle, spec.max_angle - spec.neutral
+                )
+                continue
             # Restrict the requested envelope without expanding a narrower
             # calibrated range. Staged validation rejects incompatible neutral/wake poses.
             joint["min_angle"] = max(45, config.servos[name].min_angle)
@@ -58,8 +64,15 @@ def update_config(path, backup_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "config/robot.json")
+    parser.add_argument(
+        "--full-speaking-range",
+        action="store_true",
+        help="Use both existing arm limits for speech without changing those limits",
+    )
     args = parser.parse_args()
-    backup = update_config(args.config, ROOT / ".cache")
+    backup = update_config(
+        args.config, ROOT / ".cache", full_speaking_range=args.full_speaking_range
+    )
     print(
         f"Original configuration saved to {backup}"
         if backup

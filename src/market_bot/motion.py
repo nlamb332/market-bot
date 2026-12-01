@@ -2,7 +2,7 @@
 
 import math
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .trajectory import TravelProfile
 
@@ -101,52 +101,50 @@ class TalkingMotion:
         else:
             phrases = timeline.phrases
         self.events = []
-        available_until = -math.inf
-        for start, end in phrases:
-            span = max(0.0, end - start)
-            if span < 0.81:
-                continue
-            # Fill long phrases with several gestures, rather than selecting
-            # just one gesture at a random point anywhere in the phrase.
-            event_start = max(start + 0.08, available_until + 0.12)
-            while end - 0.08 - event_start >= 0.65:
-                duration = min(self.rng.uniform(0.85, 1.1), end - 0.08 - event_start)
-                kind = self.rng.choices(("head", "left", "right", "both"), (1, 4, 4, 3))[0]
-                self.events.append((event_start, event_start + duration, kind))
-                available_until = event_start + duration
-                event_start = available_until + self.rng.uniform(0.12, 0.25)
-        self.events.sort()
         self._targets = {}
         self._return_at = {}
-        fitted_events = []
-        for start, end, kind in self.events:
-            names = {
-                "head": ("head",),
-                "left": ("left_arm",),
-                "right": ("right_arm",),
-                "both": ("left_arm", "right_arm"),
-            }[kind]
-            fits = True
-            for name in names:
-                key = (start, end, name)
-                spec = self.config.servos[name]
-                amplitude = spec.talk_amplitude * self.rng.uniform(0.55, 1.0)
-                sign = self.rng.choice((-1, 1))
-                # Reduce amplitude for a short speech interval or a calibrated
-                # slower joint so the return still finishes before the pause.
-                for _ in range(12):
+        self._names = {}
+        # Every event moves an arm; paired gestures double each arm's activity.
+        # Alternate each joint's direction so both endpoints are actually used.
+        directions = {name: self.rng.choice((-1, 1)) for name in config.servos}
+        available_until = -math.inf
+        patterns = ("both", "left", "both", "right")
+        for start, end in phrases:
+            event_start = max(start + 0.04, available_until + 0.06)
+            while event_start < end - 0.08:
+                kind = patterns[len(self.events) % len(patterns)]
+                names = {
+                    "left": ("left_arm",),
+                    "right": ("right_arm",),
+                    "both": ("left_arm", "right_arm"),
+                }[kind]
+                if len(self.events) % 3 == 0:
+                    names += ("head",)
+                targets, travels = {}, {}
+                for name in names:
+                    spec = config.servos[name]
+                    amplitude = spec.talk_amplitude
+                    if name == "head":
+                        amplitude *= self.rng.uniform(0.55, 1.0)
+                    sign = directions[name]
                     target = spec.clamp(self.rest[name] + sign * amplitude)
-                    travel = TravelProfile(self.rest[name], target, spec).duration
-                    if 2 * travel + 0.08 <= end - start:
-                        break
-                    amplitude *= 0.8
-                else:
-                    fits = False
-                self._targets[key] = (amplitude, sign)
-                self._return_at[key] = end - travel - 0.04
-            if fits:
-                fitted_events.append((start, end, kind))
-        self.events = fitted_events
+                    targets[name] = (amplitude, sign)
+                    travels[name] = TravelProfile(self.rest[name], target, spec).duration
+                # Budget both trips plus a visible hold and frame-rounding slack.
+                # Never shrink a full gesture just to squeeze it into a short tail.
+                duration = max(self.rng.uniform(0.80, 0.92), 2 * max(travels.values()) + 0.16)
+                event_end = event_start + duration
+                if event_end > end - 0.04:
+                    break
+                self.events.append((event_start, event_end, kind))
+                self._names[(event_start, event_end)] = names
+                for name in names:
+                    key = (event_start, event_end, name)
+                    self._targets[key] = targets[name]
+                    self._return_at[key] = event_end - travels[name] - 0.06
+                    directions[name] *= -1
+                available_until = event_end
+                event_start = available_until + self.rng.uniform(0.05, 0.10)
         self.next_blink = self.rng.uniform(1.2, 2.8)
         self.blink_started = -10.0
 
@@ -160,12 +158,7 @@ class TalkingMotion:
                 break
         if active:
             start, end, kind = active
-            names = {
-                "head": ("head",),
-                "left": ("left_arm",),
-                "right": ("right_arm",),
-                "both": ("left_arm", "right_arm"),
-            }[kind]
+            names = self._names[(start, end)]
             for name in names:
                 spec = self.config.servos[name]
                 key = (start, end, name)
@@ -180,30 +173,74 @@ class TalkingMotion:
 
 
 class IdleMotion:
-    """Recurring restrained arm gestures with quiet holds; no finite idle time limit."""
+    """Held 30-degree head steps across 45..135, plus recurring arm gestures."""
 
-    def __init__(self, config, rng=None):
+    def __init__(self, config, rng=None, initial_pose=None):
         self.config = config
         self.rng = rng if rng is not None else random.Random()
         self.rest = neutral(config)
-        self.next_at = self.rng.uniform(2.5, 4.5)
+        self.next_at = self.rng.uniform(1.5, 2.5)
         self.active = None
+        self.gesture_count = 0
+        self.directions = {name: self.rng.choice((-1, 1)) for name in config.servos}
+        head = config.servos["head"]
+        # Idle alone uses gentler ramps; the other modes retain their tested rates.
+        self.servo_specs = {
+            "head": replace(
+                head,
+                max_speed=min(head.max_speed, 90),
+                max_acceleration=min(head.max_acceleration, 600),
+            )
+        }
+        self.head_angle = head.clamp((initial_pose or self.rest)["head"])
+        self.head_direction = -1
+        self.head_next_at = self.next_at
+        low, high = head.clamp(45), head.clamp(135)
+        self.head_stops = [low]
+        while self.head_stops[-1] + 30 < high:
+            self.head_stops.append(self.head_stops[-1] + 30)
+        if high > low:
+            self.head_stops.append(high)
+
+    def _step_head(self, elapsed):
+        if elapsed < self.head_next_at or len(self.head_stops) < 2:
+            return
+        if self.head_angle <= self.head_stops[0]:
+            self.head_direction = 1
+        elif self.head_angle >= self.head_stops[-1]:
+            self.head_direction = -1
+        candidates = [
+            angle
+            for angle in self.head_stops
+            if (angle - self.head_angle) * self.head_direction > 0
+        ]
+        if not candidates:
+            return
+        target = min(candidates, key=lambda angle: abs(angle - self.head_angle))
+        travel = TravelProfile(self.head_angle, target, self.servo_specs["head"]).duration
+        self.head_angle = target
+        self.head_next_at = elapsed + travel + 0.06 + self.rng.uniform(2.5, 4.5)
 
     def frame(self, elapsed):
         pose = dict(self.rest)
+        self._step_head(elapsed)
+        pose["head"] = self.head_angle
         if self.active is not None and elapsed >= self.active[1]:
             self.active = None
             self.next_at = elapsed + self.rng.uniform(2.5, 4.5)
         if self.active is None and elapsed >= self.next_at:
-            names = self.rng.choices(
-                (("left_arm",), ("right_arm",), ("left_arm", "right_arm")), (4, 4, 1)
-            )[0]
+            # Give each joint a recurring turn; random selection can leave a
+            # particular arm (or the head) still for an entire short observation.
+            patterns = (("left_arm",), ("right_arm",), ("left_arm", "right_arm"))
+            names = patterns[self.gesture_count % len(patterns)]
+            self.gesture_count += 1
             targets = {}
             travel = 0.0
             for name in names:
                 spec = self.config.servos[name]
-                amplitude = min(24.0, spec.talk_amplitude) * self.rng.uniform(0.55, 1.0)
-                target = spec.clamp(self.rest[name] + self.rng.choice((-1, 1)) * amplitude)
+                amplitude = min(24.0, spec.talk_amplitude) * self.rng.uniform(0.65, 1.0)
+                target = spec.clamp(self.rest[name] + self.directions[name] * amplitude)
+                self.directions[name] *= -1
                 targets[name] = target
                 travel = max(travel, TravelProfile(self.rest[name], target, spec).duration)
             return_at = elapsed + travel + 0.04 + self.rng.uniform(0.35, 0.65)

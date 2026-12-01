@@ -36,7 +36,7 @@ class Animation:
         self.last_frame = self.started
         self.talking = None
         self.listening = None
-        self.idle = IdleMotion(config, self.rng)
+        self.idle = IdleMotion(config, self.rng, self.last_pose)
         # Facial timing survives conversational state changes and uses its own RNG.
         self.eyes = EyeController(random.Random(seed))
         self.speech_timeline = None
@@ -76,7 +76,9 @@ class Animation:
                 if mode == "listening"
                 else None
             )
-            self.idle = IdleMotion(self.config, self.rng) if mode == "idle" else None
+            self.idle = (
+                IdleMotion(self.config, self.rng, self.from_pose) if mode == "idle" else None
+            )
             if mode != "talking":
                 self.speech_timeline = None
             self.done.clear()
@@ -131,14 +133,18 @@ class Animation:
             else:
                 pose, finished = neutral(self.config), False
             if advance_servos:
-                self.last_pose = self.limiter.step(pose, max(0.0, now - self.last_frame))
+                self.last_pose = self.limiter.step(
+                    pose,
+                    max(0.0, now - self.last_frame),
+                    servo_specs=self.idle.servo_specs if self.mode == "idle" else None,
+                )
                 self.last_frame = max(now, self.last_frame)
             finished = finished and advance_servos and self.limiter.at_rest(neutral(self.config))
             if finished:
                 self._completed_generation = self._generation
                 self.mode = "idle"
                 self.started = now
-                self.idle = IdleMotion(self.config, self.rng)
+                self.idle = IdleMotion(self.config, self.rng, self.last_pose)
                 self.eyes.set_mode("idle", now)
             return self.last_pose.copy(), eye, finished
 

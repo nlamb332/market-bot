@@ -56,14 +56,15 @@ class PoseLimiter:
         self.profiles = {name: None for name in config.servos}
         self.elapsed = {name: 0.0 for name in config.servos}
 
-    def step(self, targets, elapsed):
+    def step(self, targets, elapsed, *, servo_specs=None):
         if not math.isfinite(elapsed) or elapsed < 0:
             raise ValueError("Frame interval must be finite and nonnegative")
         # A delayed worker must not issue a large catch-up position jump.
         dt = min(elapsed, 0.02)
         if dt == 0:
             return self.pose.copy()
-        for name, spec in self.config.servos.items():
+        for name, base_spec in self.config.servos.items():
+            spec = (servo_specs or {}).get(name, base_spec)
             target = spec.clamp(targets[name])
             profile = self.profiles[name]
             if profile is None:

@@ -53,6 +53,29 @@ def test_invalid_config_is_not_replaced_or_backed_up(tmp_path):
     assert not (tmp_path / "backup").exists()
 
 
+@pytest.mark.parametrize("limits,neutral", [((30, 150), 90), ((70, 125), 90), ((30, 150), 140)])
+def test_full_speaking_range_preserves_existing_limits_and_audio(tmp_path, limits, neutral):
+    from market_bot.config import load_config
+
+    data = json.loads(
+        (Path(__file__).resolve().parents[1] / "config/robot.example.json").read_text()
+    )
+    for name in ("left_arm", "right_arm"):
+        data["servos"][name].update(
+            min_angle=limits[0], max_angle=limits[1], neutral=neutral, talk_amplitude=14
+        )
+    path = tmp_path / "robot.json"
+    path.write_text(json.dumps(data))
+    update_config(path, tmp_path / "backup", full_speaking_range=True)
+    updated = load_config(path)
+    assert json.loads(path.read_text())["audio"] == data["audio"]
+    for name in ("left_arm", "right_arm"):
+        spec = updated.servos[name]
+        assert (spec.min_angle, spec.max_angle, spec.neutral) == (*limits, neutral)
+        assert spec.clamp(neutral - spec.talk_amplitude) == limits[0]
+        assert spec.clamp(neutral + spec.talk_amplitude) == limits[1]
+
+
 def test_arm_range_update_preserves_narrower_calibrated_limits(tmp_path):
     data = json.loads(
         (Path(__file__).resolve().parents[1] / "config/robot.example.json").read_text()

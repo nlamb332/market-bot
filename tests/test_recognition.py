@@ -50,6 +50,22 @@ def test_heard_bought_is_a_valid_wake_and_preserves_the_topic():
     assert rec.wait_wake(threading.Event(), lambda: None) == "tell me about positioning"
 
 
+def test_observed_a_market_bought_uses_domain_grammar_and_preserves_question():
+    config = RobotConfig()
+    grammar = build_grammars(config, ["positioning", "pricing"])
+    for wake in ("a market bought", "a market bot"):
+        assert wake in grammar["wake"]
+        assert wake + " tell me about positioning" in grammar["wake"]
+        rec = recognizer()
+        results = iter(
+            [("the market bought some stock", None), (wake + " tell me about positioning", None)]
+        )
+        rec._next = lambda results=results: next(results)
+        assert rec.wait_wake(threading.Event(), lambda: None) == "tell me about positioning"
+    assert "tell me about positioning" in grammar["question"]
+    assert "market bought" not in grammar["wake"]
+
+
 def test_wake_split_across_adjacent_final_results_is_preserved(monkeypatch):
     rec = recognizer()
     results = iter([("hello", None), ("market bought tell me about positioning", None)])

@@ -5,6 +5,8 @@ import math
 from dataclasses import dataclass, field
 from pathlib import Path
 
+DEFAULT_WAKE_ALIASES = ("hello market bought", "a market bot", "a market bought")
+
 
 def finite(value, label, low, high):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -40,7 +42,7 @@ class ServoConfig:
             or not self.min_angle <= self.neutral <= self.max_angle
         ):
             raise ValueError("Neutral must lie within ordered servo soft limits")
-        finite(self.talk_amplitude, "talk_amplitude", 0, 45)
+        finite(self.talk_amplitude, "talk_amplitude", 0, 180)
         finite(self.max_speed, "max_speed", 1, 600)
         finite(self.max_acceleration, "max_acceleration", 1, 60000)
         if type(self.inverted) is not bool:
@@ -64,7 +66,7 @@ class AudioConfig:
     voice: str = "en-us"
     words_per_minute: int = 150
     tts_engine: str = "piper"
-    piper_model: str = "models/piper/en_US-lessac-medium.onnx"
+    piper_model: str = "models/piper/en_US-kusal-medium.onnx"
     length_scale: float = 1.1
     sentence_silence: float = 0.20
     sample_rate: int = 16000
@@ -110,7 +112,7 @@ class RobotConfig:
     )
     audio: AudioConfig = field(default_factory=AudioConfig)
     wake_phrase: str = "Hello Market Bot"
-    wake_aliases: tuple[str, ...] = ("hello market bought",)
+    wake_aliases: tuple[str, ...] = DEFAULT_WAKE_ALIASES
     wake_angle: float = 120
     startup_amplitude: float = 30
     question_timeout: float = 8

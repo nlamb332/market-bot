@@ -19,6 +19,65 @@ def test_eye_only_frame_does_not_advance_the_commanded_motor_state(monkeypatch):
     assert not done
 
 
+def test_idle_worker_sends_visible_head_and_arm_motion_to_backend(monkeypatch):
+    clock = SimpleNamespace(now=0.0)
+    monkeypatch.setattr("market_bot.animation.time.monotonic", lambda: clock.now)
+    samples = []
+
+    class VirtualStop:
+        def is_set(self):
+            return clock.now >= 30
+
+        def wait(self, duration):
+            clock.now += max(duration, 0.000001)
+
+    hardware = SimpleNamespace(
+        open=lambda: None,
+        close=lambda: None,
+        servos=lambda pose: samples.append((clock.now, dict(pose))),
+        eyes=lambda eye: None,
+        pump=lambda: False,
+    )
+    config = RobotConfig()
+    animation = Animation(config, hardware, seed=0)
+    animation.stop = VirtualStop()
+    animation.set_mode("idle")
+    animation._worker()
+    animation.check()
+    for name, minimum in (("head", 6), ("left_arm", 15), ("right_arm", 15)):
+        deviations = [(at, abs(pose[name] - config.servos[name].neutral)) for at, pose in samples]
+        assert max(delta for _, delta in deviations) >= minimum
+        assert any(at < 8 and delta >= minimum for at, delta in deviations)
+        assert any(at > 15 and delta >= minimum for at, delta in deviations)
+
+
+def test_actual_idle_head_steps_have_gentle_ramps_and_full_travel(monkeypatch):
+    clock = SimpleNamespace(now=0.0)
+    monkeypatch.setattr("market_bot.animation.time.monotonic", lambda: clock.now)
+    animation = Animation(RobotConfig(), object(), seed=0)
+    animation.set_mode("idle")
+    previous_position, previous_velocity, last_direction = 90, 0, -1
+    reached = set()
+    for frame in range(1, 4001):
+        clock.now = frame / 50
+        pose, _, _ = animation.frame(clock.now)
+        position = pose["head"]
+        velocity = animation.limiter.velocity["head"]
+        assert 45 <= position <= 135
+        assert abs(position - previous_position) <= 90 * 0.02 + 1e-7
+        assert abs(velocity) <= 90 + 1e-7
+        assert abs(velocity - previous_velocity) <= 600 * 0.02 + 1e-7
+        if abs(velocity) < 1e-7 and position in (45, 75, 105, 135):
+            reached.add(position)
+        if abs(velocity) > 1e-7:
+            direction = 1 if velocity > 0 else -1
+            if direction != last_direction:
+                assert min(abs(previous_position - 45), abs(previous_position - 135)) < 0.1
+            last_direction = direction
+        previous_position, previous_velocity = position, velocity
+    assert reached == {45, 75, 105, 135}
+
+
 def test_main_startup_reaches_tested_cruise_rates_and_finishes_at_rest(monkeypatch):
     clock = SimpleNamespace(now=0.0)
     monkeypatch.setattr("market_bot.animation.time.monotonic", lambda: clock.now)
