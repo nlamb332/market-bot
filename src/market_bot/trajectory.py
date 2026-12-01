@@ -5,12 +5,25 @@ The PWM backend still quantizes angles to the PCA9685's physical resolution.
 """
 
 import math
+import random
+
+ARM_SPEED_SCALES = (1.0, 1.2, 1.4, 1.6, 1.8, 2.0)
+HEAD_SPEED_SCALES = (0.5, 0.7, 0.9)
+MOTION_SPEED_SCALES = {
+    "head": HEAD_SPEED_SCALES,
+    "left_arm": ARM_SPEED_SCALES,
+    "right_arm": ARM_SPEED_SCALES,
+}
 
 
 class TravelProfile:
     """A finite move with brief cosine velocity ramps and a constant-speed middle."""
 
-    def __init__(self, start, target, spec):
+    def __init__(self, start, target, spec, *, speed_scale=1.0):
+        if not math.isfinite(speed_scale) or speed_scale <= 0:
+            raise ValueError("Speed scale must be finite and positive")
+        self.speed_scale = speed_scale
+        speed_limit = spec.max_speed * speed_scale
         self.start, self.target = start, spec.clamp(target)
         self.distance = abs(self.target - start)
         self.direction = 1 if self.target >= start else -1
@@ -19,9 +32,9 @@ class TravelProfile:
             return
         # Very short moves may not reach cruise speed under the acceleration bound.
         self.speed = min(
-            spec.max_speed, math.sqrt(2 * self.distance * spec.max_acceleration / math.pi)
+            speed_limit, math.sqrt(2 * self.distance * spec.max_acceleration / math.pi)
         )
-        preferred_ramp = min(0.04, self.distance / spec.max_speed / 2)
+        preferred_ramp = min(0.04, self.distance / speed_limit / 2)
         self.ramp = max(preferred_ramp, self.speed * math.pi / (2 * spec.max_acceleration))
         self.duration = self.distance / self.speed + self.ramp
 
@@ -49,8 +62,11 @@ class TravelProfile:
 
 
 class PoseLimiter:
-    def __init__(self, config):
+    def __init__(self, config, *, speed_choices=None, rng=None):
         self.config = config
+        self.speed_choices = speed_choices or {}
+        self.rng = rng if rng is not None else random.Random()
+        self.speed_scales = dict.fromkeys(config.servos, 1.0)
         self.pose = {name: spec.neutral for name, spec in config.servos.items()}
         self.velocity = {name: 0.0 for name in config.servos}
         self.profiles = {name: None for name in config.servos}
@@ -78,7 +94,10 @@ class PoseLimiter:
                 if target == self.pose[name]:
                     self.velocity[name] = 0.0
                     continue
-                profile = TravelProfile(self.pose[name], target, spec)
+                # Draw once for a new move, never on a frame or a held target.
+                scale = self.rng.choice(self.speed_choices.get(name, (1.0,)))
+                self.speed_scales[name] = scale
+                profile = TravelProfile(self.pose[name], target, spec, speed_scale=scale)
                 self.profiles[name] = profile
                 self.elapsed[name] = 0.0
             # Finish this short move before accepting the latest target. This

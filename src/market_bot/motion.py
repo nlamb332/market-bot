@@ -4,7 +4,9 @@ import math
 import random
 from dataclasses import dataclass
 
-from .trajectory import TravelProfile
+from .trajectory import HEAD_SPEED_SCALES, TravelProfile
+
+IDLE_ACTIVITY_SCALE = 0.5
 
 
 def ease(u):
@@ -129,7 +131,12 @@ class TalkingMotion:
                     sign = directions[name]
                     target = spec.clamp(self.rest[name] + sign * amplitude)
                     targets[name] = (amplitude, sign)
-                    travels[name] = TravelProfile(self.rest[name], target, spec).duration
+                    # Reserve enough time for the slowest allowed head move;
+                    # arms only speed up, so their existing budget still fits.
+                    scale = min(HEAD_SPEED_SCALES) if name == "head" else 1.0
+                    travels[name] = TravelProfile(
+                        self.rest[name], target, spec, speed_scale=scale
+                    ).duration
                 # Budget both trips plus a visible hold and frame-rounding slack.
                 # Never shrink a full gesture just to squeeze it into a short tail.
                 duration = max(self.rng.uniform(0.80, 0.92), 2 * max(travels.values()) + 0.16)
@@ -172,8 +179,17 @@ class TalkingMotion:
         return pose, Eye(blink_opening(elapsed, self.blink_started), gaze)
 
 
+@dataclass(frozen=True)
+class IdleGesture:
+    return_at: float
+    end: float
+    targets: dict[str, float]
+    origins: dict[str, float]
+    return_to_start: bool
+
+
 class IdleMotion:
-    """Held 30-degree head steps across 45..135, plus recurring arm gestures."""
+    """Direct head steps and arm gestures at half the previous idle frequency."""
 
     def __init__(self, config, rng=None, initial_pose=None):
         self.config = config
@@ -182,7 +198,11 @@ class IdleMotion:
         self.next_at = self.rng.uniform(1.5, 2.5)
         self.active = None
         self.gesture_count = 0
-        self.directions = {name: self.rng.choice((-1, 1)) for name in config.servos}
+        self.arm_pose = {
+            name: spec.clamp((initial_pose or {}).get(name, spec.neutral))
+            for name, spec in config.servos.items()
+            if name != "head"
+        }
         head = config.servos["head"]
         self.head_angle = head.clamp((initial_pose or self.rest)["head"])
         self.head_direction = -1
@@ -213,12 +233,18 @@ class IdleMotion:
         self.head_next_at = elapsed + 5.0
 
     def frame(self, elapsed):
+        # Slow event scheduling, not the speed of an individual motor move.
+        elapsed *= IDLE_ACTIVITY_SCALE
         pose = dict(self.rest)
         self._step_head(elapsed)
         pose["head"] = self.head_angle
-        if self.active is not None and elapsed >= self.active[1]:
+        if self.active is not None and elapsed >= self.active.end:
+            self.arm_pose.update(
+                self.active.origins if self.active.return_to_start else self.active.targets
+            )
             self.active = None
             self.next_at = elapsed + self.rng.uniform(2.5, 4.5)
+        pose.update(self.arm_pose)
         if self.active is None and elapsed >= self.next_at:
             # Give each joint a recurring turn; random selection can leave a
             # particular arm (or the head) still for an entire short observation.
@@ -226,18 +252,31 @@ class IdleMotion:
             names = patterns[self.gesture_count % len(patterns)]
             self.gesture_count += 1
             targets = {}
+            origins = {name: self.arm_pose[name] for name in names}
             travel = 0.0
             for name in names:
                 spec = self.config.servos[name]
-                amplitude = min(24.0, spec.talk_amplitude) * self.rng.uniform(0.65, 1.0)
-                target = spec.clamp(self.rest[name] + self.directions[name] * amplitude)
-                self.directions[name] *= -1
+                cap = min(24.0, spec.talk_amplitude)
+                amplitude = cap * self.rng.uniform(0.25, 1.0)
+                target = spec.clamp(self.rest[name] + self.rng.choice((-1, 1)) * amplitude)
+                if abs(target - origins[name]) < min(3.0, cap):
+                    low, high = spec.clamp(self.rest[name] - cap), spec.clamp(self.rest[name] + cap)
+                    target = max((low, high), key=lambda angle: abs(angle - origins[name]))
                 targets[name] = target
-                travel = max(travel, TravelProfile(self.rest[name], target, spec).duration)
+                travel = max(travel, TravelProfile(origins[name], target, spec).duration)
             return_at = elapsed + travel + 0.04 + self.rng.uniform(0.35, 0.65)
-            self.active = (return_at, return_at + travel + 0.04, targets)
-        if self.active is not None and elapsed < self.active[0]:
-            pose.update(self.active[2])
+            # Reserve the same two-trip window for both gesture types so a
+            # one-way move does not trigger another gesture sooner.
+            self.active = IdleGesture(
+                return_at,
+                return_at + travel + 0.04,
+                targets,
+                origins,
+                self.rng.choice((True, False)),
+            )
+        if self.active is not None:
+            returning = self.active.return_to_start and elapsed >= self.active.return_at
+            pose.update(self.active.origins if returning else self.active.targets)
         return pose, Eye()
 
 
@@ -255,8 +294,18 @@ class ListeningMotion:
             hold = self.rng.uniform(1.5, 3.0)
             direction = self.rng.choice((-1, 1)) * self.rng.uniform(0.45, 1)
             target = head.clamp(head.neutral + direction * min(4.0, head.talk_amplitude))
-            out = TravelProfile(head.neutral, target, head).duration + 0.04
-            back = TravelProfile(target, head.neutral, head).duration + 0.04
+            out = (
+                TravelProfile(
+                    head.neutral, target, head, speed_scale=min(HEAD_SPEED_SCALES)
+                ).duration
+                + 0.04
+            )
+            back = (
+                TravelProfile(
+                    target, head.neutral, head, speed_scale=min(HEAD_SPEED_SCALES)
+                ).duration
+                + 0.04
+            )
             self.shifts.append(
                 (
                     at,

@@ -49,11 +49,12 @@ def test_sentence_pauses_and_cache_reuse_without_trailing_padding(tmp_path, monk
     path = cache.prepare("First sentence. Second sentence.")
     with wave.open(str(path), "rb") as wav:
         assert wav.getframerate() == 16000
-        assert wav.getnframes() == 160 + 3200 + 160
+        assert wav.getnframes() == 160 + 4000 + 160
         frames = wav.readframes(wav.getnframes())
-        assert frames == b"\x01\x00" * 160 + b"\0" * 6400 + b"\x02\x00" * 160
+        assert frames == b"\x01\x00" * 160 + b"\0" * 8000 + b"\x02\x00" * 160
     assert cache.prepare("First sentence. Second sentence.") == path
     assert [call[0] for call in calls] == ["load", "synthesize"]
+    assert calls[-1][2] == pytest.approx(1.375)
     assert len(list(cache.cache_dir.iterdir())) == 1
 
 
@@ -84,6 +85,21 @@ def test_model_and_delivery_changes_invalidate_old_audio(tmp_path, monkeypatch):
     assert replacement.prepare("A lesson.") != old
     slower = SpeechCache(replace(cache.config, length_scale=1.2), cache.cache_dir, tmp_path)
     assert slower.prepare("A lesson.") != replacement.prepare("A lesson.")
+
+
+def test_speech_rate_factor_invalidates_old_audio_and_does_not_compound(tmp_path, monkeypatch):
+    cache, calls = fake_voice(tmp_path, monkeypatch)
+    baseline = SpeechCache(replace(cache.config, speech_rate=1), cache.cache_dir, tmp_path)
+    previous = baseline.prepare("A lesson.")
+    slowed = cache.prepare("A lesson.")
+    assert previous != slowed
+    rates = [call[2] for call in calls if call[0] == "synthesize"]
+    assert rates[1] == pytest.approx(rates[0] / 0.8)
+    restarted = SpeechCache(cache.config, cache.cache_dir, tmp_path)
+    assert restarted.prepare("A lesson.") == slowed
+    assert [call[0] for call in calls].count("synthesize") == 2
+    assert restarted.config.length_scale == 1.1
+    assert restarted.config.pcm_volume == 100
 
 
 def test_failed_synthesis_does_not_leave_partial_cache(tmp_path, monkeypatch):
@@ -127,3 +143,4 @@ def test_explicit_espeak_mode_remains_available_without_piper(tmp_path, monkeypa
     cache = SpeechCache(AudioConfig(tts_engine="espeak"), tmp_path / "cache", tmp_path)
     assert valid_wav(cache.prepare("Test."))
     assert commands[0][0] == "espeak-ng"
+    assert commands[0][commands[0].index("-s") + 1] == "120"

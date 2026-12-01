@@ -18,6 +18,7 @@
     "piper_model": "models/piper/en_US-kusal-medium.onnx",
     "length_scale": 1.1,
     "sentence_silence": 0.20,
+    "speech_rate": 0.8,
     "sample_rate": 16000,
     "capture_channels": 2,
     "microphone_channel": 1,

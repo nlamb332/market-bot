@@ -93,6 +93,8 @@ def test_unknown_keys_rejected_instead_of_silently_ignored(tmp_path):
         {"length_scale": float("nan")},
         {"sentence_silence": -1},
         {"length_scale": 0.1},
+        {"speech_rate": float("nan")},
+        {"speech_rate": 0},
     ],
 )
 def test_invalid_neural_voice_settings_are_rejected(change):

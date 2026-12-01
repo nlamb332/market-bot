@@ -92,11 +92,14 @@ class SpeechCache:
             settings.update(
                 voice=self._signature(),
                 version=importlib.metadata.version("piper-tts"),
-                length_scale=self.config.length_scale,
-                sentence_silence=self.config.sentence_silence,
+                length_scale=self.config.length_scale / self.config.speech_rate,
+                sentence_silence=self.config.sentence_silence / self.config.speech_rate,
             )
         else:
-            settings.update(voice=self.config.voice, words_per_minute=self.config.words_per_minute)
+            settings.update(
+                voice=self.config.voice,
+                words_per_minute=round(self.config.words_per_minute * self.config.speech_rate),
+            )
         key = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
         path = self.cache_dir / (key + ".wav")
         if valid_wav(path):
@@ -116,7 +119,7 @@ class SpeechCache:
                         "-v",
                         self.config.voice,
                         "-s",
-                        str(self.config.words_per_minute),
+                        str(round(self.config.words_per_minute * self.config.speech_rate)),
                         "-a",
                         "100",
                         "-w",
@@ -141,7 +144,7 @@ class SpeechCache:
         if self.voice is None:
             LOG.info("Loading Piper neural voice: %s", self.model_path.name)
             self.voice = PiperVoice.load(str(self.model_path), use_cuda=False)
-        synthesis = SynthesisConfig(length_scale=self.config.length_scale)
+        synthesis = SynthesisConfig(length_scale=self.config.length_scale / self.config.speech_rate)
         chunks = iter(self.voice.synthesize(text, syn_config=synthesis))
         first = next(chunks, None)
         if first is None:
@@ -152,7 +155,7 @@ class SpeechCache:
             wav.setnchannels(first.sample_channels)
             wav.writeframes(first.audio_int16_bytes)
             silence = b"\0" * (
-                round(first.sample_rate * self.config.sentence_silence)
+                round(first.sample_rate * self.config.sentence_silence / self.config.speech_rate)
                 * first.sample_width
                 * first.sample_channels
             )

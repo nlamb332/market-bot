@@ -82,7 +82,8 @@ if not lessons.exists():
 bank = ResponseBank.load(lessons, wake_phrase=config.wake_phrase)
 print('Release imports/configuration/lessons: valid; categories:', len(bank.categories))
 print('Retained voice:', config.audio.piper_model)
-print('Retained volume/cadence:', config.audio.pcm_volume, config.audio.length_scale)
+print('Retained volume/base cadence:', config.audio.pcm_volume, config.audio.length_scale)
+print('Speech rate multiplier:', config.audio.speech_rate)
 """
     subprocess.run(
         [str(python), "-I", "-c", program, str(stage / "src"), str(target), str(stage)],
@@ -175,7 +176,8 @@ def main(argv=None):
         )
         raise
     print(f"Installed full release {manifest['commit']}; boot service enabled.")
-    print("Calibration, voice, volume, cadence, models, speech cache and edited lessons retained.")
+    print("Calibration, voice, volume, base cadence, models and edited lessons retained.")
+    print("Speech uses the configured rate factor (default 0.8); cached audio refreshes on use.")
     return 0
 
 

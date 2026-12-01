@@ -269,7 +269,7 @@ def build_trials(
                 "Current idle head sequence, head alone",
                 (45, 75, 105, 135, 105, 75, 45),
                 "direct",
-                hold=5,
+                hold=10,
             )
         )
     if include_release:

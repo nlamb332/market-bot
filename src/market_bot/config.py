@@ -69,6 +69,7 @@ class AudioConfig:
     piper_model: str = "models/piper/en_US-kusal-medium.onnx"
     length_scale: float = 1.1
     sentence_silence: float = 0.20
+    speech_rate: float = 0.8
     sample_rate: int = 16000
     capture_channels: int = 2
     microphone_channel: int = 1
@@ -85,6 +86,7 @@ class AudioConfig:
             raise ValueError("audio.piper_model must not be empty")
         finite(self.length_scale, "audio.length_scale", 0.5, 2)
         finite(self.sentence_silence, "audio.sentence_silence", 0, 1)
+        finite(self.speech_rate, "audio.speech_rate", 0.5, 2)
         for key, low, high in (
             ("pcm_volume", 0, 100),
             ("words_per_minute", 80, 300),

@@ -32,7 +32,7 @@ def test_talking_has_much_more_arm_activity_than_idle_and_fills_long_phrases(see
     timeline = SimpleNamespace(phrases=((0, 60),))
     motion = TalkingMotion(config, random.Random(seed), timeline)
     arm_events = [(start, end, kind) for start, end, kind in motion.events if kind != "head"]
-    assert 8 <= idle_count <= 20
+    assert 4 <= idle_count <= 10
     assert len(arm_events) >= 3 * idle_count
     assert len(arm_events) >= 35
     assert max(start for start, _, _ in arm_events) > 55
@@ -43,7 +43,7 @@ def test_talking_has_much_more_arm_activity_than_idle_and_fills_long_phrases(see
 
 
 def test_idle_gestures_continue_after_an_hour():
-    assert idle_gesture_count(RobotConfig(), seed=3, start=3600) >= 8
+    assert idle_gesture_count(RobotConfig(), seed=3, start=3600) >= 4
 
 
 @pytest.mark.parametrize("seed", [0, 1, 2])
@@ -150,7 +150,7 @@ def test_main_idle_moves_all_joints_and_listening_remains_quiet(monkeypatch):
         for name, spec in config.servos.items():
             assert spec.min_angle <= pose[name] <= spec.max_angle
             if name != "head":
-                assert abs(pose[name] - previous[name]) <= spec.max_speed * 0.02 + 1e-7
+                assert abs(pose[name] - previous[name]) <= spec.max_speed * 2 * 0.02 + 1e-7
             if pose[name] != config.servos[name].neutral:
                 moved.add(name)
         previous = pose

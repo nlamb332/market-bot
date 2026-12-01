@@ -16,7 +16,7 @@ from .motion import (
     wake_pose,
 )
 from .speech_cues import SpeechTimeline
-from .trajectory import PoseLimiter
+from .trajectory import MOTION_SPEED_SCALES, PoseLimiter
 
 LOG = logging.getLogger(__name__)
 
@@ -32,7 +32,9 @@ class Animation:
         self.mode, self.started = "idle", time.monotonic()
         self.last_pose = neutral(config)
         self.from_pose = self.last_pose.copy()
-        self.limiter = PoseLimiter(config)
+        self.limiter = PoseLimiter(
+            config, speed_choices=MOTION_SPEED_SCALES, rng=random.Random(seed)
+        )
         self.last_frame = self.started
         self.talking = None
         self.listening = None
