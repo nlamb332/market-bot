@@ -226,7 +226,7 @@ class ResponseBank:
 
     def choose(self, text):
         text = normalize(text)
-        if any(
+        if text == "who you" or any(
             text == trigger if trigger == "help" else contains(text, trigger)
             for trigger in self.identity_triggers
         ):
@@ -262,5 +262,6 @@ class ResponseBank:
         """Use the same editable topic vocabulary for recognition and answer routing."""
         return sorted(
             set(self.identity_triggers)
+            | {"who you"}
             | {trigger for _, triggers, _ in self.categories for trigger in triggers}
         )

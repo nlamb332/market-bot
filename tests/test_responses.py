@@ -385,3 +385,10 @@ def test_invalid_indexed_content_is_rejected(change):
     change(data)
     with pytest.raises(ValueError):
         ResponseBank(data)
+
+
+def test_identity_handles_exact_observed_dropped_are_without_matching_longer_sentences():
+    bank = ResponseBank(sample())
+    assert bank.choose("who you").kind == "identity"
+    assert bank.choose("tell me who you spoke to").kind == "fallback"
+    assert "who you" in bank.recognition_phrases()
