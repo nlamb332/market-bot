@@ -1,12 +1,91 @@
 import csv
 import json
+import subprocess
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from market_bot.config import RobotConfig
 from scripts import head_motion_test as head
+
+
+@pytest.mark.parametrize("broken_application", [False, True])
+def test_standalone_copy_runs_without_any_application_or_site_packages(
+    tmp_path, broken_application
+):
+    project = tmp_path / "old-install"
+    scripts = project / "scripts"
+    scripts.mkdir(parents=True)
+    script = scripts / "head_motion_test.py"
+    script.write_text(Path(head.__file__).read_text(encoding="utf-8"), encoding="utf-8")
+    if broken_application:
+        package = project / "src/market_bot"
+        package.mkdir(parents=True)
+        (package / "__init__.py").write_text("")
+        (package / "config.py").write_text('raise RuntimeError("Old app must not be imported")')
+    config = project / "robot.json"
+    config.write_text(
+        json.dumps(
+            {
+                "servos": {
+                    "head": {
+                        "channel": 0,
+                        "min_us": 900,
+                        "max_us": 2100,
+                        "min_angle": 70,
+                        "max_angle": 125,
+                        "neutral": 95,
+                        "inverted": True,
+                    }
+                },
+                "audio": {"old_version_field": True},
+            }
+        )
+    )
+    output = project / "logs"
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-S",
+            str(script),
+            "--config",
+            str(config),
+            "--dry-run",
+            "--case",
+            "H90",
+            "--output",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    manifest = json.loads((output / "manifest.json").read_text())
+    assert manifest["version"] == 2 and manifest["simulated"] is True
+    assert manifest["head"]["min_us"] == 900
+    assert manifest["head"]["max_us"] == 2100
+    assert manifest["head"]["inverted"] is True
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"min_us": 2400, "max_us": 1000},
+        {"neutral": 170},
+        {"channel": True},
+        {"inverted": "false"},
+        {"max_speed": float("nan")},
+    ],
+)
+def test_standalone_loader_rejects_invalid_head_settings(tmp_path, change):
+    config = tmp_path / "robot.json"
+    config.write_text(json.dumps({"servos": {"head": change}}))
+    with pytest.raises(ValueError):
+        head.load_config(config)
 
 
 @pytest.mark.parametrize("kind", ["cosine", "minjerk"])

@@ -1,23 +1,163 @@
 #!/usr/bin/env python3
-"""Film labeled head-only motion trials; save commanded PWM and event logs."""
+"""Standalone head-only filming tests; read calibration JSON and log commanded PWM."""
 
 import argparse
 import csv
 import json
 import math
+import os
 import signal
-import sys
+import tempfile
 import time
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, fields, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from market_bot.config import load_config  # noqa: E402
-from market_bot.ownership import ControllerLock  # noqa: E402
-from market_bot.trajectory import TravelProfile  # noqa: E402
+
+@dataclass(frozen=True)
+class HeadCalibration:
+    channel: int = 0
+    min_us: float = 750
+    max_us: float = 2250
+    min_angle: float = 45
+    max_angle: float = 135
+    neutral: float = 90
+    inverted: bool = False
+    max_speed: float = 400
+    max_acceleration: float = 20000
+
+    def __post_init__(self):
+        if type(self.channel) is not int or not 0 <= self.channel <= 15:
+            raise ValueError("Head channel must be an integer in 0..15")
+        for name, low, high in (
+            ("min_us", 400, 2600),
+            ("max_us", 400, 2600),
+            ("min_angle", 0, 180),
+            ("max_angle", 0, 180),
+            ("neutral", 0, 180),
+            ("max_speed", 1, 600),
+            ("max_acceleration", 1, 60000),
+        ):
+            value = getattr(self, name)
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or not low <= value <= high
+            ):
+                raise ValueError(f"Head {name} must be a finite number in {low}..{high}")
+        if not self.min_us < self.max_us:
+            raise ValueError("Head min_us must be less than max_us")
+        if (
+            not self.min_angle < self.max_angle
+            or not self.min_angle <= self.neutral <= self.max_angle
+        ):
+            raise ValueError("Head neutral must be inside ordered angle limits")
+        if type(self.inverted) is not bool:
+            raise ValueError("Head inverted must be true or false")
+
+    def clamp(self, angle):
+        return max(self.min_angle, min(self.max_angle, angle))
+
+    def pulse_us(self, angle):
+        fraction = self.clamp(angle) / 180
+        if self.inverted:
+            fraction = 1 - fraction
+        return self.min_us + fraction * (self.max_us - self.min_us)
+
+
+@dataclass(frozen=True)
+class TestConfig:
+    servos: dict[str, HeadCalibration]
+    pca_address: int = 0x40
+
+
+def load_config(path):
+    """Read only this test's settings, independently of installed Market Bot code."""
+    data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    if (
+        not isinstance(data, dict)
+        or not isinstance(data.get("servos"), dict)
+        or not isinstance(data["servos"].get("head"), dict)
+    ):
+        raise ValueError("Expected a servos.head object in robot.json; use --config to select it")
+    known = {field.name for field in fields(HeadCalibration)}
+    calibration = HeadCalibration(
+        **{key: value for key, value in data["servos"]["head"].items() if key in known}
+    )
+    address = data.get("pca_address", 0x40)
+    if type(address) is not int or not 0x08 <= address <= 0x77:
+        raise ValueError("pca_address must be an integer in 0x08..0x77")
+    return TestConfig({"head": calibration}, address)
+
+
+class ControllerLock:
+    """Use the same lock path as the application without importing its modules."""
+
+    def __init__(self):
+        self.descriptor = None
+
+    def acquire(self):
+        import fcntl
+
+        path = Path(tempfile.gettempdir()) / "market-bot-i2c.lock"
+        descriptor = os.open(path, os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            os.close(descriptor)
+            raise RuntimeError(
+                "Another Market Bot controller is running; stop its service first"
+            ) from error
+        self.descriptor = descriptor
+
+    def close(self):
+        if self.descriptor is not None:
+            os.close(self.descriptor)
+            self.descriptor = None
+
+
+class TravelProfile:
+    """A finite move with brief cosine velocity ramps and a constant-speed middle."""
+
+    def __init__(self, start, target, spec):
+        self.start, self.target = start, spec.clamp(target)
+        self.distance = abs(self.target - start)
+        self.direction = 1 if self.target >= start else -1
+        if not self.distance:
+            self.speed = self.ramp = self.duration = 0.0
+            return
+        # Very short moves may not reach cruise speed under the acceleration bound.
+        self.speed = min(
+            spec.max_speed, math.sqrt(2 * self.distance * spec.max_acceleration / math.pi)
+        )
+        preferred_ramp = min(0.04, self.distance / spec.max_speed / 2)
+        self.ramp = max(preferred_ramp, self.speed * math.pi / (2 * spec.max_acceleration))
+        self.duration = self.distance / self.speed + self.ramp
+
+    def sample(self, elapsed):
+        if elapsed <= 0:
+            return self.start, 0.0
+        if elapsed >= self.duration:
+            return self.target, 0.0
+        if elapsed < self.ramp:
+            phase = math.pi * elapsed / self.ramp
+            distance = self.speed / 2 * (elapsed - self.ramp / math.pi * math.sin(phase))
+            velocity = self.speed / 2 * (1 - math.cos(phase))
+        elif elapsed <= self.duration - self.ramp:
+            distance = self.speed * (elapsed - self.ramp / 2)
+            velocity = self.speed
+        else:
+            remaining = self.duration - elapsed
+            phase = math.pi * remaining / self.ramp
+            distance = self.distance - self.speed / 2 * (
+                remaining - self.ramp / math.pi * math.sin(phase)
+            )
+            velocity = self.speed / 2 * (1 - math.cos(phase))
+        distance = min(self.distance, max(0.0, distance))
+        return self.start + self.direction * distance, self.direction * velocity
 
 
 @dataclass(frozen=True)
@@ -448,7 +588,10 @@ def main(argv=None):
     config_path = args.config or ROOT / "config/robot.json"
     if args.config is None and not config_path.exists():
         config_path = ROOT / "config/robot.example.json"
-    config = load_config(config_path)
+    try:
+        config = load_config(config_path)
+    except (OSError, ValueError) as error:
+        parser.error(f"Cannot read head calibration from {config_path}: {error}")
     trials = build_trials(
         args.suite, args.start, args.end, args.speed, args.accel, args.profile, args.include_release
     )
@@ -484,7 +627,8 @@ def main(argv=None):
     directory = args.output or ROOT / ".cache/head-motion-tests" / timestamp
     directory.mkdir(parents=True, exist_ok=False)
     manifest = dict(
-        version=1,
+        version=2,
+        config_path=str(config_path.resolve()),
         simulated=args.dry_run,
         created_utc=timestamp,
         head=asdict(config.servos["head"]),

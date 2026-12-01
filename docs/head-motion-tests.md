@@ -1,5 +1,7 @@
 # Head motion filming tests
 
+The version 2 test script is standalone: it reads only the head calibration and PCA9685 address directly from robot.json. It does not import Market Bot configuration, ownership, or trajectory modules, so older or partially updated application installations are supported. Board drivers are imported only for a real hardware run; --list and --dry-run need only the Python standard library.
+
 Run scripts/head_motion_test.py with the Market Bot service stopped. It uses one controller instance, enables only the configured head channel (normally channel 0), and keeps the arms off. There is no eye, microphone or speaker activity. Your configuration and calibration are unchanged.
 
 Film the head against a stationary reference. Include the terminal, or say each trial ID aloud when its banner appears. TEST_START marks the trial; SETUP_ALIGNMENT, SETUP_HOLD and COUNTDOWN are preparation.
