@@ -26,7 +26,9 @@ def test_motion_profiles_have_exact_endpoints_and_bounded_derivatives(kind, star
     positions = [motion.sample(step * dt) for step in range(steps + 1)]
     velocities = [(b - a) / dt for a, b in zip(positions, positions[1:], strict=False)]
     assert max(abs(value) for value in velocities) <= 150 + 1e-5
-    assert max(abs(b - a) / dt for a, b in zip(velocities, velocities[1:], strict=False)) <= 600 + 1e-3
+    assert (
+        max(abs(b - a) / dt for a, b in zip(velocities, velocities[1:], strict=False)) <= 600 + 1e-3
+    )
     assert all(min(start, end) <= value <= max(start, end) for value in positions)
 
 
@@ -56,10 +58,28 @@ def test_calibrated_limits_reject_explicit_case_and_skip_unavailable_default_cas
     assert head.build_trials("quick", include_release=True)[-1].release
 
 
-def test_dry_run_logs_fixed_powered_holds_then_explicit_release_without_hardware(tmp_path, monkeypatch):
+def test_dry_run_logs_fixed_powered_holds_then_explicit_release_without_hardware(
+    tmp_path, monkeypatch
+):
     monkeypatch.setitem(sys.modules, "board", None)
     directory = tmp_path / "recording"
-    assert head.main(["--dry-run", "--include-release", "--case", "P-cosine", "--case", "IDLE", "--case", "RELEASE", "--output", str(directory)]) == 0
+    assert (
+        head.main(
+            [
+                "--dry-run",
+                "--include-release",
+                "--case",
+                "P-cosine",
+                "--case",
+                "IDLE",
+                "--case",
+                "RELEASE",
+                "--output",
+                str(directory),
+            ]
+        )
+        == 0
+    )
     manifest = json.loads((directory / "manifest.json").read_text())
     assert manifest["simulated"] is True
     with (directory / "commands.csv").open(newline="") as stream:
@@ -68,7 +88,13 @@ def test_dry_run_logs_fixed_powered_holds_then_explicit_release_without_hardware
     assert holds and all(row["pwm_write"] == "0" for row in holds)
     assert commands[-1]["pwm_enabled"] == "0"
     events = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines()]
-    angles = [event["angle"] for event in events if event["event"] == "TARGET_COMMANDED" and event["trial"] == "IDLE" and event["phase"] != "SETUP_ALIGNMENT"]
+    angles = [
+        event["angle"]
+        for event in events
+        if event["event"] == "TARGET_COMMANDED"
+        and event["trial"] == "IDLE"
+        and event["phase"] != "SETUP_ALIGNMENT"
+    ]
     assert angles == [75, 105, 135, 105, 75, 45]
     assert [event["event"] for event in events][-2:] == ["RUN_COMPLETE", "OUTPUT_OFF"]
     release_start = next(event for event in events if event["event"] == "RELEASE_START")
@@ -88,8 +114,14 @@ def test_interrupt_releases_head_leaves_arms_off_and_closes_lock_and_bus(tmp_pat
     bus = SimpleNamespace(deinit=lambda: state.update(bus_closed=True))
     pca = SimpleNamespace(channels=channels, deinit=lambda: state.update(pca_closed=True))
     monkeypatch.setitem(sys.modules, "board", SimpleNamespace(I2C=lambda: bus))
-    monkeypatch.setitem(sys.modules, "adafruit_pca9685", SimpleNamespace(PCA9685=lambda *a, **k: pca))
-    monkeypatch.setattr(head, "ControllerLock", lambda: SimpleNamespace(acquire=lambda: None, close=lambda: state.update(lock_closed=True)))
+    monkeypatch.setitem(
+        sys.modules, "adafruit_pca9685", SimpleNamespace(PCA9685=lambda *a, **k: pca)
+    )
+    monkeypatch.setattr(
+        head,
+        "ControllerLock",
+        lambda: SimpleNamespace(acquire=lambda: None, close=lambda: state.update(lock_closed=True)),
+    )
 
     def interrupt(trials, output, *_):
         output.command(105)
