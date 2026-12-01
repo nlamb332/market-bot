@@ -93,13 +93,21 @@ def test_half_idle_frequency_doubles_event_timing_without_scaling_targets(monkey
 
 
 @pytest.mark.parametrize("narrow_limits", [False, True])
-def test_idle_arms_mix_one_way_and_returning_gestures_with_varied_distances(narrow_limits):
+@pytest.mark.parametrize("talk_amplitude", [8, 45])
+def test_idle_arms_mix_one_way_and_returning_gestures_with_varied_distances(
+    narrow_limits, talk_amplitude
+):
     base = RobotConfig()
     config = replace(
         base,
         servos={
-            name: replace(spec, min_angle=85, max_angle=125)
-            if narrow_limits and name != "head"
+            name: replace(
+                spec,
+                min_angle=85 if narrow_limits else spec.min_angle,
+                max_angle=125 if narrow_limits else spec.max_angle,
+                talk_amplitude=talk_amplitude,
+            )
+            if name != "head"
             else spec
             for name, spec in base.servos.items()
         },
@@ -113,7 +121,10 @@ def test_idle_arms_mix_one_way_and_returning_gestures_with_varied_distances(narr
         for name, target in gesture.targets.items():
             distances.add(round(abs(target - gesture.origins[name]), 1))
             assert config.servos[name].min_angle <= target <= config.servos[name].max_angle
-            assert abs(target - config.servos[name].neutral) <= 24
+            offset = abs(target - config.servos[name].neutral)
+            assert offset <= 40
+            if not narrow_limits:
+                assert offset >= 15
         # A one-way gesture stays at its new target even past the point where
         # a returning gesture begins its return trip.
         pose, _ = motion.frame((gesture.return_at + gesture.end))

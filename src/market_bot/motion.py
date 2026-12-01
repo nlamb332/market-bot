@@ -256,8 +256,10 @@ class IdleMotion:
             travel = 0.0
             for name in names:
                 spec = self.config.servos[name]
-                cap = min(24.0, spec.talk_amplitude)
-                amplitude = cap * self.rng.uniform(0.25, 1.0)
+                # Idle targets have their own envelope, independent of the
+                # talking amplitude; calibrated joint limits still apply.
+                cap = 40.0
+                amplitude = self.rng.uniform(15.0, cap)
                 target = spec.clamp(self.rest[name] + self.rng.choice((-1, 1)) * amplitude)
                 if abs(target - origins[name]) < min(3.0, cap):
                     low, high = spec.clamp(self.rest[name] - cap), spec.clamp(self.rest[name] + cap)
