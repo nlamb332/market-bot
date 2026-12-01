@@ -136,7 +136,7 @@ class Animation:
                 self.last_pose = self.limiter.step(
                     pose,
                     max(0.0, now - self.last_frame),
-                    servo_specs=self.idle.servo_specs if self.mode == "idle" else None,
+                    direct_joints=("head",) if self.mode == "idle" else (),
                 )
                 self.last_frame = max(now, self.last_frame)
             finished = finished and advance_servos and self.limiter.at_rest(neutral(self.config))

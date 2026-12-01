@@ -12,11 +12,11 @@ The quick suite has 15 trials:
 - D10, D90: 10-degree and 90-degree travel.
 - S60, S150, S400: speed caps of 60, 150 and 400 deg/s, acceleration cap 20,000 deg/s squared.
 - A600, A7500: acceleration caps of 600 and 7,500 deg/s squared, speed cap 150 deg/s.
-- IDLE: 45 to 75 to 105 to 135 to 105 to 75 to 45, caps 90 deg/s and 600 deg/s squared.
+- IDLE: production direct steps from 45 to 75 to 105 to 135 to 105 to 75 to 45, with fixed five-second powered holds and no software speed/acceleration cap.
 
 The full suite additionally tests holds at 45, 60, 120 and 135 degrees, distances 30 and 60 degrees, speed 90 deg/s, and acceleration caps 1,500 and 20,000 deg/s squared.
 
-Movement trials hold each target for three seconds by default and test both directions. All rates and distances are commanded values; there are no physical position or current sensors. Short moves may not attain the speed cap; planned peaks and duration are logged. Direct commands have no software speed or acceleration cap. Linear moves have unbounded acceleration at their corners. Cosine uses the application's TravelProfile. Minjerk uses a quintic position curve with zero endpoint velocity and acceleration.
+Movement trials hold each target for three seconds by default (the production IDLE case uses five) and test both directions. All rates and distances are commanded values; there are no physical position or current sensors. Short moves may not attain the speed cap; planned peaks and duration are logged. Direct commands have no software speed or acceleration cap. Linear moves have unbounded acceleration at their corners. Cosine uses the application's TravelProfile. Minjerk uses a quintic position curve with zero endpoint velocity and acceleration.
 
 Useful options:
 - --pause-between: wait for Enter before each trial to record separate clips.
@@ -40,10 +40,10 @@ After testing, restart the normal application with sudo systemctl start market-b
 
 ## Direct idle-step comparison
 
-Run only the proposed direct-step idle behavior:
+Run only the selected direct-step idle behavior:
 
     .venv/bin/python scripts/head_motion_test.py --suite idle-compare --case IDLE-direct --hold 5 --cycles 2
 
 It initially aligns to 75 degrees (15 degrees from the default 90-degree neutral), then commands 45, 75, 105, 135, 105, 75, repeating that closed path twice. Every test move is 30 degrees, and direction reverses only at 45 or 135. Each target is issued once and held with PWM enabled for five seconds, without interpolated ramp updates or an automatic return to neutral. The servo determines physical travel speed. The run takes about 67 seconds with default countdown and neutral settings.
 
-For a matched comparison with the ramped version, use --suite idle-compare --hold 5 --cycles 2 --pause-between without selecting a case. Both cases use identical targets and holds. The regular quick/full suites and their original trial numbers are unchanged. All other servo outputs remain off, and the normal application is not modified by running these tests.
+For a matched comparison with the ramped version, use --suite idle-compare --hold 5 --cycles 2 --pause-between without selecting a case. Both cases use identical targets and holds. The quick/full suites retain their original trial numbers; their IDLE case now reproduces the selected production direct steps with five-second holds. All other servo outputs remain off, and the normal application is not modified by running these tests.

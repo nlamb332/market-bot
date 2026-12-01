@@ -51,31 +51,31 @@ def test_idle_worker_sends_visible_head_and_arm_motion_to_backend(monkeypatch):
         assert any(at > 15 and delta >= minimum for at, delta in deviations)
 
 
-def test_actual_idle_head_steps_have_gentle_ramps_and_full_travel(monkeypatch):
+def test_actual_idle_head_uses_direct_targets_and_five_second_holds(monkeypatch):
     clock = SimpleNamespace(now=0.0)
     monkeypatch.setattr("market_bot.animation.time.monotonic", lambda: clock.now)
     animation = Animation(RobotConfig(), object(), seed=0)
     animation.set_mode("idle")
-    previous_position, previous_velocity, last_direction = 90, 0, -1
-    reached = set()
+    previous_position, last_change = 90, None
+    changes = []
     for frame in range(1, 4001):
         clock.now = frame / 50
         pose, _, _ = animation.frame(clock.now)
         position = pose["head"]
-        velocity = animation.limiter.velocity["head"]
         assert 45 <= position <= 135
-        assert abs(position - previous_position) <= 90 * 0.02 + 1e-7
-        assert abs(velocity) <= 90 + 1e-7
-        assert abs(velocity - previous_velocity) <= 600 * 0.02 + 1e-7
-        if abs(velocity) < 1e-7 and position in (45, 75, 105, 135):
-            reached.add(position)
-        if abs(velocity) > 1e-7:
-            direction = 1 if velocity > 0 else -1
-            if direction != last_direction:
-                assert min(abs(previous_position - 45), abs(previous_position - 135)) < 0.1
-            last_direction = direction
-        previous_position, previous_velocity = position, velocity
-    assert reached == {45, 75, 105, 135}
+        assert animation.limiter.profiles["head"] is None
+        if position != previous_position:
+            if last_change is not None:
+                assert abs(position - previous_position) == 30
+                assert 5 <= clock.now - last_change < 5.03
+            changes.append(position)
+            last_change = clock.now
+        previous_position = position
+    assert changes[:8] == [75, 45, 75, 105, 135, 105, 75, 45]
+    clock.now += 0.02
+    animation.set_mode("settle")
+    pose, _, _ = animation.frame(clock.now)
+    assert abs(pose["head"] - previous_position) <= RobotConfig().servos["head"].max_speed * 0.02
 
 
 def test_main_startup_reaches_tested_cruise_rates_and_finishes_at_rest(monkeypatch):

@@ -268,8 +268,8 @@ def build_trials(
                 "IDLE",
                 "Current idle head sequence, head alone",
                 (45, 75, 105, 135, 105, 75, 45),
-                speed=90,
-                accel=600,
+                "direct",
+                hold=5,
             )
         )
     if include_release:
@@ -498,7 +498,7 @@ def run_trials(
             trial.angles[0],
             trial.id,
             "SETUP_ALIGNMENT",
-            "direct" if trial.id == "IDLE-direct" else "cosine",
+            "direct" if trial.profile == "direct" else "cosine",
             150,
             1500,
             output,

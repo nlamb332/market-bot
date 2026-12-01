@@ -2,7 +2,7 @@
 
 import math
 import random
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from .trajectory import TravelProfile
 
@@ -184,14 +184,6 @@ class IdleMotion:
         self.gesture_count = 0
         self.directions = {name: self.rng.choice((-1, 1)) for name in config.servos}
         head = config.servos["head"]
-        # Idle alone uses gentler ramps; the other modes retain their tested rates.
-        self.servo_specs = {
-            "head": replace(
-                head,
-                max_speed=min(head.max_speed, 90),
-                max_acceleration=min(head.max_acceleration, 600),
-            )
-        }
         self.head_angle = head.clamp((initial_pose or self.rest)["head"])
         self.head_direction = -1
         self.head_next_at = self.next_at
@@ -217,9 +209,8 @@ class IdleMotion:
         if not candidates:
             return
         target = min(candidates, key=lambda angle: abs(angle - self.head_angle))
-        travel = TravelProfile(self.head_angle, target, self.servo_specs["head"]).duration
         self.head_angle = target
-        self.head_next_at = elapsed + travel + 0.06 + self.rng.uniform(2.5, 4.5)
+        self.head_next_at = elapsed + 5.0
 
     def frame(self, elapsed):
         pose = dict(self.rest)

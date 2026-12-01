@@ -11,6 +11,7 @@ SupplementaryGroups=audio i2c gpio
 WorkingDirectory=@ROOT@
 ExecStart=@ROOT@/.venv/bin/python -u -m market_bot --startup-once-per-boot
 Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=@ROOT@/src
 RuntimeDirectory=market-bot
 RuntimeDirectoryPreserve=yes
 Restart=on-failure
