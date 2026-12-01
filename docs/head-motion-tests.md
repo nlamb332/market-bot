@@ -1,6 +1,6 @@
 # Head motion filming tests
 
-The version 2 test script is standalone: it reads only the head calibration and PCA9685 address directly from robot.json. It does not import Market Bot configuration, ownership, or trajectory modules, so older or partially updated application installations are supported. Board drivers are imported only for a real hardware run; --list and --dry-run need only the Python standard library.
+The version 3 test script is standalone: it reads only the head calibration and PCA9685 address directly from robot.json. It does not import Market Bot configuration, ownership, or trajectory modules, so older or partially updated application installations are supported. Board drivers are imported only for a real hardware run; --list and --dry-run need only the Python standard library.
 
 Run scripts/head_motion_test.py with the Market Bot service stopped. It uses one controller instance, enables only the configured head channel (normally channel 0), and keeps the arms off. There is no eye, microphone or speaker activity. Your configuration and calibration are unchanged.
 
@@ -37,3 +37,13 @@ The printed output directory is normally .cache/head-motion-tests/<timestamp>/. 
 Holds are logged at 5 Hz without rewriting unchanged PWM. Motion commands run near 50 Hz without catch-up jumps after delayed frames. These logs do not measure actual shaft motion, voltage or current. Relative times use a monotonic clock even if the Pi's calendar clock is inaccurate. Never send dry-run logs as physical measurements.
 
 After testing, restart the normal application with sudo systemctl start market-bot.
+
+## Direct idle-step comparison
+
+Run only the proposed direct-step idle behavior:
+
+    .venv/bin/python scripts/head_motion_test.py --suite idle-compare --case IDLE-direct --hold 5 --cycles 2
+
+It initially aligns to 75 degrees (15 degrees from the default 90-degree neutral), then commands 45, 75, 105, 135, 105, 75, repeating that closed path twice. Every test move is 30 degrees, and direction reverses only at 45 or 135. Each target is issued once and held with PWM enabled for five seconds, without interpolated ramp updates or an automatic return to neutral. The servo determines physical travel speed. The run takes about 67 seconds with default countdown and neutral settings.
+
+For a matched comparison with the ramped version, use --suite idle-compare --hold 5 --cycles 2 --pause-between without selecting a case. Both cases use identical targets and holds. The regular quick/full suites and their original trial numbers are unchanged. All other servo outputs remain off, and the normal application is not modified by running these tests.

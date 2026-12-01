@@ -65,7 +65,7 @@ def test_standalone_copy_runs_without_any_application_or_site_packages(
     )
     assert result.returncode == 0, result.stdout + result.stderr
     manifest = json.loads((output / "manifest.json").read_text())
-    assert manifest["version"] == 2 and manifest["simulated"] is True
+    assert manifest["version"] == 3 and manifest["simulated"] is True
     assert manifest["head"]["min_us"] == 900
     assert manifest["head"]["max_us"] == 2100
     assert manifest["head"]["inverted"] is True
@@ -120,6 +120,73 @@ def test_direct_and_linear_trials_do_not_claim_acceleration_limits():
     assert linear.duration == pytest.approx(0.2)
     assert linear.peak_accel is None
     assert linear.sample(0.1) == pytest.approx(90)
+
+
+def test_idle_comparison_uses_same_path_and_limits_for_both_profiles():
+    ramped, direct = head.build_trials("idle-compare")
+    assert ramped.profile == "cosine" and direct.profile == "direct"
+    assert ramped.angles == direct.angles == (75, 45, 75, 105, 135, 105, 75)
+    assert ramped.hold == direct.hold is None
+    assert all(abs(b - a) == 30 for a, b in zip(direct.angles, direct.angles[1:], strict=False))
+    assert head.select_trials([ramped, direct], head.HeadCalibration(), ["IDLE-direct"])[0] == [
+        direct
+    ]
+
+
+def test_direct_idle_emits_one_target_per_step_and_keeps_powered_holds(tmp_path):
+    output = tmp_path / "direct-idle"
+    assert (
+        head.main(
+            [
+                "--dry-run",
+                "--suite",
+                "idle-compare",
+                "--case",
+                "IDLE-direct",
+                "--hold",
+                "5",
+                "--cycles",
+                "2",
+                "--output",
+                str(output),
+            ]
+        )
+        == 0
+    )
+    events = [json.loads(line) for line in (output / "events.jsonl").read_text().splitlines()]
+    moves = [
+        event
+        for event in events
+        if event["event"] == "MOVE_START" and event["phase"].startswith("C")
+    ]
+    assert [event["target"] for event in moves] == [45, 75, 105, 135, 105, 75] * 2
+    assert all(
+        event["profile"] == "direct"
+        and event["planned_seconds"] == 0
+        and event["speed_cap"] is None
+        and event["accel_cap"] is None
+        for event in moves
+    )
+    with (output / "commands.csv").open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    commands = [
+        row for row in rows if row["phase"].startswith("C") and not row["phase"].endswith("_HOLD")
+    ]
+    assert len(commands) == 12
+    holds = [row for row in rows if row["phase"].startswith("C") and row["phase"].endswith("_HOLD")]
+    assert holds and all(row["pwm_enabled"] == "1" and row["pwm_write"] == "0" for row in holds)
+    starts = {
+        event["phase"]: event["elapsed_s"]
+        for event in events
+        if event["event"] == "HOLD_START" and event["phase"].startswith("C")
+    }
+    ends = {
+        event["phase"]: event["elapsed_s"]
+        for event in events
+        if event["event"] == "HOLD_END" and event["phase"].startswith("C")
+    }
+    assert len(starts) == 12
+    assert all(ends[phase] - start == pytest.approx(5) for phase, start in starts.items())
 
 
 def test_calibrated_limits_reject_explicit_case_and_skip_unavailable_default_cases():

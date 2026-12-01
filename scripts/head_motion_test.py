@@ -215,7 +215,20 @@ class Move:
 def build_trials(
     suite, start=75, end=105, speed=150, accel=1500, profile="cosine", include_release=False
 ):
-    if suite == "custom":
+    if suite == "idle-compare":
+        path = (75, 45, 75, 105, 135, 105, 75)
+        trials = [
+            Trial("IDLE", "Ramped 30-degree idle steps", path, speed=90, accel=600),
+            Trial(
+                "IDLE-direct",
+                "Direct 30-degree idle steps; fixed powered holds",
+                path,
+                "direct",
+                speed=90,
+                accel=600,
+            ),
+        ]
+    elif suite == "custom":
         trials = [
             Trial("CUSTOM", "Custom out and back", (start, end, start), profile, speed, accel)
         ]
@@ -485,7 +498,7 @@ def run_trials(
             trial.angles[0],
             trial.id,
             "SETUP_ALIGNMENT",
-            "cosine",
+            "direct" if trial.id == "IDLE-direct" else "cosine",
             150,
             1500,
             output,
@@ -533,7 +546,9 @@ def run_trials(
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("quick", "full", "custom"), default="quick")
+    parser.add_argument(
+        "--suite", choices=("quick", "full", "custom", "idle-compare"), default="quick"
+    )
     parser.add_argument(
         "--case", action="append", default=[], help="Run a case ID; repeat to select several"
     )
@@ -627,7 +642,8 @@ def main(argv=None):
     directory = args.output or ROOT / ".cache/head-motion-tests" / timestamp
     directory.mkdir(parents=True, exist_ok=False)
     manifest = dict(
-        version=2,
+        version=3,
+        suite=args.suite,
         config_path=str(config_path.resolve()),
         simulated=args.dry_run,
         created_utc=timestamp,
