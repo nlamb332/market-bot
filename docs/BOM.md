@@ -6,6 +6,10 @@ Hardware for the offline Raspberry Pi study robot, with microphone input, synthe
 
 This reference combines the original **Talking_Robot_BOM.docx** (November 14, 2026), the revised **Talking_Robot_Electronics_Build_Guide.pdf** (November 18, 2026), and the hardware configuration documented in this repository. The original shopping list and the later build use different display, servo, driver, and regulator parts; those revisions are identified below. Prices are historical quotes, not current offers or an as-built cost.
 
+## Actual build cost
+
+The actual materials cost for this build was approximately **$75–100 USD, excluding 3D-printing filament**, compared with the earlier **$300+ projected cost**. The original shopping quote below is retained as a historical reference and does not represent the actual build cost.
+
 ## Current build reference
 
 | Quantity | Component / specification | Usage | Revision / sourcing note |
