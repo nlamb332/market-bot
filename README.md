@@ -4,6 +4,8 @@ An offline marketing study companion for the existing Raspberry Pi 3, ReSpeaker 
 
 [Watch the demo video](docs/media/Lamb_Noah.MOV)
 
+[Bill of materials](docs/BOM.md)
+
 ## Behavior
 
 | After application initialization | Eyes | Head, channel 0 | Arms, channels 1 and 2 |
