@@ -1,5 +1,7 @@
 # Market Bot bill of materials
 
+[Project](../README.md) | [Mechanical model](../hardware/README.md) | [Electronics and wiring](../hardware/electronics/README.md) | [Firmware / Pi software](../firmware/README.md)
+
 Hardware for the offline Raspberry Pi study robot, with microphone input, synthesized speech, two animated eye displays, a moving head, and two moving arms.
 
 This reference combines the original **Talking_Robot_BOM.docx** (November 14, 2026), the revised **Talking_Robot_Electronics_Build_Guide.pdf** (November 18, 2026), and the hardware configuration documented in this repository. The original shopping list and the later build use different display, servo, driver, and regulator parts; those revisions are identified below. Prices are historical quotes, not current offers or an as-built cost.
@@ -33,7 +35,7 @@ This reference combines the original **Talking_Robot_BOM.docx** (November 14, 20
 | As needed | Red and black 22 AWG stranded wire | DC supply and return wiring | Original references: `1568-08023-ND`, `1568-08867-ND` |
 | As needed | Perfboard, insulated splices, heat shrink, strain relief | Mounts regulators and secures/insulates wiring | Perfboard is included in the revised build guide |
 | 1 set | M2.5 hardware / standoffs | Supports the Pi and HAT | Original Adafruit nylon kit, DigiKey `1528-2339-ND` |
-| 1 set | 3D-printed enclosure, eye/speaker mounts, servo mounts, and joint parts | Supports and encloses the complete robot | Printed-part files are not included in this BOM |
+| 1 set | 3D-printed enclosure, eye/speaker mounts, servo mounts, and joint parts | Supports and encloses the complete robot | See [CAD and print exports](../hardware/README.md) |
 | Optional | USB microSD reader | Flashes the OS if the computer lacks a reader | Original Olimex `1188-USB-CARD-READER-ND` |
 
 ## Original shopping quote
@@ -79,4 +81,5 @@ AA cells, printed parts, optional card reader, shipping, tariffs, and tax were n
 - Connect the speaker across HAT J2 SPK+ and SPK-. Neither speaker lead connects to circuit ground.
 - Meter the actual jack and selector contacts before wiring; verify both regulator outputs and polarity before connecting electronics. Shut down the Pi before changing sources.
 
-See the [README](../README.md#existing-wiring) for the application's wiring and commissioning instructions. The original BOM and later guide document different power-selection layouts; use the wiring of the installed assembly.
+See the [wiring diagram and pin tables](../hardware/electronics/wiring.md) for connections, and the [README](../README.md#existing-wiring) for the application's commissioning instructions. The original BOM and later guide document different power-selection layouts; use the wiring of the installed assembly.
+

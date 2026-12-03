@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1150" viewBox="0 0 1440 1150" role="img" aria-labelledby="title desc">
+<title id="title">Market Bot wiring reference</title>
+<desc id="desc">Wall or battery source selection supplies two separate five volt regulators. The Pi regulator powers the Raspberry Pi and ReSpeaker HAT. The servo regulator powers PCA9685 V plus and three servos. Pi three point three volt logic powers the PCA9685 VCC and OLEDs. Common ground joins the returns. SDA and SCL connect the Pi to the PCA9685 and eyes. Speaker connects across the HAT differential outputs.</desc>
+<defs><style>text{font-family:Arial,sans-serif;fill:#17283a} .title{font-size:30px;font-weight:bold}.h{font-size:21px;font-weight:bold}.t{font-size:17px}.s{font-size:15px}.box{fill:#fff;stroke:#7c8fa4;stroke-width:2}.wire{fill:none;stroke-width:4;stroke-linejoin:round}.power{stroke:#d3483a}.servo{stroke:#c4750c}.logic{stroke:#9846a4}.bus{stroke:#2676b9}.gnd{stroke:#425466}.pwm{stroke:#23806b}</style></defs>
+<rect width="1440" height="1150" fill="#f3f6fa"/>
+<text x="40" y="48" class="title">Market Bot · Power, signals, and audio</text>
+<text x="40" y="78" class="t">Connection reference · December 3, 2026 · Read wiring.md for pin tables and build checks</text>
+<text x="40" y="108" class="s">Reconstructed from project records; physical wiring and CAD assembly rebuild have not been verified.</text>
+<text x="40" y="150" class="h">1  Power distribution</text>
+<rect x="40" y="180" width="245" height="70" rx="8" class="box"/><text x="55" y="207" class="t">12 V wall adapter / jack</text><text x="55" y="231" class="s">Center + → inline 3 A fuse</text>
+<rect x="40" y="285" width="245" height="70" rx="8" class="box"/><text x="55" y="312" class="t">6 × AA battery holder</text><text x="55" y="336" class="s">Nominal 9 V with 1.5 V cells</text>
+<rect x="355" y="200" width="220" height="135" rx="8" class="box"/><text x="370" y="230" class="t">WALL / OFF / BATTERY</text><text x="370" y="258" class="s">Select positive source</text><text x="370" y="283" class="s">Common → both VINs</text><text x="370" y="310" class="s">Verify switch contacts</text>
+<path d="M285 215 H355 M285 320 H320 V300 H355 M575 267 H625 V210 H675 M625 267 V330 H675" class="wire power"/>
+<circle cx="625" cy="267" r="5" fill="#d3483a"/>
+<rect x="675" y="175" width="260" height="80" rx="8" class="box"/><text x="690" y="205" class="t">Pi regulator · 5 V</text><text x="690" y="231" class="s">VIN / GND → regulated output</text>
+<rect x="675" y="295" width="260" height="80" rx="8" class="box"/><text x="690" y="325" class="t">Servo regulator · 5 V</text><text x="690" y="351" class="s">VIN / GND → regulated output</text>
+<path d="M935 210 H1040 M935 330 H1040" class="wire power"/>
+<rect x="1040" y="175" width="355" height="80" rx="8" class="box"/><text x="1055" y="205" class="t">PI_5V → Pi micro-USB input</text><text x="1055" y="231" class="s">HAT powered through stacked header</text>
+<rect x="1040" y="295" width="355" height="80" rx="8" class="box"/><text x="1055" y="325" class="t">SERVO_5V → PCA9685 V+</text><text x="1055" y="351" class="s">Bulk capacitor across V+ / GND</text>
+<rect x="40" y="405" width="1355" height="72" rx="8" fill="#e8edf3" stroke="#8e9dad"/>
+<path d="M60 435 H145 M102 435 V446 M88 446 H116 M94 453 H110 M100 460 H104" class="wire gnd"/>
+<text x="165" y="432" class="t">COMMON GND: source returns + both regulators + Pi/HAT + PCA9685 + OLEDs + servos</text>
+<text x="165" y="460" class="s">PI_5V and SERVO_5V positive outputs stay separate. Use fitted regulator capacitor requirements.</text>
+<text x="40" y="520" class="h">2  Shared I2C, servo channels, and audio</text>
+<rect x="40" y="555" width="350" height="300" rx="8" class="box"/>
+<text x="60" y="586" class="h">Raspberry Pi 3 + ReSpeaker V2</text>
+<text x="60" y="620" class="t">Physical header positions:</text>
+<text x="60" y="661" class="t">Pin 1 / 17 · 3.3 V</text>
+<text x="60" y="711" class="t">Pin 3 · GPIO2 / SDA1</text>
+<text x="60" y="751" class="t">Pin 5 · GPIO3 / SCL1</text>
+<text x="60" y="792" class="s">GND: pin 6 or another ground</text>
+<text x="60" y="822" class="s">HAT codec: I2C 0x18; audio via I2S</text>
+<rect x="650" y="555" width="330" height="225" rx="8" class="box"/>
+<text x="670" y="587" class="h">PCA9685 · I2C 0x40</text>
+<text x="670" y="623" class="t">V+ ← SERVO_5V (separate rail)</text>
+<text x="670" y="661" class="t">VCC ← Pi 3.3 V logic</text>
+<text x="670" y="711" class="t">SDA</text><text x="670" y="751" class="t">SCL</text>
+<rect x="650" y="825" width="330" height="125" rx="8" class="box"/>
+<text x="670" y="855" class="h">2 × SSD1306 · 128 × 32</text>
+<text x="670" y="883" class="s">VCC 3.3 V · SDA · SCL · GND</text>
+<text x="670" y="908" class="s">0x3C mirrored, or 0x3C + 0x3D</text>
+<text x="670" y="933" class="s">All I2C pull-ups reference 3.3 V</text>
+<path d="M390 655 H650 M450 655 V867 H650" class="wire logic"/>
+<circle cx="450" cy="655" r="5" fill="#9846a4"/>
+<path d="M390 705 H650 M500 705 V889 H650" class="wire bus"/>
+<circle cx="500" cy="705" r="5" fill="#2676b9"/>
+<path d="M390 745 H650 M550 745 V911 H650" class="wire bus" stroke-dasharray="10 5"/>
+<circle cx="550" cy="745" r="5" fill="#2676b9"/>
+<rect x="1100" y="555" width="295" height="75" rx="8" class="box"/><text x="1120" y="584" class="h">Head servo</text><text x="1120" y="610" class="s">Signal / 5 V / GND</text>
+<rect x="1100" y="655" width="295" height="75" rx="8" class="box"/><text x="1120" y="684" class="h">Left-arm servo</text><text x="1120" y="710" class="s">Signal / 5 V / GND</text>
+<rect x="1100" y="755" width="295" height="75" rx="8" class="box"/><text x="1120" y="784" class="h">Right-arm servo</text><text x="1120" y="810" class="s">Signal / 5 V / GND</text>
+<path d="M980 590 H1100 M980 690 H1100 M980 760 H1030 V790 H1100" class="wire pwm"/>
+<text x="995" y="580" class="s">CH 0</text><text x="995" y="680" class="s">CH 1</text><text x="1040" y="780" class="s">CH 2</text>
+<text x="1100" y="858" class="s">Each channel: PWM + V+ + GND</text>
+<text x="1100" y="883" class="s">50 Hz · positional SG90 servos</text>
+<rect x="40" y="900" width="350" height="90" rx="8" class="box"/><text x="60" y="931" class="h">HAT J2 · SPK+ and SPK−</text><text x="60" y="960" class="s">Differential amplified speaker output</text>
+<path d="M390 927 H440 V1009 H650 M390 960 H415 V1035 H650" class="wire pwm"/>
+<rect x="650" y="980" width="330" height="80" rx="8" class="box"/><text x="670" y="1011" class="h">8 Ω speaker · 1 W</text><text x="670" y="1040" class="s">Neither speaker lead goes to GND</text>
+<text x="40" y="1100" class="t">Match terminal labels and physical pin numbers. Meter source isolation, polarity, and both 5 V outputs before connecting loads.</text>
+<text x="40" y="1128" class="s">Selector lugs and regulator pin order are deliberately unspecified; verify fitted parts. Shut down the Pi before switching sources.</text>
+</svg>

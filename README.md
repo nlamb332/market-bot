@@ -6,6 +6,16 @@ An offline marketing study companion for the existing Raspberry Pi 3, ReSpeaker 
 
 [Bill of materials](docs/BOM.md)
 
+## Project files
+
+| Area | Start here | Contents |
+| --- | --- | --- |
+| Mechanical model | [CAD and printing guide](hardware/README.md) | Main SOLIDWORKS assembly, referenced parts, STEP/STL exports, and 3MF print projects |
+| Electronics | [Electronics guide](hardware/electronics/README.md) | Components, [BOM](docs/BOM.md), [wiring diagram](hardware/electronics/wiring.md), pin tables, and power connections |
+| Firmware / Pi software | [Software guide](firmware/README.md) | Python application, Vosk recognition, Piper speech, servo/eye control, configuration, setup, and boot service |
+
+Open [`hardware/cad/Assem.SLDASM`](hardware/cad/Assem.SLDASM) for the main mechanical assembly. Download the complete CAD tree with its referenced parts; see the [CAD manifest](hardware/cad-manifest.json) for the imported files and checksums. Market Bot runs on Raspberry Pi OS, so the firmware section documents the Pi application rather than a separate microcontroller image.
+
 ## Behavior
 
 | After application initialization | Eyes | Head, channel 0 | Arms, channels 1 and 2 |
@@ -269,3 +279,4 @@ No raw microphone recordings are saved. Normal logs include states and selected 
 References: [Vosk](https://alphacephei.com/vosk/), [English model](https://alphacephei.com/vosk/models), [PCA9685](https://docs.circuitpython.org/projects/pca9685/en/latest/), [SSD1306](https://docs.circuitpython.org/projects/ssd1306/en/latest/), [boot services](https://learn.adafruit.com/python-virtual-environment-usage-on-raspberry-pi/automatically-running-at-boot).
 
 Speech references: [Piper Python API](https://github.com/OHF-Voice/piper1-gpl/blob/v1.8.0/docs/API_PYTHON.md), [Piper 1.8.0 platform wheels](https://pypi.org/project/piper-tts/1.8.0/#files), [Vosk runtime vocabulary adaptation](https://alphacephei.com/vosk/adaptation).
+

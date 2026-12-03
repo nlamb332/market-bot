@@ -2,3 +2,6 @@
 *.png binary
 *.jpg binary
 *.zip binary
+
+# Preserve imported CAD and slicer project bytes, including existing line endings.
+hardware/cad/** -text

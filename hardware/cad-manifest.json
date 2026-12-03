@@ -1,0 +1,3083 @@
+{
+  "imported": "2026-12-03",
+  "files": [
+    {
+      "path": "hardware/cad/100SP1T1B1M1QEH.SLDPRT",
+      "source": "100SP1T1B1M1QEH.SLDPRT",
+      "bytes": 424169,
+      "sha256": "618cb4c1d7c4953ec0ed066a62ef2b2675406ba3ee78186ae19f2e50fbc68398",
+      "git_blob_sha": "ea30612d3b0876092a645270fd72862f4185de51"
+    },
+    {
+      "path": "hardware/cad/2478.SLDPRT",
+      "source": "2478.SLDPRT",
+      "bytes": 10520170,
+      "sha256": "eb338ab1c3e712d5e2ddfc5d089bf4ef36f46c68168aca0b31f6874f85c7ef59",
+      "git_blob_sha": "14c3dec1a408413f05a18ac68954f33a506fd74c"
+    },
+    {
+      "path": "hardware/cad/54-00063 (1).SLDASM",
+      "source": "54-00063 (1).SLDASM",
+      "bytes": 1836819,
+      "sha256": "3e60ad897c99e16bf353e6ec4666e141a232abce3ba2b094a6c6a76aa6ecf60b",
+      "git_blob_sha": "e90fffde5ce7ebcb165a325f1b92e8e335fb6a38"
+    },
+    {
+      "path": "hardware/cad/54-00063.SLDPRT",
+      "source": "54-00063.SLDPRT",
+      "bytes": 1632780,
+      "sha256": "d89ae066491e575368afbd58a771f3b85242e6fb8e599b7f0e34eaf8873c0449",
+      "git_blob_sha": "e5884cf3f8fcc678a19777aeeef0c05b1004c453"
+    },
+    {
+      "path": "hardware/cad/6xAA.SLDPRT",
+      "source": "6xAA.SLDPRT",
+      "bytes": 10408001,
+      "sha256": "bb7a442edd63959a50b058ffe90f1ce0578eb85df7c3c2663c53187311f38d34",
+      "git_blob_sha": "e1616fb2e328e506f60958afec99842760f6a70f"
+    },
+    {
+      "path": "hardware/cad/815.SLDPRT",
+      "source": "815.SLDPRT",
+      "bytes": 4023408,
+      "sha256": "c799b78c6ba094c40309b45d1904f3dc74b38e357bea2f09b3e818d3108acc2f",
+      "git_blob_sha": "93bd9209c135147c8c7e1cec2ae59dcc8374cd07"
+    },
+    {
+      "path": "hardware/cad/ARM.3mf",
+      "source": "ARM.3mf",
+      "bytes": 82589,
+      "sha256": "972c5593d2ae8c79a797c0621b3a48ac2e11e76fcf51a3c94aba6bc3d89365f8",
+      "git_blob_sha": "c6379ffcb4efcf68ac2b9fdf0ea23b9fc39ce6c7"
+    },
+    {
+      "path": "hardware/cad/ARM.SLDPRT",
+      "source": "ARM.SLDPRT",
+      "bytes": 296998,
+      "sha256": "3ff3c47edfdef69d2fbf99c3f836b282dfca0c5c3159f55378c37dfa8ccd4d6a",
+      "git_blob_sha": "b2aac216ee9fe1e0327aeb311f7023b5b6f48d11"
+    },
+    {
+      "path": "hardware/cad/ARM.STL",
+      "source": "ARM.STL",
+      "bytes": 156984,
+      "sha256": "b83193706e4a32a6b9e99ba4053a21b49f640301a35d179dbf59066cae810c4e",
+      "git_blob_sha": "a2b7a65844d8f5f808e0485cc7e9e9bde28a1f46"
+    },
+    {
+      "path": "hardware/cad/Assem.SLDASM",
+      "source": "Assem.SLDASM",
+      "bytes": 20536354,
+      "sha256": "6434dc2fe8a7c8e32e375aeba9bc400b73b2495309cd2f5124da7fe8b1fe4d87",
+      "git_blob_sha": "59c98dae91d39f0778f90eb33bcb358dc662397d"
+    },
+    {
+      "path": "hardware/cad/Base.SLDPRT",
+      "source": "Base.SLDPRT",
+      "bytes": 2927533,
+      "sha256": "15f87b58c65e354d5c1baabafbc1d0744be1f153fcf6c965e87add9690a8b003",
+      "git_blob_sha": "4562c1fdd4284eb5159af0b5879fed75cae2eaea"
+    },
+    {
+      "path": "hardware/cad/Base_W_Power.3mf",
+      "source": "Base_W_Power.3mf",
+      "bytes": 1016554,
+      "sha256": "ddbf075e6e5fb6296efca1c11e43453ca5b226d75b15e11df6c2958605aa6891",
+      "git_blob_sha": "05f88fd45098ba1efa78645e7528b59e07dda363"
+    },
+    {
+      "path": "hardware/cad/Base_W_Power.STEP",
+      "source": "Base_W_Power.STEP",
+      "bytes": 982555,
+      "sha256": "f06f7d1726bcc22d688e160c1c25a326cbfb3b91e6cbeb127693bfa0248a2727",
+      "git_blob_sha": "095a2bc2b3d68e662f4186a6c7b59b2674f416c9"
+    },
+    {
+      "path": "hardware/cad/Body.SLDPRT",
+      "source": "Body.SLDPRT",
+      "bytes": 10110152,
+      "sha256": "d0f32f9312905fba52607b4d2eb7624974684b71b678b908747e6fc231e88fa7",
+      "git_blob_sha": "ff4f5baefc4c3d6247609201c51b7a5084eb5918"
+    },
+    {
+      "path": "hardware/cad/Driver_Holder.SLDPRT",
+      "source": "Driver_Holder.SLDPRT",
+      "bytes": 57242,
+      "sha256": "47357076790ab70ef4568687b4e77bea74260676c3bd84df519f0f3554ad890f",
+      "git_blob_sha": "921c6258562e8fce77688ee69231edf634ed37dc"
+    },
+    {
+      "path": "hardware/cad/electronics insert.SLDPRT",
+      "source": "electronics insert.SLDPRT",
+      "bytes": 5963640,
+      "sha256": "6030634dfb2f16234e6c367f164505f8034996fc06e2d23ee5ffc348bc5dbe19",
+      "git_blob_sha": "ef7aa7ff74e56ace5f5700d052ad7e771c795023"
+    },
+    {
+      "path": "hardware/cad/electronics insert_left.STEP",
+      "source": "electronics insert_left.STEP",
+      "bytes": 983045,
+      "sha256": "348fa5f1ac784ae32cc8644a030729cb114c666757ee4bea9bbaf3aebd4733d7",
+      "git_blob_sha": "b08b5ce5b05f62f4b99f09058b4fbf9eca4f0f9f"
+    },
+    {
+      "path": "hardware/cad/electronics insert_Right.STEP",
+      "source": "electronics insert_Right.STEP",
+      "bytes": 1057329,
+      "sha256": "20644b0e787a451fa7b943a3286dada1d93984a665fbadc03d0640edd4b2f69d",
+      "git_blob_sha": "69590629b946cc08edc9c638a30f3e3dc99ac0f9"
+    },
+    {
+      "path": "hardware/cad/Head.SLDPRT",
+      "source": "Head.SLDPRT",
+      "bytes": 2211189,
+      "sha256": "e4ea60bfc750b9863ea3ff9db2535d8dfa40f49e4bb29d1246476f6370d56964",
+      "git_blob_sha": "41479f85e8e12c71dbcb36ab9fc7b68f6f6708f5"
+    },
+    {
+      "path": "hardware/cad/Head_Panel.SLDPRT",
+      "source": "Head_Panel.SLDPRT",
+      "bytes": 870533,
+      "sha256": "58aa0e1b21ad681f81d75adf11c8770b84cbc98b0e7c792e496027c6b1bcffda",
+      "git_blob_sha": "b46edfc6cac0a347180333713d126bfdaad24f89"
+    },
+    {
+      "path": "hardware/cad/Market_Bot_Master.SLDPRT",
+      "source": "Market_Bot_Master.SLDPRT",
+      "bytes": 345392,
+      "sha256": "f47dacc1c9a0109655700ccd76f0ae996d3ba5b504122ae58ece625c00811fff",
+      "git_blob_sha": "1cb7536a68f5b9a4e4d3d1a54a7e3d87eeda08cb"
+    },
+    {
+      "path": "hardware/cad/Mask.SLDPRT",
+      "source": "Mask.SLDPRT",
+      "bytes": 13123328,
+      "sha256": "42a942dad12d1a3f711f82b7d72295563a0accc82c75bab1349a194470a29909",
+      "git_blob_sha": "70e9d6d30f921f438a1a6aa990b2fd2aa8dcef5e"
+    },
+    {
+      "path": "hardware/cad/Mask_Eyes.SLDPRT",
+      "source": "Mask_Eyes.SLDPRT",
+      "bytes": 11847186,
+      "sha256": "0254d0f814bf2f1b1f363e31361174ade8560292c3b4e303938bf5f5e47cae4a",
+      "git_blob_sha": "01c343858a71672f3d027ba415772178ebc9fac7"
+    },
+    {
+      "path": "hardware/cad/Motor_Adapter.SLDPRT",
+      "source": "Motor_Adapter.SLDPRT",
+      "bytes": 1113294,
+      "sha256": "e5b7e4e665332e56abb136becc6b7bcc80f40b8eddb3a4c2685bc0eb82eb268d",
+      "git_blob_sha": "ced5e6d7e881683e97914fe382a1773b6dab0a71"
+    },
+    {
+      "path": "hardware/cad/Motor_Adapter_ARMs.SLDPRT",
+      "source": "Motor_Adapter_ARMs.SLDPRT",
+      "bytes": 1017642,
+      "sha256": "895030cd8fc71d07331d519e56300d403dee9331ee98874a49f70a953b3a841e",
+      "git_blob_sha": "d24a0d970ca55c5a49ba983a38ed3fca62fdd0e9"
+    },
+    {
+      "path": "hardware/cad/Motor_Mount.SLDPRT",
+      "source": "Motor_Mount.SLDPRT",
+      "bytes": 4939805,
+      "sha256": "df2831ac4cbcf2db0c6813c18abcc3e51ea878ecbc13a38fef82ccea5cc8de75",
+      "git_blob_sha": "b2bd09eabdf6627c3c5c89514dcc37a4c0874031"
+    },
+    {
+      "path": "hardware/cad/OLED 128 x 32 Display Assembly.SLDPRT",
+      "source": "OLED 128 x 32 Display Assembly.SLDPRT",
+      "bytes": 2715625,
+      "sha256": "1c76bad76c4ecefdb2b7246907cde0ffc62c2bfc4102b9e828a28c772254be13",
+      "git_blob_sha": "cca2d6a282a1558581edb5dff31db6fc8a942779"
+    },
+    {
+      "path": "hardware/cad/OWS-131845W50A-8_3D_20230715.stp",
+      "source": "OWS-131845W50A-8_3D_20230715.stp",
+      "bytes": 1267047,
+      "sha256": "c083cccd2763038cf76571628ac8a9c74fb8f09b4a172e4c7132d7fa8ef62967",
+      "git_blob_sha": "b069acdd7777ab40722d527261b0f0557db707fe"
+    },
+    {
+      "path": "hardware/cad/PCA9685_Servo_Controller_Board.SLDPRT",
+      "source": "PCA9685_Servo_Controller_Board.SLDPRT",
+      "bytes": 8980360,
+      "sha256": "d984a729d675313d378c709d47bcbfb96fc42e411c6209b4e7a52406ab5e78af",
+      "git_blob_sha": "260c2de014294708095b8ce5181a5c28681700ef"
+    },
+    {
+      "path": "hardware/cad/Perf.SLDPRT",
+      "source": "Perf.SLDPRT",
+      "bytes": 88822,
+      "sha256": "36721adb358e585c7fb329c12954e7d4a3d19ed3fe033979bfceb71f0a9df268",
+      "git_blob_sha": "98115d9c0463b267fd1679b77e1f7bb338153dda"
+    },
+    {
+      "path": "hardware/cad/Power Clip.SLDPRT",
+      "source": "Power Clip.SLDPRT",
+      "bytes": 3867162,
+      "sha256": "e9707ceb91d39646423e591484b5d8a5147feb78cf253c5cd8f4014d70abdf75",
+      "git_blob_sha": "e57b5a4ff63599de21af531c735e91d9c73fcdde"
+    },
+    {
+      "path": "hardware/cad/Power_Plug.STEP",
+      "source": "Power_Plug.STEP",
+      "bytes": 23971,
+      "sha256": "b7bab63eddcbd874b7b24377f05d4ab9f078ab2ccbbb2842a458229290725ae5",
+      "git_blob_sha": "49843d0bc7da1ea92c18e7eb5538f3afc8afef2a"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Arm_Body_Head.gcode.3mf",
+      "source": "Print_Package/Arm_Body_Head.gcode.3mf",
+      "bytes": 30004386,
+      "sha256": "71cedfada98630c1cc768578fa065c44347135423c611789b04b57f6a123a6f7",
+      "git_blob_sha": "c53557529277e9592192dfb9e95768ef640e7d02"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Base.STEP",
+      "source": "Print_Package/Base.STEP",
+      "bytes": 844894,
+      "sha256": "eb82005b3ffb1a9f2d0d523e96408df7a5b7a778c3b93d029df7d7234e346da5",
+      "git_blob_sha": "b8a38dbca12872cc1810bdabab88e5bcd07bf71b"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Body.STEP",
+      "source": "Print_Package/Body.STEP",
+      "bytes": 7576650,
+      "sha256": "25b61191b26f6aee6f151b294d64b62bad711d9a89df70af2c1300127762f2b9",
+      "git_blob_sha": "5c87e16b749363623b40da1c5e98737d863f18c5"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Driver_Holder.STEP",
+      "source": "Print_Package/Driver_Holder.STEP",
+      "bytes": 25684,
+      "sha256": "946cba5269c7d88f6abce466d73af39c754c95f891e199b16e785cd0571396e6",
+      "git_blob_sha": "5968237dc0065a8767f8750ab185442d972e9dc1"
+    },
+    {
+      "path": "hardware/cad/Print_Package/electronics insert.STEP",
+      "source": "Print_Package/electronics insert.STEP",
+      "bytes": 5934824,
+      "sha256": "7d36c211f3da5548351587eaba6c8c44351aa50465e7aeabf49e82cf4c1f962c",
+      "git_blob_sha": "e96edddd53057d6fa5d9664692187498ab65c648"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Head.STEP",
+      "source": "Print_Package/Head.STEP",
+      "bytes": 5375997,
+      "sha256": "bf09c81b6586e5f3b60f0888410e50b3a789b82bdf47956cbfe4f1d3d22525bc",
+      "git_blob_sha": "d9a0f699acd710d4baa1cc1598ff515bc41caf23"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Head_Panel.STEP",
+      "source": "Print_Package/Head_Panel.STEP",
+      "bytes": 71224,
+      "sha256": "7460c57e061aea8fdb946c9af84f18ae1a98939ae50b82215ec313ba87e763fe",
+      "git_blob_sha": "25161a25f615189bb210fec7dfdd394ccd85a3e7"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Mask_Eyes.STEP",
+      "source": "Print_Package/Mask_Eyes.STEP",
+      "bytes": 165584,
+      "sha256": "98ad644dc37ff339ae765d20f3d265445de0f20021186f7ee3d83b48fd8dbb6f",
+      "git_blob_sha": "fbe97b10a08861263be71fe6d9b4fe3492a8f495"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Mask_Eyes_Holder.STEP",
+      "source": "Print_Package/Mask_Eyes_Holder.STEP",
+      "bytes": 33847,
+      "sha256": "028c1d0dcbe5d921e3f1e43916a019932a10ea44a28a1da8339d34aca9ff164f",
+      "git_blob_sha": "f1d5904fafcedf528b21409eb392a78bc226b705"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Motor_Adapter.STEP",
+      "source": "Print_Package/Motor_Adapter.STEP",
+      "bytes": 2218690,
+      "sha256": "06b4757ece6b0cc08807ff8332b4ef35d3d5c04b1d1e04025a4d7678d654a46d",
+      "git_blob_sha": "e00005451d642ee1442795f67f1661bc273bf398"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Motor_Adapter_ARMs.STEP",
+      "source": "Print_Package/Motor_Adapter_ARMs.STEP",
+      "bytes": 1733276,
+      "sha256": "85eff6cdaee2d35475c909fb2271152a5c969fbd1523dd8b4bcfdbdcd5833e2b",
+      "git_blob_sha": "106133bb3dd43b94164a787a353fa1e6478918b4"
+    },
+    {
+      "path": "hardware/cad/Print_Package/Motor_Mount.STEP",
+      "source": "Print_Package/Motor_Mount.STEP",
+      "bytes": 805923,
+      "sha256": "aa9d39154511c44624b1e4bef11a361fcc526f21291b046b7f915d9170fd4886",
+      "git_blob_sha": "f82b46b8c38703d24642358e531f22f3b70a4310"
+    },
+    {
+      "path": "hardware/cad/Raspberry Pi 3.SLDASM",
+      "source": "Raspberry Pi 3.SLDASM",
+      "bytes": 2848670,
+      "sha256": "75af3e051fe9a82ee8909c22605e8bd2b7f75193f602dbf6cffd8f3ca6179100",
+      "git_blob_sha": "e06bae8800cb76cbd26a2f480bbb1560f130fe00"
+    },
+    {
+      "path": "hardware/cad/ReSpeaker 2-Mics Pi HAT/ReSpeaker 2-Mics Pi HAT.skp",
+      "source": "ReSpeaker 2-Mics Pi HAT/ReSpeaker 2-Mics Pi HAT.skp",
+      "bytes": 2194247,
+      "sha256": "638e4b266d51ca29795f389dc7c2902092f60f956d9f3e1164cf3e72596d2555",
+      "git_blob_sha": "0e86866ee5ad534d11dea08abc25c9b2ec9d7653"
+    },
+    {
+      "path": "hardware/cad/ReSpeaker 2-Mics Pi HAT.SLDPRT",
+      "source": "ReSpeaker 2-Mics Pi HAT.SLDPRT",
+      "bytes": 1100231,
+      "sha256": "3754d3eea83f595358393c6e09bb555a7294c077c41d90a36e0f55b313863e14",
+      "git_blob_sha": "e56e35df524f2e085e3de7358012faff1839f7f5"
+    },
+    {
+      "path": "hardware/cad/ReSpeaker 2-Mics Pi HAT.STEP",
+      "source": "ReSpeaker 2-Mics Pi HAT.STEP",
+      "bytes": 1105,
+      "sha256": "8df5441b49a8f0659a2245cad427ace43adb9fb3d8ab8784c01ddc258746bc5f",
+      "git_blob_sha": "663f73e7a92ee4643a9b96ce19278cbd24fa0c26"
+    },
+    {
+      "path": "hardware/cad/ReSpeaker 2-Mics Pi HAT.stl/ReSpeaker 2-Mics Pi HAT.stl",
+      "source": "ReSpeaker 2-Mics Pi HAT.stl/ReSpeaker 2-Mics Pi HAT.stl",
+      "bytes": 1471434,
+      "sha256": "6ed92e88aa234f93e67397fd289485df6dd12797dca28be4a489a7128a1689d4",
+      "git_blob_sha": "49dc499cdee3cc1d741911f2a392a9214c201aa2"
+    },
+    {
+      "path": "hardware/cad/Rpi components/0J7178.1200.png",
+      "source": "Rpi components/0J7178.1200.png",
+      "bytes": 1562554,
+      "sha256": "16c15b64651d37c572e9209ed83845fa94d1db55ad5574cae7b1d337fb13781f",
+      "git_blob_sha": "a826bbf8e125c23d70a09ddca87565fb5548bb88"
+    },
+    {
+      "path": "hardware/cad/Rpi components/2525225402.png",
+      "source": "Rpi components/2525225402.png",
+      "bytes": 3482886,
+      "sha256": "e9d5989d38553718a308d07748e41f653d7d7171be8347367ec2a80a33894a75",
+      "git_blob_sha": "8f406ec91825a83cb4bc34fccf746b1a3c774118"
+    },
+    {
+      "path": "hardware/cad/Rpi components/HANRUN2_HR911105A.sldprt",
+      "source": "Rpi components/HANRUN2_HR911105A.sldprt",
+      "bytes": 1105700,
+      "sha256": "a6117af30c2a482462bdf623eaba073dd99fed143e90a6c40f44282c311275bd",
+      "git_blob_sha": "c7e8bd05d8948e41586b280dd84a60195b52ffa7"
+    },
+    {
+      "path": "hardware/cad/Rpi components/mf-msmf050-2.SLDPRT",
+      "source": "Rpi components/mf-msmf050-2.SLDPRT",
+      "bytes": 437224,
+      "sha256": "2e2d57f2f9bfd46b8ddd590a4e9b98f328a14f8804326de4f6a5b2e3cbce6604",
+      "git_blob_sha": "5eaf7972dfe6f348bf1233273b291cd9f7ce0ba0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/molex_0471510001.sldprt",
+      "source": "Rpi components/molex_0471510001.sldprt",
+      "bytes": 697520,
+      "sha256": "639b1c211323f3319a5e309785e291cd7331ff2c2a7cd7b11d2fca1a642a4dfa",
+      "git_blob_sha": "b8e08e19f0399c3faf6ede5ed8a2a80b3b99fe5e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/molex_0473460001.sldprt",
+      "source": "Rpi components/molex_0473460001.sldprt",
+      "bytes": 455888,
+      "sha256": "abacc8dfbdf40ca5d00de24e02a12f1a4363bbc4de9937a07aeb92253983743d",
+      "git_blob_sha": "c81d5e67d167dbf28284c966296b3bf277b1ee38"
+    },
+    {
+      "path": "hardware/cad/Rpi components/MOLEX_1040310811.sldprt",
+      "source": "Rpi components/MOLEX_1040310811.sldprt",
+      "bytes": 270051,
+      "sha256": "b10c028218346d5b63f9229b6125fc59acf838b69d457ad170dc748e65283877",
+      "git_blob_sha": "0a1424e5d5273c2e594d5fd77b0361ef2534de9e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/MOLEX_672983090.sldprt",
+      "source": "Rpi components/MOLEX_672983090.sldprt",
+      "bytes": 580764,
+      "sha256": "b68a086344e84d11852e673108dddc07ca35d4c8ce97e7f914721c37eca76e45",
+      "git_blob_sha": "8b3d658bdea951669e2ea4064f915695a1041fcf"
+    },
+    {
+      "path": "hardware/cad/Rpi components/PJ-322.sldprt",
+      "source": "Rpi components/PJ-322.sldprt",
+      "bytes": 190082,
+      "sha256": "4fd6f1227dbfaf5519ebb1aac5b0dde231a0890eff73498b4d95eb1a2e89a281",
+      "git_blob_sha": "823ce2046c4bffeb3d0b9a79a3e812d91b06c7c1"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 31.sldprt",
+      "source": "Rpi components/Raspberry Pi 31.sldprt",
+      "bytes": 718873,
+      "sha256": "5779d5ece6059cfab7f35e1cebcf49ff7d5839bf1011e749674be84f5a2d226e",
+      "git_blob_sha": "844538d0a3039f620cd87a0f3388057b2a6bc7c5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 310.sldprt",
+      "source": "Rpi components/Raspberry Pi 310.sldprt",
+      "bytes": 24799,
+      "sha256": "c7590c451630d43aaf51b9d4680326356c38d1590483fc1d3515089394815d76",
+      "git_blob_sha": "d09a9ef7b9fa74c46e53b8764b18cc78c60386c8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3100.sldprt",
+      "source": "Rpi components/Raspberry Pi 3100.sldprt",
+      "bytes": 24469,
+      "sha256": "329626c2b3031426f2d9988c24c89609989b2b7564e40b42b7fee0d6fdc9a29a",
+      "git_blob_sha": "31ebe900173a407689ec6340b4623e73202582c3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3101.sldprt",
+      "source": "Rpi components/Raspberry Pi 3101.sldprt",
+      "bytes": 25206,
+      "sha256": "f4a6266037cce61710affe4ddc0157c0f91017ad3a30f37258cf799a6c4f1deb",
+      "git_blob_sha": "caa434fbdb44807a3a688eb16062695310f2de56"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3102.sldprt",
+      "source": "Rpi components/Raspberry Pi 3102.sldprt",
+      "bytes": 24862,
+      "sha256": "fce9ea66667864ab9f3d5648000cfb296f9b3ecfe13c5bc2ef46eb6d570c2176",
+      "git_blob_sha": "9912c6aa85c91accdf06bd5df582fc7e2b66d06f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3103.sldprt",
+      "source": "Rpi components/Raspberry Pi 3103.sldprt",
+      "bytes": 24178,
+      "sha256": "40a2bae5ed1dde4937693fcdc57fbf19524cf008ff38c09f68308e978bd389af",
+      "git_blob_sha": "810488b93af5cceafe466ebab41e766b1fa313d0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3104.sldprt",
+      "source": "Rpi components/Raspberry Pi 3104.sldprt",
+      "bytes": 24671,
+      "sha256": "f9f6514fbb7e5fd41704a97bfb970f2de4ea644398d757090e50c55c57a90a2d",
+      "git_blob_sha": "567941d8b0b0d3de60ba8582d8d4598cfe35c983"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3105.sldprt",
+      "source": "Rpi components/Raspberry Pi 3105.sldprt",
+      "bytes": 24283,
+      "sha256": "569fe56f59fc979310a38c8d7fdd410e7c70860635fc4423a2698bfe9e1658a3",
+      "git_blob_sha": "76473dcd1d11ace91e8df4277ddeb450748a5e77"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3106.sldprt",
+      "source": "Rpi components/Raspberry Pi 3106.sldprt",
+      "bytes": 24102,
+      "sha256": "6b9f644f1b718cdd14c2715cc72ab7f24f2c3d9d589d075df0acc89f6e10f9f6",
+      "git_blob_sha": "976b3e5e87d7057457822ccd168f00caeb41c5cc"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3107.sldprt",
+      "source": "Rpi components/Raspberry Pi 3107.sldprt",
+      "bytes": 24564,
+      "sha256": "675398dbaf69da4a50f2464475b7d3efe81616c70b68241017c6a9158925dc65",
+      "git_blob_sha": "e8bb8319a5892f98a4924b4aeb041d97cd287dd1"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3108.sldprt",
+      "source": "Rpi components/Raspberry Pi 3108.sldprt",
+      "bytes": 23987,
+      "sha256": "e99a971c8e488f846ba5a7d9e3c45ee611c7b5b46651ce9c510a2a5bf7e04d1a",
+      "git_blob_sha": "f327702202c8d6b687dc4b6e35db948555da4773"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3109.sldprt",
+      "source": "Rpi components/Raspberry Pi 3109.sldprt",
+      "bytes": 24729,
+      "sha256": "6f51e04401bfe4495cdc3e286bb6009f05411ae9db534fe1b0e84654c299dc8c",
+      "git_blob_sha": "d34414a932741a724ea0e2cb9b047b22ea003cad"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 311.sldprt",
+      "source": "Rpi components/Raspberry Pi 311.sldprt",
+      "bytes": 23979,
+      "sha256": "796aeeb69b83af461676181dd6c17a75902b31c3fb488ad1d5d523040625f235",
+      "git_blob_sha": "03275dfb53b81bcd9d505849561858f7294cc35d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3110.sldprt",
+      "source": "Rpi components/Raspberry Pi 3110.sldprt",
+      "bytes": 24231,
+      "sha256": "ae019841fb7d8b2c93930a012e9840047fc60dfea442fd22f8842e04166efad8",
+      "git_blob_sha": "1e9d38a98c986482cd5404bb712001d0e60d57d8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3111.sldprt",
+      "source": "Rpi components/Raspberry Pi 3111.sldprt",
+      "bytes": 25622,
+      "sha256": "3dcd5fd3cfdcb0e2c842d98a6ffe72b905d034d3dfbaf9ab0ca267f16d07aea2",
+      "git_blob_sha": "b449a485abc3deec311b8e36f318411344d35243"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3112.sldprt",
+      "source": "Rpi components/Raspberry Pi 3112.sldprt",
+      "bytes": 24728,
+      "sha256": "c85a44c47947f27c64ef19b06417c3d9cb0c16a0425d13fc2c43480bae27425e",
+      "git_blob_sha": "00ddf8f4c9edcefc2402441baa7d8cf84f3db8e0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3113.sldprt",
+      "source": "Rpi components/Raspberry Pi 3113.sldprt",
+      "bytes": 24374,
+      "sha256": "0497c40aae664871004c634245169b0d099e81690048de20643059524e395564",
+      "git_blob_sha": "7415aee53e5e805b1dfed7b6cc15ae6ae3e2c3e4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3114.sldprt",
+      "source": "Rpi components/Raspberry Pi 3114.sldprt",
+      "bytes": 25624,
+      "sha256": "f5c4858ff7c9bc4e441c5346743d58937277cac8613e75eb3b227892855de9d5",
+      "git_blob_sha": "16eb1ff15d9be70be45cfc9687fd2d4507527f59"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3115.sldprt",
+      "source": "Rpi components/Raspberry Pi 3115.sldprt",
+      "bytes": 25055,
+      "sha256": "99568b8ae1a76dd295ded4f4fec8c2abb57d9d7a7c8d05dbc0778dd528659cbc",
+      "git_blob_sha": "a4362728dae5012a2b6b52352a0c182ff29350e0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3116.sldprt",
+      "source": "Rpi components/Raspberry Pi 3116.sldprt",
+      "bytes": 25294,
+      "sha256": "8f14877a5584bf05fac8fcd75e3098fb365d55d658966f58779e3ccd19aad511",
+      "git_blob_sha": "4edfe681e8640eea0f3088b9448d03d73d166e97"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3117.sldprt",
+      "source": "Rpi components/Raspberry Pi 3117.sldprt",
+      "bytes": 24798,
+      "sha256": "f1accb3643876b5cd44161d6709ffedbcbcacce1c9dd2d8b6fdae61cb4c15b55",
+      "git_blob_sha": "51d668c4fca76af65491501268cbcd95c198e57e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3118.sldprt",
+      "source": "Rpi components/Raspberry Pi 3118.sldprt",
+      "bytes": 24641,
+      "sha256": "d4ee02c52dfb954f2aaa04ff191b1c11dccf8045ddb364947f26bded1d68da99",
+      "git_blob_sha": "73c678f7cf6c0cb13a2ee3c496f43c385160760e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3119.sldprt",
+      "source": "Rpi components/Raspberry Pi 3119.sldprt",
+      "bytes": 24552,
+      "sha256": "06762fd25294af2d2c8e375a1f3bc7e1eeea998baea8c4d33ea5b5e2efee59e3",
+      "git_blob_sha": "5293bf94008097587e6248dbbb5a1fc706c146a3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 312.sldprt",
+      "source": "Rpi components/Raspberry Pi 312.sldprt",
+      "bytes": 146174,
+      "sha256": "9e33f43d529af48cc4c76985c4ecda203a8149855f1332923e6a23c1b58c7dbd",
+      "git_blob_sha": "7bbe3e98ecf31944a8b2b3b42e3f76b74518654f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3120.sldprt",
+      "source": "Rpi components/Raspberry Pi 3120.sldprt",
+      "bytes": 24899,
+      "sha256": "353ce23b353a8309921762c1f8aff46be51dea724903fd1ea95f28c8f569359f",
+      "git_blob_sha": "001893c47216a82c79b4f02b23a664caaada10ab"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3121.sldprt",
+      "source": "Rpi components/Raspberry Pi 3121.sldprt",
+      "bytes": 24772,
+      "sha256": "bf9c91aaf67281f9d397cbc1241873f40b650507466b29b7b7181f0c8d5cef36",
+      "git_blob_sha": "69da62e718c322f08658bb9f3acbee0d565feb6f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3122.sldprt",
+      "source": "Rpi components/Raspberry Pi 3122.sldprt",
+      "bytes": 25153,
+      "sha256": "ee73b0601964a330ca9f09a977d6e76b2717a45497e0425c640e0b750f517107",
+      "git_blob_sha": "86c07b72caf4df7cfb0b5ce94b71037b587ac2e5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3123.sldprt",
+      "source": "Rpi components/Raspberry Pi 3123.sldprt",
+      "bytes": 24436,
+      "sha256": "d93548fde3d2917dc32979efb78c33e5c420bae4a82c506e66186d6df562bc9f",
+      "git_blob_sha": "3cdfa01270e0a479e296ee63842a06a0b7a44d64"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3124.sldprt",
+      "source": "Rpi components/Raspberry Pi 3124.sldprt",
+      "bytes": 24244,
+      "sha256": "6a23a9f3befdfa9d07e404f6547c7c8df99c28f3b9a284383a504c99089beb5e",
+      "git_blob_sha": "75c861245de60590d8d2d069f201983838e79006"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3125.sldprt",
+      "source": "Rpi components/Raspberry Pi 3125.sldprt",
+      "bytes": 24283,
+      "sha256": "9cdd4e172c9fa43d9a77ff07d56126250dab9b44ae8cf9777008f4fc175e85ba",
+      "git_blob_sha": "7d1cc961c4f5bfabe88f66700a4244ad433476f8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3126.sldprt",
+      "source": "Rpi components/Raspberry Pi 3126.sldprt",
+      "bytes": 25330,
+      "sha256": "3acfb10b23338ae78bc0fe796a78bc303d9a129b547ff76de30c4a415cff1476",
+      "git_blob_sha": "a6546f9d8cb3876457a72dad32fced6e36a0fe8a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3127.sldprt",
+      "source": "Rpi components/Raspberry Pi 3127.sldprt",
+      "bytes": 24211,
+      "sha256": "6ae1ad9d5d27031daa8ab3857dd006d129361e677aca50a1fc9e26c269352f6a",
+      "git_blob_sha": "0c8d60eaea748d6489a6277f7b3abfdab91f078e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3128.sldprt",
+      "source": "Rpi components/Raspberry Pi 3128.sldprt",
+      "bytes": 24422,
+      "sha256": "807a90087e90efe58e6ff908ef0e3bcfe73655c4e5a886d0975176d09b2a3346",
+      "git_blob_sha": "77820b5427e247877e2852256c0442ea092291ed"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3129.sldprt",
+      "source": "Rpi components/Raspberry Pi 3129.sldprt",
+      "bytes": 25064,
+      "sha256": "f4775371eee68d80572e036c32dfe7fb1d8acd986302c9b3cdce8004ab84bb0f",
+      "git_blob_sha": "53cb0e64099336d285f6dd7b4f656c8f81229f02"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 313.sldprt",
+      "source": "Rpi components/Raspberry Pi 313.sldprt",
+      "bytes": 24583,
+      "sha256": "0e6c9235819d0ebd161bdcecf52defc1bcf699eab0483932b8a0fbb97e4a5a3b",
+      "git_blob_sha": "22e43d7cf9187ba890fae91a3293ebceae87517d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3130.sldprt",
+      "source": "Rpi components/Raspberry Pi 3130.sldprt",
+      "bytes": 24171,
+      "sha256": "527f1b1fd58f1346a335ecb02ffc1bdff36ff01feb533c1d3bf4d2a3005a1099",
+      "git_blob_sha": "2db8b64350ca6a970223fa4f6a801a359b244157"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3131.sldprt",
+      "source": "Rpi components/Raspberry Pi 3131.sldprt",
+      "bytes": 25626,
+      "sha256": "e143cae59167edcfa0b583b3218e26a9f22e10e83f6d2caea913472a7eada761",
+      "git_blob_sha": "b9e4c0b123455f3161981b29bf8753e72c276173"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3132.sldprt",
+      "source": "Rpi components/Raspberry Pi 3132.sldprt",
+      "bytes": 24594,
+      "sha256": "15ae07d1b14e1fa5428ea15c0021e07a3ac435997056ea9800f5cb7f5c295449",
+      "git_blob_sha": "7e839ba589659919fb38ab658a221f695b80c27e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3133.sldprt",
+      "source": "Rpi components/Raspberry Pi 3133.sldprt",
+      "bytes": 24850,
+      "sha256": "77e1f1a394fb2d4a9c3fdeb1c3694feaecae36b3158542269b5e5c2f542cdf2e",
+      "git_blob_sha": "f0634cd129d1d770262c5ad310d85b3b716e760c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3134.sldprt",
+      "source": "Rpi components/Raspberry Pi 3134.sldprt",
+      "bytes": 24053,
+      "sha256": "3a82941b7ddaaef939830cb2cef80b80ad0b0b05d789b741b3fa9bf15d397096",
+      "git_blob_sha": "a64ec3458e17f712774e6ab1804fb2f57cbada04"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3135.sldprt",
+      "source": "Rpi components/Raspberry Pi 3135.sldprt",
+      "bytes": 24764,
+      "sha256": "216676076b666c2589331ae9ef5dd10b0fc487f57e05c50997360d35b9e0c980",
+      "git_blob_sha": "0dcdf339cd6b3a995f7d53ebe2d3e4df4d378932"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3136.sldprt",
+      "source": "Rpi components/Raspberry Pi 3136.sldprt",
+      "bytes": 23888,
+      "sha256": "c706033c9878550a3189e2fde2e0a25bf7f367e1e9a23d0c0d34656b9f263ccd",
+      "git_blob_sha": "ea34752807e735e5c4609e42941037adfd170bb8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3137.sldprt",
+      "source": "Rpi components/Raspberry Pi 3137.sldprt",
+      "bytes": 23788,
+      "sha256": "d644205fad6a37ff678f0374207d5a3f3298144dd31678c1ceb14e77bce8dc4c",
+      "git_blob_sha": "853d8879f2f8c11ef2b3036106efe54f4e4775b5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3138.sldprt",
+      "source": "Rpi components/Raspberry Pi 3138.sldprt",
+      "bytes": 25612,
+      "sha256": "439035de1148cfa1aa14036867e5a8cb1ad8f6cc42ab5487d6b469a889591c9b",
+      "git_blob_sha": "05ef2a0c564c06249abef3fdcc4e2e77708cc6db"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3139.sldprt",
+      "source": "Rpi components/Raspberry Pi 3139.sldprt",
+      "bytes": 24472,
+      "sha256": "971de4f1ad450f96d1688c1568c069ae61899dba28512d9711570fd03c34e1c7",
+      "git_blob_sha": "5b8aac365e2d2e6191bdf124e61bc35983089f03"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 314.sldprt",
+      "source": "Rpi components/Raspberry Pi 314.sldprt",
+      "bytes": 120328,
+      "sha256": "78951ec0409ffba393d182668c602b10861153608246d6c9069e1b84af9f79c5",
+      "git_blob_sha": "7e6072299cd12ae943149f67260871c7bf85f4bb"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3140.sldprt",
+      "source": "Rpi components/Raspberry Pi 3140.sldprt",
+      "bytes": 23775,
+      "sha256": "ca9dd0d0a7f5a569fc0f8edddecfa5663f222ef54e30c309b2fc9fb9297abd11",
+      "git_blob_sha": "16e09a198519cdf42a0abaaf4932c56dd0773f9d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3141.sldprt",
+      "source": "Rpi components/Raspberry Pi 3141.sldprt",
+      "bytes": 53513,
+      "sha256": "6cccfc25e4519e86d32a190cbcb0d904e1a24d8b8ed72d86f967d7484c5e2b5a",
+      "git_blob_sha": "09cd2a77857410ea46184c468e631dd8ce2467f4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3142.sldprt",
+      "source": "Rpi components/Raspberry Pi 3142.sldprt",
+      "bytes": 24591,
+      "sha256": "4ad3cd9970f450915f0c4c309b028aea16260ba56554272f2b647ffc2f0db5dd",
+      "git_blob_sha": "b87cd0ffb9f9b8bb7cb6e7fe243bb6f124e814fb"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3143.sldprt",
+      "source": "Rpi components/Raspberry Pi 3143.sldprt",
+      "bytes": 24734,
+      "sha256": "db668f0e38888a3d5ad6adeea8e2819bdaebbd8ade82dc6c12c993fd652faf1a",
+      "git_blob_sha": "ec122aa1ce8e9905eae644854a449bc07f5472b1"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3144.sldprt",
+      "source": "Rpi components/Raspberry Pi 3144.sldprt",
+      "bytes": 24309,
+      "sha256": "2ad233b56bbbe5af7c7cb76d433bd91d8e46f55b4bd6d61ab8dfdb59b51d84cd",
+      "git_blob_sha": "08c2afe883fcdc2fe53a1defb17277d766ea4fc5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3145.sldprt",
+      "source": "Rpi components/Raspberry Pi 3145.sldprt",
+      "bytes": 22935,
+      "sha256": "c0b603a61f9ca6a54271a6167e182de4c2589d1cc34ba63b28cc740346011fc2",
+      "git_blob_sha": "5c63d699815b5a12f8777ef7e02d696ea76910b9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3146.sldprt",
+      "source": "Rpi components/Raspberry Pi 3146.sldprt",
+      "bytes": 24819,
+      "sha256": "cce705a4b8df9ea7a084eb9bef1926ca724cbd4fafdad8ef1a87b1cdf3baa44c",
+      "git_blob_sha": "ed87e97f5d91be6cfc48c0a61fcd610ae840943c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3147.sldprt",
+      "source": "Rpi components/Raspberry Pi 3147.sldprt",
+      "bytes": 25624,
+      "sha256": "dd567f11f7fb61f8ae6f5d66abbd580a722287fb49e81707cb99a8810eed68f4",
+      "git_blob_sha": "8bf2b8f25c38371a3faaa7c92e77857ff57a6793"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3148.sldprt",
+      "source": "Rpi components/Raspberry Pi 3148.sldprt",
+      "bytes": 23751,
+      "sha256": "ed11ebe6bd6863392d1a59d3aac0ae9745f53bb79fecc561fbbb824b6967c854",
+      "git_blob_sha": "cdd28ff35a65333a9f532ef848ce11ab3efa8609"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3149.sldprt",
+      "source": "Rpi components/Raspberry Pi 3149.sldprt",
+      "bytes": 24559,
+      "sha256": "94eb470cd3402fc24cea846f01602713736930cef48de7a999691acebb25798e",
+      "git_blob_sha": "5e210dd7b9863c56c14af1c5654f6fb8ae3a72df"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 315.sldprt",
+      "source": "Rpi components/Raspberry Pi 315.sldprt",
+      "bytes": 24015,
+      "sha256": "9ef71564041fec6fdd5d2a611402bd436278f256d9be814ecf6d1e612b9361da",
+      "git_blob_sha": "ee729b02a227ad52d42cab8886a19b371395d17e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3150.sldprt",
+      "source": "Rpi components/Raspberry Pi 3150.sldprt",
+      "bytes": 24343,
+      "sha256": "0e521010da37a0a56dee1ecfc792a53f3bbfc0b82df5f449a525a52765a60fc4",
+      "git_blob_sha": "18ee0a772e82ab862f225523fd5ca5aef41716fd"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3151.sldprt",
+      "source": "Rpi components/Raspberry Pi 3151.sldprt",
+      "bytes": 24726,
+      "sha256": "9f5acc70778aee7fe42b42edbafd543ba3f66a04fceacd327ce409059466df40",
+      "git_blob_sha": "b557fe785b7951c5b150ef21a5068540abaf2b79"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3152.sldprt",
+      "source": "Rpi components/Raspberry Pi 3152.sldprt",
+      "bytes": 25536,
+      "sha256": "a9127e4c9273c1cc07d98fb8900f3db19212ae467d08874f90c48b898d01f787",
+      "git_blob_sha": "4d90981382bea21168e4d90bdafbb3d11eef39bc"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3153.sldprt",
+      "source": "Rpi components/Raspberry Pi 3153.sldprt",
+      "bytes": 25064,
+      "sha256": "ee17b0beaf86d37fb0f314f4bef8a8a8e279f3e76a37399c18e1fc396a674611",
+      "git_blob_sha": "8270de001aac52d9cac0912576a995d4d98cb8ac"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3154.sldprt",
+      "source": "Rpi components/Raspberry Pi 3154.sldprt",
+      "bytes": 25011,
+      "sha256": "06353094e22c9bbe00ea4915939729728b4941d8631f80edd2318ab68da42ed8",
+      "git_blob_sha": "dd46b78ee9ef1f0846176b1a83c232a9b804b82d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3155.sldprt",
+      "source": "Rpi components/Raspberry Pi 3155.sldprt",
+      "bytes": 24148,
+      "sha256": "f4934999ed953218100b7a5518224ff3413e5d1e43a11bc333acc01376823d60",
+      "git_blob_sha": "13266e32cb309dfc0057acd7e40ae448805bcef4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3156.sldprt",
+      "source": "Rpi components/Raspberry Pi 3156.sldprt",
+      "bytes": 24757,
+      "sha256": "4dedff3f5d1446ec3345e8348be050cdbc29cc91ad4b71a6b3cd88e009216d93",
+      "git_blob_sha": "7893fda964a93a56eabbeca39d331b4771625016"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3157.sldprt",
+      "source": "Rpi components/Raspberry Pi 3157.sldprt",
+      "bytes": 86162,
+      "sha256": "79102ee875009307eb883a6d97620137c745a1de505e14e8ce2fc32e35749cdb",
+      "git_blob_sha": "7740df53075e6a701a89338d6ed2734776c7a421"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3158.sldprt",
+      "source": "Rpi components/Raspberry Pi 3158.sldprt",
+      "bytes": 24483,
+      "sha256": "08a3778bf8684bc4cced22817e08a019bf6d47931a51e73bb22526c2c4fd2f71",
+      "git_blob_sha": "12f39d1ade3413e4549d5e0331cd324d47ccb80a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3159.sldprt",
+      "source": "Rpi components/Raspberry Pi 3159.sldprt",
+      "bytes": 23956,
+      "sha256": "d56acf5e35ab6d93b16a052c630b0407871e1d5696930d836cf2aa89b854fe4f",
+      "git_blob_sha": "957c7d6a82f80b916ad655acde986fb502a289a9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 316.sldprt",
+      "source": "Rpi components/Raspberry Pi 316.sldprt",
+      "bytes": 24355,
+      "sha256": "a45ecdeb9896726777c8a78489ef4c2b8125a8fbd48b078fcd7bdcdb6021526b",
+      "git_blob_sha": "dd886417e93a7b45649c57e8f9d4b1d53bcea984"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3160.sldprt",
+      "source": "Rpi components/Raspberry Pi 3160.sldprt",
+      "bytes": 24315,
+      "sha256": "f03a249c9f68a74b2c97d983f50b533a6ad8c15731b0ebf5715f75975d57dd39",
+      "git_blob_sha": "c50dd8b6d04d0fed3817bcc1a34c4644cdded4e7"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3161.sldprt",
+      "source": "Rpi components/Raspberry Pi 3161.sldprt",
+      "bytes": 24796,
+      "sha256": "9f154b105c236688b68a3ab328001d2c921dc3bea25a896037fb43d924b8e3c9",
+      "git_blob_sha": "04e64faa56ffce39eda517c3c5bca3de74899df8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3162.sldprt",
+      "source": "Rpi components/Raspberry Pi 3162.sldprt",
+      "bytes": 24974,
+      "sha256": "991cf0b4efa4a11c872ebf6f909da2deaf3869e22c6c19577c3986d47785555d",
+      "git_blob_sha": "1b9fe92d0205072009e6ddc4d48bd55b9d4b9d43"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3163.sldprt",
+      "source": "Rpi components/Raspberry Pi 3163.sldprt",
+      "bytes": 51436,
+      "sha256": "47179da949035864d28bbb5e9549a8258896e63cc1ca8e9c826e0275854fade0",
+      "git_blob_sha": "e9f7b5eca4e2dcb225fc18ca1a0875e8028cb9cc"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3164.sldprt",
+      "source": "Rpi components/Raspberry Pi 3164.sldprt",
+      "bytes": 59588,
+      "sha256": "8706c0d9167f589b26d1aee4b6a98634c4f698b8530b3ddd9c64ed9302ae8176",
+      "git_blob_sha": "722db2a3a47e95b7187ffff2ec517703c787f9f6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3165.sldprt",
+      "source": "Rpi components/Raspberry Pi 3165.sldprt",
+      "bytes": 52899,
+      "sha256": "2d0328a7e9163b2d5789029bef5d69aba46df16fbb2726451eba24b1626d27ff",
+      "git_blob_sha": "462054ff894eec9d2665cd215c5c764ee322dc6d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3166.sldprt",
+      "source": "Rpi components/Raspberry Pi 3166.sldprt",
+      "bytes": 24393,
+      "sha256": "45d6b3a1a6e9dce6075431c10e3f81b7d8346fa44ba26f5e10ff428b04ea189a",
+      "git_blob_sha": "28df118b2778bda35dee5099660fe17392dce3ec"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3167.sldprt",
+      "source": "Rpi components/Raspberry Pi 3167.sldprt",
+      "bytes": 25178,
+      "sha256": "4241377d7940d069ca914b74c87c9b96d63d76e768b0ed6468f97fb3ca0bc194",
+      "git_blob_sha": "c4c3688ee186ef7a98b090d009343bba47751cbe"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3168.sldprt",
+      "source": "Rpi components/Raspberry Pi 3168.sldprt",
+      "bytes": 24472,
+      "sha256": "89f74a7fe112f0f6283bc4cf312c91ef73e8149cd457ba4be02af1e0b80f62eb",
+      "git_blob_sha": "5b5b3730d6f3d6321b3c69476e2e82526637bca6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3169.sldprt",
+      "source": "Rpi components/Raspberry Pi 3169.sldprt",
+      "bytes": 24524,
+      "sha256": "a639517e2997ddcfd7a8f889540e9a679598288786f6812c120ddf9dc14d2a48",
+      "git_blob_sha": "10499dc54a86d72e8235a437da092aff403ca34e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 317.sldprt",
+      "source": "Rpi components/Raspberry Pi 317.sldprt",
+      "bytes": 25040,
+      "sha256": "68583f29193ca56971ae7c54fb48274628ffa931c1b1379914196db4316b5641",
+      "git_blob_sha": "50d5480f082d72ebbbce0a04e724ac1541e291de"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3170.sldprt",
+      "source": "Rpi components/Raspberry Pi 3170.sldprt",
+      "bytes": 24031,
+      "sha256": "9adaf586b554aa926fdcd01594ee3f69041d37781aef9201b6e6f7baf49d9aec",
+      "git_blob_sha": "1bbc12353e8f880b8c8afbaaece3a2d5bc0825b9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3171.sldprt",
+      "source": "Rpi components/Raspberry Pi 3171.sldprt",
+      "bytes": 24498,
+      "sha256": "d2e524fdad992af40a58cc9c761b7a5219f51bb3c3d8a15bdd282ef2fc82423d",
+      "git_blob_sha": "ba76fd18f1d951cee9a1b10a27ca23059ebaaa5f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3172.sldprt",
+      "source": "Rpi components/Raspberry Pi 3172.sldprt",
+      "bytes": 25277,
+      "sha256": "40c4825f66975164710bcb82c03117d0152391a647ff3c9df6df803f0864a760",
+      "git_blob_sha": "22a045af2c84135cc3ef70101b9f9d7459ec02bc"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3173.sldprt",
+      "source": "Rpi components/Raspberry Pi 3173.sldprt",
+      "bytes": 24246,
+      "sha256": "8a457204de152e0f198b655198b6bca1ca242913006329d509747dceb336fdd8",
+      "git_blob_sha": "8a7e1ca1ddbbcb59482c6fedcc1887f8498e96c4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3174.sldprt",
+      "source": "Rpi components/Raspberry Pi 3174.sldprt",
+      "bytes": 24468,
+      "sha256": "88b2af0161947925ffdc68614da84db9b4e882b752019c3f3ffd4c5ab6601d3d",
+      "git_blob_sha": "b0ecd2dad9fbd0aab076f30da93632e6b2a0e4c5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3175.sldprt",
+      "source": "Rpi components/Raspberry Pi 3175.sldprt",
+      "bytes": 24221,
+      "sha256": "520d89617ef5b31b5258d40cd103c1202f6c8989ecfc660f9ade6dd87fc831f1",
+      "git_blob_sha": "b8703a03210fb80b4d721330904b270e60169ef5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3176.sldprt",
+      "source": "Rpi components/Raspberry Pi 3176.sldprt",
+      "bytes": 24078,
+      "sha256": "a1a2cbfadb8ad26a0a7c2146296df5ef8e819a57b580dd47cf9c4edb81c57da0",
+      "git_blob_sha": "0973af3dd90a4e9cce044c7f1cb32130267327a2"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3177.sldprt",
+      "source": "Rpi components/Raspberry Pi 3177.sldprt",
+      "bytes": 23782,
+      "sha256": "5e2de4a3af3216358b5d1fa6da140dab6a2cb7cf215aced01e02c070db68ea7d",
+      "git_blob_sha": "a2a14a3b2c11dcc945699f350f7b8345e8cbdd76"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3178.sldprt",
+      "source": "Rpi components/Raspberry Pi 3178.sldprt",
+      "bytes": 24290,
+      "sha256": "7704509e2f4aa910c9dc9c69f506cd2d3d63d14e5c4fb6811df95eea2be7bf9d",
+      "git_blob_sha": "535ac52d9507a3605ebf7a6a2b814176ec5782da"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3179.sldprt",
+      "source": "Rpi components/Raspberry Pi 3179.sldprt",
+      "bytes": 25360,
+      "sha256": "afa36d08a4e4073c5315b3bb725669cb347e95f827eaf8c683910558a58c4a1b",
+      "git_blob_sha": "f41fedb557aee9af69aafde0d2ecf0d2dbe87f77"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 318.sldprt",
+      "source": "Rpi components/Raspberry Pi 318.sldprt",
+      "bytes": 24639,
+      "sha256": "69c6d215ad77cfa52d240235db92da93b36831f1a6d8c243ff80e154b007920d",
+      "git_blob_sha": "dfa5cb0c518afaf25978f9ddeacad43f9350501e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3180.sldprt",
+      "source": "Rpi components/Raspberry Pi 3180.sldprt",
+      "bytes": 23846,
+      "sha256": "11855cbeeee4238cf3a3205c418def9f18b08903d9b357c288bc2eedf037c168",
+      "git_blob_sha": "c143fef30f0edc5455a134e248590691cb067108"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3181.sldprt",
+      "source": "Rpi components/Raspberry Pi 3181.sldprt",
+      "bytes": 24793,
+      "sha256": "0f648040d596bd7a3d4b476517bda37f38da0381b824163ff0949496a55402d4",
+      "git_blob_sha": "e3bdbf1269844406da5c47cb76477e32ccdd116d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3182.sldprt",
+      "source": "Rpi components/Raspberry Pi 3182.sldprt",
+      "bytes": 24306,
+      "sha256": "edd3af7ca2040eddf534144608b748359273d36d66d4e23410e7678e3d66dbb1",
+      "git_blob_sha": "b1b43e6b3560a8f8ebb6b8173e44e66f2dd6437a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3183.sldprt",
+      "source": "Rpi components/Raspberry Pi 3183.sldprt",
+      "bytes": 24426,
+      "sha256": "eeb8c7f5761a822a06f081f5f8129fd4840202819efbfb965a394bddf0a231fe",
+      "git_blob_sha": "af7d993bf7774e415b3e023fc636bcd35c048d34"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3184.sldprt",
+      "source": "Rpi components/Raspberry Pi 3184.sldprt",
+      "bytes": 24855,
+      "sha256": "ee9eff765eede4da10236a5b91cade3aebfc93fd3d089c7075da2eb98b2b00d8",
+      "git_blob_sha": "a58335b63e02e7eea10bc1065b328542e39576e0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3185.sldprt",
+      "source": "Rpi components/Raspberry Pi 3185.sldprt",
+      "bytes": 24625,
+      "sha256": "8f407370480dafc3d0ec48949f81e7ea9f380c2f6ea28fdf60f0f10ad1391d0e",
+      "git_blob_sha": "779b0545bc09ef92e7739b8dd8028fcc0cec0620"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3186.sldprt",
+      "source": "Rpi components/Raspberry Pi 3186.sldprt",
+      "bytes": 24919,
+      "sha256": "8fb38033215420e23dbe4f66ed5b2e806737f527cfa268d8a01ee29a0da802ac",
+      "git_blob_sha": "07b567abf7e533f5352dc3d7e3d9ad292d370b8a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3187.sldprt",
+      "source": "Rpi components/Raspberry Pi 3187.sldprt",
+      "bytes": 24839,
+      "sha256": "fa5a183b6983dbaf9b2da8f3a170938ef78ee8246203a69b5b42fa726787dcb5",
+      "git_blob_sha": "bc19c0936c4a1e4edf918ae05185df749ff112bd"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3188.sldprt",
+      "source": "Rpi components/Raspberry Pi 3188.sldprt",
+      "bytes": 24533,
+      "sha256": "834b77a8b5b18e2e6c374e52eb64532257092c047af1a20d86c815d295882aee",
+      "git_blob_sha": "02f9161219846ebedd6fd5139ccc869394dc1bf4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3189.sldprt",
+      "source": "Rpi components/Raspberry Pi 3189.sldprt",
+      "bytes": 24125,
+      "sha256": "727311a4d95c5cb944d8eb0e043d1eba9dc1dff16dd3971e6e1fc52010fb2f77",
+      "git_blob_sha": "cf55dd0bb2f10e0e3ff59cad6881496964990715"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 319.sldprt",
+      "source": "Rpi components/Raspberry Pi 319.sldprt",
+      "bytes": 24682,
+      "sha256": "fd5f222616c36ec476ff619366478d9949784a2a90dc17142551436e85a8c197",
+      "git_blob_sha": "ef39def9171b51b8df4bd3cb15d3ef01a70335c6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3190.sldprt",
+      "source": "Rpi components/Raspberry Pi 3190.sldprt",
+      "bytes": 23808,
+      "sha256": "f44f57871378842b0d359d787e8a0dd778991359f3f095f682a49c98823f6e37",
+      "git_blob_sha": "80b69d7a73d8711b3b32e76904a7ef4a8850901f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3191.sldprt",
+      "source": "Rpi components/Raspberry Pi 3191.sldprt",
+      "bytes": 25075,
+      "sha256": "9f3eb09ee4be89a5e22c66aad343a37b0a87c335abd159afe2ed52df53f0d7a8",
+      "git_blob_sha": "99856d9d06b94e1f01f3cf3ae74f9e0b83b9c2cf"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3192.sldprt",
+      "source": "Rpi components/Raspberry Pi 3192.sldprt",
+      "bytes": 24328,
+      "sha256": "c4cf37fce71571d2fe163c034d4311fa600f685afb42730b5c2b6cdb49aef2b4",
+      "git_blob_sha": "835633aee1cf8334b929851fa9166477392f3ef6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3193.sldprt",
+      "source": "Rpi components/Raspberry Pi 3193.sldprt",
+      "bytes": 23944,
+      "sha256": "d350094cb1bc816e2abb7c2bf3247da21b4508a4061e911ffe00cc25ba090997",
+      "git_blob_sha": "b98aea6ee749a2e7dc55668fdb6fe9309eb4df42"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3194.sldprt",
+      "source": "Rpi components/Raspberry Pi 3194.sldprt",
+      "bytes": 24804,
+      "sha256": "0cebc36882659b4f4312c0d07defb40ac46f34eb465c12e72eaa5dd8114429d7",
+      "git_blob_sha": "c04889062f5406648cac4545e71200fe32c990d3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3195.sldprt",
+      "source": "Rpi components/Raspberry Pi 3195.sldprt",
+      "bytes": 23707,
+      "sha256": "160efc887cd41ec2d0d3d69bf35de2a233b142a1380d33010aa44abb751fe936",
+      "git_blob_sha": "23bf950552d6de3e04da204a3be69ba878fc2aec"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3196.sldprt",
+      "source": "Rpi components/Raspberry Pi 3196.sldprt",
+      "bytes": 25013,
+      "sha256": "88231e22b12f829da1a15164cea9e95d814c0800571ed2fa726fbbce172987fe",
+      "git_blob_sha": "57615d461bd8f0f1a2068d6fc7cce8e638318e5d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3197.sldprt",
+      "source": "Rpi components/Raspberry Pi 3197.sldprt",
+      "bytes": 24406,
+      "sha256": "fc5d733e4e2f07c5e5fa99ff3684acd9cf79c27d10309fd7e6f9d2834fb2cf2c",
+      "git_blob_sha": "b7b20acf650bdfd3fa001c9cf3fe6f8a31ed1206"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3198.sldprt",
+      "source": "Rpi components/Raspberry Pi 3198.sldprt",
+      "bytes": 24051,
+      "sha256": "8048e2aaf5ca3793128e934ff8e0d6f2012268da04cc1e06e434182d66cfea9d",
+      "git_blob_sha": "094851b5bfb68949f28cef85fdccb7f0e9efbaf0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3199.sldprt",
+      "source": "Rpi components/Raspberry Pi 3199.sldprt",
+      "bytes": 24421,
+      "sha256": "2290719d011db342828ab0833a3ac13bbe63921086a27e5b89618c35159e96e1",
+      "git_blob_sha": "253c4ba37ad3b0ffeb88d5a294ea8e6d77b4c5f2"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 32.sldprt",
+      "source": "Rpi components/Raspberry Pi 32.sldprt",
+      "bytes": 24637,
+      "sha256": "a30e138af44d3c8eaa391c0bec4443019d641268f4393ea21ac717db4f65e479",
+      "git_blob_sha": "ccbfdd41f4955793a10f5ce62d0cd9ed4e8bf8cd"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 320.sldprt",
+      "source": "Rpi components/Raspberry Pi 320.sldprt",
+      "bytes": 24104,
+      "sha256": "c3dbea4bb5ff623f37a71157efc9be4b981884d1e3d3f199532b10a6ecb909ce",
+      "git_blob_sha": "5ce5d4ba58b03ea02c0549b05e80dd795015b278"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3200.sldprt",
+      "source": "Rpi components/Raspberry Pi 3200.sldprt",
+      "bytes": 24426,
+      "sha256": "086e6ea322769f5c8efaef626eec27aca572f0a8050af1019594960c6fb17212",
+      "git_blob_sha": "ce1ac9295d634ff849623c6df87793aaee9a54fa"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3201.sldprt",
+      "source": "Rpi components/Raspberry Pi 3201.sldprt",
+      "bytes": 24377,
+      "sha256": "d4f875537e9be8d89be477da438f7f79d362c583dfac54937ca35e9f0eb76e46",
+      "git_blob_sha": "a53fa1624b12c0251f3cccfe32332e4cbe0846c6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3202.sldprt",
+      "source": "Rpi components/Raspberry Pi 3202.sldprt",
+      "bytes": 24284,
+      "sha256": "a54a3484bd27641a93f8d1c33f830e2f56aa995b87a06b6faecce5a2a7bb72a7",
+      "git_blob_sha": "a1f2728e5c75a9358d95b08f54ff442688d4fc89"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3203.sldprt",
+      "source": "Rpi components/Raspberry Pi 3203.sldprt",
+      "bytes": 24128,
+      "sha256": "f2d7d9af8902a7e99ff64fdf87e4c5308deadc91b0ffa4a3b43766a732560b95",
+      "git_blob_sha": "0a046753f9019cca0e39471c0a75c60df90acce3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3204.sldprt",
+      "source": "Rpi components/Raspberry Pi 3204.sldprt",
+      "bytes": 24463,
+      "sha256": "c554cbaf2bd2770df17352f5e65ff74663181386c858d879380f0924d2901a9e",
+      "git_blob_sha": "fc1816d7bc393c111b762389bac93d25d68d75f4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3205.sldprt",
+      "source": "Rpi components/Raspberry Pi 3205.sldprt",
+      "bytes": 23641,
+      "sha256": "6d57548ccd033027fca264e107847d29bc8e7ccd67cf78e7c2840a07dae748e8",
+      "git_blob_sha": "49d4af397d6d4c80661a402d0cf5d01b6f5c752a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3206.sldprt",
+      "source": "Rpi components/Raspberry Pi 3206.sldprt",
+      "bytes": 24238,
+      "sha256": "cea7a4d4339fafb5bbb68cee37d3c94c6c4d44cae5f5bc7a838c17c45f614c22",
+      "git_blob_sha": "8c1cac0c044671d11ace61fd78472bd98057b424"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3207.sldprt",
+      "source": "Rpi components/Raspberry Pi 3207.sldprt",
+      "bytes": 24392,
+      "sha256": "7e2d7c768069db7d4218978220a749ec5163d11424f6d833abeabee0151c8bfe",
+      "git_blob_sha": "05911fd9224079a39ff1c55791696b3d0a254993"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3208.sldprt",
+      "source": "Rpi components/Raspberry Pi 3208.sldprt",
+      "bytes": 24177,
+      "sha256": "30e2e65bceba5bab433f8db48b659f3e698a24c67d84809fc094d15aed203fbd",
+      "git_blob_sha": "078511da0888103c0c554fc64e386b25afd81045"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3209.sldprt",
+      "source": "Rpi components/Raspberry Pi 3209.sldprt",
+      "bytes": 24421,
+      "sha256": "8c2d38d30bb1adb1bf3dd2ece30e7d98d64b6bd47d29dfe02dd38356830ca510",
+      "git_blob_sha": "74bf555df162abfe68728680297a05499a5be19d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 321.sldprt",
+      "source": "Rpi components/Raspberry Pi 321.sldprt",
+      "bytes": 24471,
+      "sha256": "45c8305b0b83046263487160a4ccd0db3737f2cf885e232b47949a75f8b05d32",
+      "git_blob_sha": "e78af3ce54b72a642b78b5dba41f5032f182aca0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3210.sldprt",
+      "source": "Rpi components/Raspberry Pi 3210.sldprt",
+      "bytes": 23846,
+      "sha256": "1b4bcf1c70fab94cd9634f31da3fd207a8096a5d51aac93c54b9ffbdb8995773",
+      "git_blob_sha": "f75977d5a4a8e0fb8b70bee9fd920c5d1d4fccdc"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3211.sldprt",
+      "source": "Rpi components/Raspberry Pi 3211.sldprt",
+      "bytes": 23725,
+      "sha256": "1a49af5c45f46a1992bc35b2ca13673c25a9a39de78fb337f8cfb4087a694c34",
+      "git_blob_sha": "e95746e5b76e3490b7f805b444f75b4e1bc481d4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3212.sldprt",
+      "source": "Rpi components/Raspberry Pi 3212.sldprt",
+      "bytes": 23838,
+      "sha256": "63b3f1f9f11e61f3738c2e0bb0ac04e1bae1da8299cddc61e69fca13a89c5085",
+      "git_blob_sha": "28a493a5dfe08573b31faa44ecc83808bc48cdfb"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3213.sldprt",
+      "source": "Rpi components/Raspberry Pi 3213.sldprt",
+      "bytes": 24983,
+      "sha256": "67974a4f6d1d5bedff40c23e1cb8f64fccd19fe498d00beb664b42cec09dcf59",
+      "git_blob_sha": "cb4b6346907381ed484b9f855c4802de0ddf789a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3214.sldprt",
+      "source": "Rpi components/Raspberry Pi 3214.sldprt",
+      "bytes": 24848,
+      "sha256": "22cd96b6cde3da9faecfc540c7b2e4aeb67af40a973508861f10184cb972c891",
+      "git_blob_sha": "d6c814025bf562c534430db9c6c89302f7e9573c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3215.sldprt",
+      "source": "Rpi components/Raspberry Pi 3215.sldprt",
+      "bytes": 25008,
+      "sha256": "a3da8ff8037bce601891ca659fc1798502d8d58c65627c5c561e181e84293560",
+      "git_blob_sha": "6cfe9cb8cccce771cf6b30de0c98e86b3bf4e097"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3216.sldprt",
+      "source": "Rpi components/Raspberry Pi 3216.sldprt",
+      "bytes": 24001,
+      "sha256": "1b47783a4368d03998bf45d7cb9b5e3433b6d46013495b33d3b8be930f164b13",
+      "git_blob_sha": "748e8972856f6e37ee02a9f3a48d700f3a606a1b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3217.sldprt",
+      "source": "Rpi components/Raspberry Pi 3217.sldprt",
+      "bytes": 24264,
+      "sha256": "59cf0c085339bcd7b3a6cf087cb68fab8df1a7b9b9103787f4033bffbb0da0dd",
+      "git_blob_sha": "4e235b309dabbd6e20b41b9b2ecaed9a52284268"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3218.sldprt",
+      "source": "Rpi components/Raspberry Pi 3218.sldprt",
+      "bytes": 24911,
+      "sha256": "f4670a17f4dd5ec40956fcd12c26d50a971eabdda9d4e8571cf87457b005ee99",
+      "git_blob_sha": "1426fe421d54e0bdcec0ad0634600aa9d67b8b1f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3219.sldprt",
+      "source": "Rpi components/Raspberry Pi 3219.sldprt",
+      "bytes": 24712,
+      "sha256": "9637fe043d16d615a4e8629f8902db079b3fd60a962b38be9fd7e3ad784e419b",
+      "git_blob_sha": "0a044794cbf3a84e82e0ea33c9c5e3520a8d2621"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 322.sldprt",
+      "source": "Rpi components/Raspberry Pi 322.sldprt",
+      "bytes": 24922,
+      "sha256": "4491a2901c2cfc54e39d26bc113fd3f9f489c5a02c479d77026544d506c2e34f",
+      "git_blob_sha": "fd3b5518aaa4bd29a78121a8d31105708b872e5f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3220.sldprt",
+      "source": "Rpi components/Raspberry Pi 3220.sldprt",
+      "bytes": 24816,
+      "sha256": "8e6f2dfc990c39b25a3e89219f4a0ee91bd28ad39c1e59c4ccc32558377de60e",
+      "git_blob_sha": "beb4ba34f3ad6ab40a3b2378d8655882ac7da46e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3221.sldprt",
+      "source": "Rpi components/Raspberry Pi 3221.sldprt",
+      "bytes": 24122,
+      "sha256": "93c4e4fc9a158ca28482a30125891fcc14bd7782f55c2b17755aad50c1197da3",
+      "git_blob_sha": "eb6ef8187561ef0ebd0783a7d76c8cc5bc426703"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3222.sldprt",
+      "source": "Rpi components/Raspberry Pi 3222.sldprt",
+      "bytes": 25072,
+      "sha256": "56edf37d81a9c6b469fdb81e06f9b2829036b1fe2143057a0c7f6745c75f81e5",
+      "git_blob_sha": "919f207c50125cd3b0194df8e2ff10421e42330c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3223.sldprt",
+      "source": "Rpi components/Raspberry Pi 3223.sldprt",
+      "bytes": 24716,
+      "sha256": "16d12a685730b65e8a0be81300c955bce8be9c1a09242f037da31cde98b0b425",
+      "git_blob_sha": "47f8e2c8bbfe70c87da315de1f739812fa5b36aa"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3224.sldprt",
+      "source": "Rpi components/Raspberry Pi 3224.sldprt",
+      "bytes": 24507,
+      "sha256": "e45bf5e536c70dc3df29b65092fb5bad174659fc1132abb3e7dcf01d65a11d21",
+      "git_blob_sha": "42d73a673c59c4bd45565e1ced9aae21f285a5a4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3225.sldprt",
+      "source": "Rpi components/Raspberry Pi 3225.sldprt",
+      "bytes": 24192,
+      "sha256": "342d38a9c4c1bf8fc5bc7c3b31821694be5204f35e028e47127470d8001ca800",
+      "git_blob_sha": "37243243416e568e877e6d41eaeced1d00783416"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3226.sldprt",
+      "source": "Rpi components/Raspberry Pi 3226.sldprt",
+      "bytes": 25193,
+      "sha256": "30cd11b4c04bc531aeb3970dfa6ca1d8870a7aeef2fb96c7a938de2fef1db915",
+      "git_blob_sha": "42d98a5e1cd5c8499b68e6cda75877eea42c9b5d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3227.sldprt",
+      "source": "Rpi components/Raspberry Pi 3227.sldprt",
+      "bytes": 23907,
+      "sha256": "8e68e0897e8e92e1b4b077ccc2ac77b19538429dfcf76261db96fb2eb498a60b",
+      "git_blob_sha": "5802622cbd10ebddb6c6281eadff276bd94f598d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3228.sldprt",
+      "source": "Rpi components/Raspberry Pi 3228.sldprt",
+      "bytes": 24180,
+      "sha256": "8b1741df62b7384acad2ef699daf6686cd4ff1916f57d365e1945779ea4d7e3c",
+      "git_blob_sha": "67a3e0cf66a20fe4177b4b5baa38d1259659e89c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3229.sldprt",
+      "source": "Rpi components/Raspberry Pi 3229.sldprt",
+      "bytes": 24481,
+      "sha256": "b9e2f467d2c89da7b26b98f64c5fa5e5a38a657158f3ef5796c98a9a3e87d239",
+      "git_blob_sha": "bd6a74983f0e484846ec0dfe9d6a475691a2ac97"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 323.sldprt",
+      "source": "Rpi components/Raspberry Pi 323.sldprt",
+      "bytes": 25761,
+      "sha256": "86676bd55ddce1daa8474d4b73dd1c02d54123de25a3347bc58eaac1370a6c51",
+      "git_blob_sha": "8dc55861457afd2aa99f79ece0f2dd5739b1ec18"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3230.sldprt",
+      "source": "Rpi components/Raspberry Pi 3230.sldprt",
+      "bytes": 24122,
+      "sha256": "175f8edb572d425d4cc035292af947f5a6211edc916ca2a9634d474a609b2502",
+      "git_blob_sha": "983c0e86b163ae862def8b50e85b36e237e6b99b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3231.sldprt",
+      "source": "Rpi components/Raspberry Pi 3231.sldprt",
+      "bytes": 23919,
+      "sha256": "7790e1731865a92f91570a75ae1301bf139d5fe37ae2a4ea6bc0945632c9b24a",
+      "git_blob_sha": "7b13c777e7abc50ace35910579f7dd8bc5f73229"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3232.sldprt",
+      "source": "Rpi components/Raspberry Pi 3232.sldprt",
+      "bytes": 23761,
+      "sha256": "3f66ad9f5f540b81e2aab065dfdd90bc1145755661867afc6cecb23556f5329c",
+      "git_blob_sha": "e6725a65a468b8905ba60b6c5423b0e9916db659"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3233.sldprt",
+      "source": "Rpi components/Raspberry Pi 3233.sldprt",
+      "bytes": 24685,
+      "sha256": "ff4d1c009559ddfb2b45e735a1d27b7a91181ef11321af40e894cef4e725932f",
+      "git_blob_sha": "9b43f7143742514bbccf5aa4b0a2ee9209ef0f42"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3234.sldprt",
+      "source": "Rpi components/Raspberry Pi 3234.sldprt",
+      "bytes": 24397,
+      "sha256": "62dbec04c6d7efaa12d6c5b9db501981117cd6f796b4812e15f28a88cefad0d5",
+      "git_blob_sha": "a1dbdb3a0297e689eb98e36f40b356ad6ce5079f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3235.sldprt",
+      "source": "Rpi components/Raspberry Pi 3235.sldprt",
+      "bytes": 23878,
+      "sha256": "f5ca98a0f4a563a45d6e31e2e595e646093de30ecac82988316dc6205c7d7d32",
+      "git_blob_sha": "6f2e7de98fe9a5f465952653da1a7ab4f81fc538"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3236.sldprt",
+      "source": "Rpi components/Raspberry Pi 3236.sldprt",
+      "bytes": 25737,
+      "sha256": "51ba3022a653c7e1e14632affb8ecfcf7a41d82c9171d151c4351227de178daf",
+      "git_blob_sha": "4d21909b0e3b5aa5f91d992c51fa456bf3d310c7"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3237.sldprt",
+      "source": "Rpi components/Raspberry Pi 3237.sldprt",
+      "bytes": 26184,
+      "sha256": "b2f17109c8be9a7eb26938cbe10848ce19d05c827a61bc6b7dfaaef99762b62b",
+      "git_blob_sha": "294cb8a7e817a42b461d27ea87354452a5808353"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3238.sldprt",
+      "source": "Rpi components/Raspberry Pi 3238.sldprt",
+      "bytes": 26036,
+      "sha256": "984338464466b163bbcf7cc3c45a6d9123a85c0ad97716e53021004d9edabcc9",
+      "git_blob_sha": "c82983752e9e900870b29c940a202b45c391d181"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3239.sldprt",
+      "source": "Rpi components/Raspberry Pi 3239.sldprt",
+      "bytes": 26909,
+      "sha256": "c41d7c138050f0836ed7b1a9e7f44514ea405ef7e4b49ea2023b0b00e8537b93",
+      "git_blob_sha": "50aa6416f86de0b897f75ddac1da83baac535053"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 324.sldprt",
+      "source": "Rpi components/Raspberry Pi 324.sldprt",
+      "bytes": 24741,
+      "sha256": "67ce360b9ccf119f152afb254a9d747d6be63963cdd2f3a6d982ac67954de2f3",
+      "git_blob_sha": "4d5edbdcf074f081c6c3db8b2074a8108d5c53e6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3240.sldprt",
+      "source": "Rpi components/Raspberry Pi 3240.sldprt",
+      "bytes": 26735,
+      "sha256": "1005f517d2c2e6ce40c05208ed955d2b8a5b801d856bd6c83e1da5f99cd13496",
+      "git_blob_sha": "91c2852024f1d29d0e62f490b706ad813be24fde"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3241.sldprt",
+      "source": "Rpi components/Raspberry Pi 3241.sldprt",
+      "bytes": 26105,
+      "sha256": "0b1545923bb73b37d7e80fb7f5741b3ca36d1cdb61a4fedaa771b492d2a0b070",
+      "git_blob_sha": "faa1bb93bedb544f55d8710ee9c3b888f26ea403"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3242.sldprt",
+      "source": "Rpi components/Raspberry Pi 3242.sldprt",
+      "bytes": 26315,
+      "sha256": "daef262dcfc9e3ab63b4e1cbcf026d811c88ea8dccd680307b5e4fe8e0ba20fa",
+      "git_blob_sha": "a8ca21ea72ecb753ae4eb09ffc12a9f1b6db1563"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3243.sldprt",
+      "source": "Rpi components/Raspberry Pi 3243.sldprt",
+      "bytes": 26461,
+      "sha256": "9d928c7bd0d1ac85812c136585a35099063dfa2a39f664651050cf851d0f741d",
+      "git_blob_sha": "d0a664a2e356e673098a449cf6d6e5c3b185377c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3244.sldprt",
+      "source": "Rpi components/Raspberry Pi 3244.sldprt",
+      "bytes": 26026,
+      "sha256": "01fd3725b4075c42e95b8fbe0a8128fa66dab88d39ca59f22430ed064bde94d0",
+      "git_blob_sha": "5e2ac1f2ac44f067193b6c82712116be294d5dc0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3245.sldprt",
+      "source": "Rpi components/Raspberry Pi 3245.sldprt",
+      "bytes": 25944,
+      "sha256": "6caf4e40bc1046ca097afc22c51c8a04053482bddfc5ba5213c16e59518ddde3",
+      "git_blob_sha": "67d1c32550e4ea1de46a061d14c84c27e2dad126"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3246.sldprt",
+      "source": "Rpi components/Raspberry Pi 3246.sldprt",
+      "bytes": 26612,
+      "sha256": "4616c092c2887c4091c70ad6a466b36318ccf3236f1498795b99b00e498cd54a",
+      "git_blob_sha": "aaf1ce0381f44b597d8d2534e87fc3d5c6c95d7b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3247.sldprt",
+      "source": "Rpi components/Raspberry Pi 3247.sldprt",
+      "bytes": 26677,
+      "sha256": "3a6ac369475c21fc3c64f5fdde0a6cce2b0fb6a2bffbba256348a9e7a5fc13ec",
+      "git_blob_sha": "e0044547d8232670d4bdeede8f99e7af5bc3911d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3248.sldprt",
+      "source": "Rpi components/Raspberry Pi 3248.sldprt",
+      "bytes": 26951,
+      "sha256": "cf2fe83d8f1fa92a10eb0881a34cef2a3b75b828ca9189ce8b379a6e4d72cda9",
+      "git_blob_sha": "7ef18522c7da6715d8de322b5b9031eaa85685df"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3249.sldprt",
+      "source": "Rpi components/Raspberry Pi 3249.sldprt",
+      "bytes": 26449,
+      "sha256": "99f2c631f94607bdbf1e06dcec4a269705a63f8b7a68f02861a9fa09bf7547e0",
+      "git_blob_sha": "8dfa4fd8df6087114f00e6b5b21c176454e38c3c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 325.sldprt",
+      "source": "Rpi components/Raspberry Pi 325.sldprt",
+      "bytes": 24743,
+      "sha256": "930f8a49728f3f39715b4daf2e9464f258bc76ffb6b5dbdc9439260732bdc61c",
+      "git_blob_sha": "faec1dc838c3074e1d7f4cf2f0fa0d695f67944f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3250.sldprt",
+      "source": "Rpi components/Raspberry Pi 3250.sldprt",
+      "bytes": 26223,
+      "sha256": "2e04a090de2440468da17f23e06ab0e8b66c39b25e08f63ad11a0cf2008edbbf",
+      "git_blob_sha": "08d072d55f152a3fb6135f785fb973a28be254dd"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3251.sldprt",
+      "source": "Rpi components/Raspberry Pi 3251.sldprt",
+      "bytes": 25865,
+      "sha256": "1b89db5cb77fb093b8ce451ec0019e445e6080a9f4142f568a5ac75b57857a1e",
+      "git_blob_sha": "60326f96266456737297864eb14fc623f48ccbe9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3252.sldprt",
+      "source": "Rpi components/Raspberry Pi 3252.sldprt",
+      "bytes": 26464,
+      "sha256": "ea5b719f5a9209864f95d99c58866c7a94a3c4ccc92a0818cd88129dcd1109d4",
+      "git_blob_sha": "fa0118359ae02de66190ed13b69d757d35c0a6a1"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3253.sldprt",
+      "source": "Rpi components/Raspberry Pi 3253.sldprt",
+      "bytes": 26948,
+      "sha256": "06f0b31e67b0ac921586ccbb3a3c59d75467e1da2c7f82c89053ccccee026dea",
+      "git_blob_sha": "259c890d151952b188dc1d938d26db9241211234"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3254.sldprt",
+      "source": "Rpi components/Raspberry Pi 3254.sldprt",
+      "bytes": 26454,
+      "sha256": "a9139b4789c54b1327b66a52a15f8e45b5f9c3b1eebea7034d6d2c2590c0e143",
+      "git_blob_sha": "86d32d62e5511072ee96d9b2a07be025242c3a7a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3255.sldprt",
+      "source": "Rpi components/Raspberry Pi 3255.sldprt",
+      "bytes": 26425,
+      "sha256": "ecaa1161663bfa4c50f33eac33ecfe73f30cd35f1212719836af7a15bc385e00",
+      "git_blob_sha": "85c5a29f598bc7cd6b23ae3801d7999494eb97bf"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3256.sldprt",
+      "source": "Rpi components/Raspberry Pi 3256.sldprt",
+      "bytes": 27092,
+      "sha256": "17ffa431936ef18545c1d611955302f76c40adea88994110d2fb7809d21dc41c",
+      "git_blob_sha": "ea446beaceecd7b40ea6f7186369ac0c1e5b420a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3257.sldprt",
+      "source": "Rpi components/Raspberry Pi 3257.sldprt",
+      "bytes": 26498,
+      "sha256": "7218bc1e00661011ddeee764b2a87a0dd8da05226213b3101ce8302c59e4fcc9",
+      "git_blob_sha": "2536dbcd0fde9bf42ed36f0a7db31a640b96616d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3258.sldprt",
+      "source": "Rpi components/Raspberry Pi 3258.sldprt",
+      "bytes": 26257,
+      "sha256": "6ba19cbbe63b561ae86d5a6b3ccb14ff0b6789e7a15e0fb5dbc9c80351a58a55",
+      "git_blob_sha": "945a24063a4d1681a48c368b0e47b365d6cd609e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3259.sldprt",
+      "source": "Rpi components/Raspberry Pi 3259.sldprt",
+      "bytes": 25922,
+      "sha256": "14a0d40857106fc5b125b762ecc68eb817ef44d48a7a4e6b9a6aa9e931f81945",
+      "git_blob_sha": "7fecd01d2f54596407879cef2f0200e9cea5ff8a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 326.sldprt",
+      "source": "Rpi components/Raspberry Pi 326.sldprt",
+      "bytes": 23914,
+      "sha256": "4dd5858c5daa7cfe37e00914a8b01550093d66b984892f79bb21c0742aa33d35",
+      "git_blob_sha": "8de79403620d7d0c4040fc9a6e2a3799c61ba31f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3260.sldprt",
+      "source": "Rpi components/Raspberry Pi 3260.sldprt",
+      "bytes": 26871,
+      "sha256": "dba29ed4e7d2105ef7e26379fa9c7469bf809e3d9a77243cfbd7c7b609227617",
+      "git_blob_sha": "6b5bd7963b11aab34b101cddcabb2f6890a9bbbd"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3261.sldprt",
+      "source": "Rpi components/Raspberry Pi 3261.sldprt",
+      "bytes": 27240,
+      "sha256": "14cd829190cf357abc3bca05f18e590d07eb3bbbf958ef5eebd7c4bba6fd5ae2",
+      "git_blob_sha": "72e9605c0f58523aa020fc940d5b8f913e3b2e9f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3262.sldprt",
+      "source": "Rpi components/Raspberry Pi 3262.sldprt",
+      "bytes": 26232,
+      "sha256": "c8a4581a21c99c2fa049cd2ad54010c4a5eb2911bc6e1edf06f652f737b49def",
+      "git_blob_sha": "ba399517fe70f66a53fcd8aa1cd7637e471d52f3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3263.sldprt",
+      "source": "Rpi components/Raspberry Pi 3263.sldprt",
+      "bytes": 26733,
+      "sha256": "6c5fa48d0cd253a811d08ed97200de6428ac5cc97d8c02281fda5e5225c857ca",
+      "git_blob_sha": "555877a2537aaa99cfe25364d947923a0a2b6076"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3264.sldprt",
+      "source": "Rpi components/Raspberry Pi 3264.sldprt",
+      "bytes": 26057,
+      "sha256": "a568d49171a3ecc36d60f640512d8ce479c4a165ab7d5841c6523f3a95f730d9",
+      "git_blob_sha": "914f6eb5f6ea67a295509105d0cd341b22764e7e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3265.sldprt",
+      "source": "Rpi components/Raspberry Pi 3265.sldprt",
+      "bytes": 26518,
+      "sha256": "8b0befbfc4edc7af697c28e09fd1f85c15b4198ece87e9e0602ee3ce3577c9d4",
+      "git_blob_sha": "48e267afb07d0631a7f0a657a954d998acd4aec0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3266.sldprt",
+      "source": "Rpi components/Raspberry Pi 3266.sldprt",
+      "bytes": 27165,
+      "sha256": "b2c4680a8c6202419c247ae1c1fc821aab6755cf944b9f4e9d1e2938b66b136d",
+      "git_blob_sha": "4b6b9006a2a2b35facec3b33f01f37b3751a2960"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3267.sldprt",
+      "source": "Rpi components/Raspberry Pi 3267.sldprt",
+      "bytes": 26240,
+      "sha256": "f868c2e4389de860a2dd731b99bb35138ac68844237dd224276718d7193083a1",
+      "git_blob_sha": "4d7eeb734e30d2f66159e30a52fed6c47bfe5024"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3268.sldprt",
+      "source": "Rpi components/Raspberry Pi 3268.sldprt",
+      "bytes": 26296,
+      "sha256": "e986452e7e2211163f326d506cec00d06e9d8ec9925a9c1be481f169eb358a3b",
+      "git_blob_sha": "ea5b084abed7e9c3e34f04cae6a56605dd83361b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3269.sldprt",
+      "source": "Rpi components/Raspberry Pi 3269.sldprt",
+      "bytes": 26260,
+      "sha256": "6f6cf0f0f1256f4318e59f8ba03098e2303a35050f0c30092e86bcdfbb2c5023",
+      "git_blob_sha": "7be2422779464a5d24537e45d2c0632172bd3f80"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 327.sldprt",
+      "source": "Rpi components/Raspberry Pi 327.sldprt",
+      "bytes": 24937,
+      "sha256": "88f58ba180f305075e1104037eb7441ce7d4b0bb957037d27501c37f0424aa96",
+      "git_blob_sha": "e0e1ecedef397ec7a6cc3be7a903f2939ed28431"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3270.sldprt",
+      "source": "Rpi components/Raspberry Pi 3270.sldprt",
+      "bytes": 26106,
+      "sha256": "d7d184e0e5dd1bb717a8382728dcb1122ba383c563b278dce9aa54f11a1c99a6",
+      "git_blob_sha": "34f717a4ceb7bd48b94ad129f2b4c3785a2ccc2d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3271.sldprt",
+      "source": "Rpi components/Raspberry Pi 3271.sldprt",
+      "bytes": 26799,
+      "sha256": "e9995d39af45d84a35caabc08fc5d4e57ca66b31bd3a5eae28ca3e6b428b5064",
+      "git_blob_sha": "ea889d6ea495c51ac58a94b497692e31fb0cb313"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3272.sldprt",
+      "source": "Rpi components/Raspberry Pi 3272.sldprt",
+      "bytes": 26562,
+      "sha256": "8a2b220645ac94b94d3d6bccf13fc60f7427dc0b6369917ca6ac7bd3dc782f22",
+      "git_blob_sha": "c483eafc2186da3f075de6c5a88b8ae66dd38fe8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3273.sldprt",
+      "source": "Rpi components/Raspberry Pi 3273.sldprt",
+      "bytes": 26637,
+      "sha256": "dd897e21e535edb5bedd40a1c0c81219aa5ed02f42b2d12606247779ef867af7",
+      "git_blob_sha": "057825af2356e561fadca11f0e8caf1d5d7b2e18"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3274.sldprt",
+      "source": "Rpi components/Raspberry Pi 3274.sldprt",
+      "bytes": 25755,
+      "sha256": "2cf58e53ade94e24e1db169d8258b3e80d2966f738eebf55f19a35d28399c189",
+      "git_blob_sha": "dce7b4aa3834126cdbf72c6c53783c7fa96ec6cb"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3275.sldprt",
+      "source": "Rpi components/Raspberry Pi 3275.sldprt",
+      "bytes": 26305,
+      "sha256": "d2feadf77eaece07ead06a388eccdeb670c909beab35e5646e5b975b48a75049",
+      "git_blob_sha": "1830f091a8a3c2ec8e99e2b7422f05db9bcd06eb"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3276.sldprt",
+      "source": "Rpi components/Raspberry Pi 3276.sldprt",
+      "bytes": 24133,
+      "sha256": "e053cc94a0160c19ae14ef209a064f5adb6fe10f558d3b981281b1832fe5f998",
+      "git_blob_sha": "7468a146035e3859c2828b0761229188f420a4b9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3277.sldprt",
+      "source": "Rpi components/Raspberry Pi 3277.sldprt",
+      "bytes": 24716,
+      "sha256": "ab9aae539ad95d0d6742d13e4c80d0b6722dc45be7bf967e5d67e0598701627f",
+      "git_blob_sha": "f3b1ce5ac662880d1e3239206a7e20d14463851c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3278.sldprt",
+      "source": "Rpi components/Raspberry Pi 3278.sldprt",
+      "bytes": 25019,
+      "sha256": "55f4422b67fbff6be2215acc78058182b8f72987408036a6d079cfaec6258f96",
+      "git_blob_sha": "e1f092d8dbd82a924f50fd7faea4bc3819f3fcc4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3279.sldprt",
+      "source": "Rpi components/Raspberry Pi 3279.sldprt",
+      "bytes": 23891,
+      "sha256": "681c1466e725a32878818ddccc8201464bc6d0d505cf19a1a585a874a6df861e",
+      "git_blob_sha": "d2f481e38bff15440580567b986f9a7ff91342f9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 328.sldprt",
+      "source": "Rpi components/Raspberry Pi 328.sldprt",
+      "bytes": 24892,
+      "sha256": "249eb838e04712cc49a0866fd355294a97963c11afa8fe996d31b07fb2187735",
+      "git_blob_sha": "7ab02d017de4acc59936594b42bbe8482a5d57c6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3280.sldprt",
+      "source": "Rpi components/Raspberry Pi 3280.sldprt",
+      "bytes": 24819,
+      "sha256": "70b4a6a38d8ed23f08b9105cffc19959886197be434ed022594441d3e9ec97c7",
+      "git_blob_sha": "0bc74ffacfbfa2927dfd71eb8ca80bdeab4f45e9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3281.sldprt",
+      "source": "Rpi components/Raspberry Pi 3281.sldprt",
+      "bytes": 24293,
+      "sha256": "aa3d518f4e527a3744c0b208d9ca765e90f9f29c3109436a74418c9139894c91",
+      "git_blob_sha": "85b488f4f4dade21c3f7a4cf11109636d34673cd"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3282.sldprt",
+      "source": "Rpi components/Raspberry Pi 3282.sldprt",
+      "bytes": 24684,
+      "sha256": "70848a9e6a221fbe2a96bd4bfef3cb4a83b34ab83c0aa97fdb5c9f32dc9e4693",
+      "git_blob_sha": "6d6ca9f1787243eb295ee7cfe30608e5c3a644af"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3283.sldprt",
+      "source": "Rpi components/Raspberry Pi 3283.sldprt",
+      "bytes": 24360,
+      "sha256": "172aca108d223309619bd7e47c7796c1f14f30b64021cc19c42976caca362c5e",
+      "git_blob_sha": "3201f538becb656e61c90b2c50e30ed824c0c01e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3284.sldprt",
+      "source": "Rpi components/Raspberry Pi 3284.sldprt",
+      "bytes": 24720,
+      "sha256": "abadc758ddc8a16e543222c4c7896cfcb1397b427ec2c6aa3e568fa200c1fa19",
+      "git_blob_sha": "ecab7b583be9d8436f3801f9a68cc94cbf5a0171"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3285.sldprt",
+      "source": "Rpi components/Raspberry Pi 3285.sldprt",
+      "bytes": 24034,
+      "sha256": "8906eafbaf34e825f0ed6c3e031b1b44facc4bbeeebf2f5ffb56de6883f9fbac",
+      "git_blob_sha": "764de6aeb8178afd58aa393ebdeb53690fed8437"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3286.sldprt",
+      "source": "Rpi components/Raspberry Pi 3286.sldprt",
+      "bytes": 25414,
+      "sha256": "b8315ed5549dc855d7cc485b456e40dacbf20d90f43018aa2bed3116e9549263",
+      "git_blob_sha": "565ea418b1b097cfee6ce41459cf2582d271d518"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3287.sldprt",
+      "source": "Rpi components/Raspberry Pi 3287.sldprt",
+      "bytes": 24138,
+      "sha256": "5514315d5052eba5069ff9f89a41b6047926f0b131c64967d9b54b650d628175",
+      "git_blob_sha": "655a4dcc31721f3c495aa9521aec0227fe172054"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3288.sldprt",
+      "source": "Rpi components/Raspberry Pi 3288.sldprt",
+      "bytes": 25147,
+      "sha256": "1eb45eb16e0404c38da15946f120bfc63fd1bd4038f360650a9c510cc5aa1961",
+      "git_blob_sha": "8018432a1c85f60319d9e5fe69a9decf40be7a5d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3289.sldprt",
+      "source": "Rpi components/Raspberry Pi 3289.sldprt",
+      "bytes": 24087,
+      "sha256": "04fc08718819f91f2780181ea7060d511011ee2e5205b456594bc49da5296b1c",
+      "git_blob_sha": "10ce8e69cfad06032cfbf8533e59efefecf89178"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 329.sldprt",
+      "source": "Rpi components/Raspberry Pi 329.sldprt",
+      "bytes": 25365,
+      "sha256": "a401083735da1b557ef06da8be03f576701be053983583b2547534fa6055fe3b",
+      "git_blob_sha": "f2f78afa844d158be6272c4cb2a185e8037c7d39"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3290.sldprt",
+      "source": "Rpi components/Raspberry Pi 3290.sldprt",
+      "bytes": 24173,
+      "sha256": "f90097316583990373fbcd13b8e91b0fc7c1120efdaf8431fb2adec76af4453d",
+      "git_blob_sha": "fde52c6b77c9ddb1aa0aa98319cc8b3ed1ba7171"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3291.sldprt",
+      "source": "Rpi components/Raspberry Pi 3291.sldprt",
+      "bytes": 24196,
+      "sha256": "7936be9221d31d9825ae2a7019f87e315f2dcace61fe49aae0bec5c388ffe078",
+      "git_blob_sha": "99addd4dc6be294494c2b59ef580b6aaf6f896e1"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3292.sldprt",
+      "source": "Rpi components/Raspberry Pi 3292.sldprt",
+      "bytes": 24157,
+      "sha256": "b3016bcc1ec5b39afb8c9659f4dcf89900d5f7e240b123cc5f666c27187128c1",
+      "git_blob_sha": "2440256aa786551cab372d6ce2a943e11b81be8c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3293.sldprt",
+      "source": "Rpi components/Raspberry Pi 3293.sldprt",
+      "bytes": 24909,
+      "sha256": "fcc65db3ac66fdb9962d7f2f22ba9e5f96db7acf5a2673a1003a69f925aaec5d",
+      "git_blob_sha": "29e933911999d2113caea643796e771949118cfc"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3294.sldprt",
+      "source": "Rpi components/Raspberry Pi 3294.sldprt",
+      "bytes": 24476,
+      "sha256": "2e038680761e01a9aad5d2bd613500de2141623f2e2764d270e7d51de1a04c67",
+      "git_blob_sha": "c180e3e081c9c375dbcc9bc920f25f3a396929ec"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3295.sldprt",
+      "source": "Rpi components/Raspberry Pi 3295.sldprt",
+      "bytes": 24800,
+      "sha256": "b662b079f290b43d9f7ddba2fb49f4fc9852c412c6dddbacc966e785ee6214d4",
+      "git_blob_sha": "016263d6080dfc7484e44f5f4f3499d6c40719e1"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3296.sldprt",
+      "source": "Rpi components/Raspberry Pi 3296.sldprt",
+      "bytes": 24451,
+      "sha256": "ea98f96167431d8645205716ef992b335e6cbd50fb42d93fd95f8b5e5b81f43d",
+      "git_blob_sha": "61c584fb14c33d0f4c19e3c06a60a056166a08c3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3297.sldprt",
+      "source": "Rpi components/Raspberry Pi 3297.sldprt",
+      "bytes": 24071,
+      "sha256": "d053318deb1844f3daacf55d2f363d01cd6dacd43c1347a4e916a149b1c7ca1d",
+      "git_blob_sha": "1095fc6206a633d1a7e02cb467ee426925032eaa"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3298.sldprt",
+      "source": "Rpi components/Raspberry Pi 3298.sldprt",
+      "bytes": 25039,
+      "sha256": "54d0c75dd89974e777811afad916ea28b7d3b7e3b74dd94d8c464775e359917a",
+      "git_blob_sha": "2f23aa6d6562a4647806c4784cdcae8c54ae033c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3299.sldprt",
+      "source": "Rpi components/Raspberry Pi 3299.sldprt",
+      "bytes": 25230,
+      "sha256": "2fece4f5d060df904519e92c9fce9596a3a31d981fe28c312011a64a80d64ed3",
+      "git_blob_sha": "34dd7496d5e708691c4d682f7de50355c5b96837"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 33.sldprt",
+      "source": "Rpi components/Raspberry Pi 33.sldprt",
+      "bytes": 24455,
+      "sha256": "7e0093b7000d092557428372ec9d84aa88474891a8e8f5074b07932e4d38adc9",
+      "git_blob_sha": "9e91805f4ff70bffb0e9ad903ff7f10abf36f129"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 330.sldprt",
+      "source": "Rpi components/Raspberry Pi 330.sldprt",
+      "bytes": 24599,
+      "sha256": "6e94000e8ed669962f19492038cb756c21facd2750151988e483216e1a83431f",
+      "git_blob_sha": "ec54ec880fbbe3d7203993945ba8b9a2c3133c0d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3300.sldprt",
+      "source": "Rpi components/Raspberry Pi 3300.sldprt",
+      "bytes": 24182,
+      "sha256": "3bd0177dcea6de852be8bf750c61eacf025f2e0c28c784c4935d19baa7b8459f",
+      "git_blob_sha": "e7be225f744a9bb800f54387019351462399cd4d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3301.sldprt",
+      "source": "Rpi components/Raspberry Pi 3301.sldprt",
+      "bytes": 24833,
+      "sha256": "ae192b42f841ddb0284ca36dff4b6cfb4a26e7af3a897c37494146a2aead2b61",
+      "git_blob_sha": "e09abcfc65f4c8baa8f938135c1f64a3b7d8bfdf"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3302.sldprt",
+      "source": "Rpi components/Raspberry Pi 3302.sldprt",
+      "bytes": 24916,
+      "sha256": "3122a0df42a45ecc1d7d3c98f4eff9c22c8f585ee63e86b7fa71dd150a452b71",
+      "git_blob_sha": "e9fabfc6a9d6acfd6f5b5ef9b6c348f39d8fe9d9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3303.sldprt",
+      "source": "Rpi components/Raspberry Pi 3303.sldprt",
+      "bytes": 24131,
+      "sha256": "930e76c87b6665821ff1dc0932d1e8856e145eb581b6f41c5db6d71710ff22af",
+      "git_blob_sha": "59756b4b94f1df6c9ee0ffb06cedd69bb0784d99"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3304.sldprt",
+      "source": "Rpi components/Raspberry Pi 3304.sldprt",
+      "bytes": 24760,
+      "sha256": "cc63a89f80a4dbe9dfe0aab85e5630ebe1bfc4de65585b279202234bf86c85ad",
+      "git_blob_sha": "aa9774317eb92f32a2c3020233b5528cdae91471"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3305.sldprt",
+      "source": "Rpi components/Raspberry Pi 3305.sldprt",
+      "bytes": 24376,
+      "sha256": "5573415d700190621ef24363af131313572fbdf420b1118388ff182b905acfcb",
+      "git_blob_sha": "95391444109f799c562e70e8309ca7bacca346d3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3306.sldprt",
+      "source": "Rpi components/Raspberry Pi 3306.sldprt",
+      "bytes": 23780,
+      "sha256": "4c4e6c3d0135f547b6fd616b3cb2e0980f70c019cef876712177d384ce14e701",
+      "git_blob_sha": "312be730cdf68a5f31eb224b77b10afd9ff9fad8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3307.sldprt",
+      "source": "Rpi components/Raspberry Pi 3307.sldprt",
+      "bytes": 24380,
+      "sha256": "e4141ff4f2a3215f40f4491d9a2850035e239e110c0e3ecb9ed7defa9fbd4155",
+      "git_blob_sha": "973dce34fa0df0e1a230d0db5899afc340b2570b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3308.sldprt",
+      "source": "Rpi components/Raspberry Pi 3308.sldprt",
+      "bytes": 25038,
+      "sha256": "ef2a448aa9eb1247ebb7d86ba8a36e92ca226624ce44d35ad308221c753ea461",
+      "git_blob_sha": "de2f79df898f27c43b47f2780c20c282766f6dea"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3309.sldprt",
+      "source": "Rpi components/Raspberry Pi 3309.sldprt",
+      "bytes": 23826,
+      "sha256": "431f8fff81780dd379d0fc533dc26d491287169b4f26203b950b0db5ac369b44",
+      "git_blob_sha": "4948a204bee72050c7d91c4bc031435d1c3a7cb8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 331.sldprt",
+      "source": "Rpi components/Raspberry Pi 331.sldprt",
+      "bytes": 24084,
+      "sha256": "4a4259579ce9a598ab6ff63a368505080eaebcabc83e82c85515ef33612039e3",
+      "git_blob_sha": "551708203174b5d2507efc773f27c4fc7c715d75"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3310.sldprt",
+      "source": "Rpi components/Raspberry Pi 3310.sldprt",
+      "bytes": 25014,
+      "sha256": "a7e45571eb57eb2fc0a457e69d68dc59c63177dfabf7e085f917a3af2ae58378",
+      "git_blob_sha": "c6af5f376cacad17813f954aac9e433cf0d21697"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3311.sldprt",
+      "source": "Rpi components/Raspberry Pi 3311.sldprt",
+      "bytes": 23813,
+      "sha256": "10943870ea27597267adb831a8f459958d2ecd0166c7e4e958efda87fde47806",
+      "git_blob_sha": "34db0c755b3eb830b6774706cd8a90312beadf1d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3312.sldprt",
+      "source": "Rpi components/Raspberry Pi 3312.sldprt",
+      "bytes": 25205,
+      "sha256": "7961c904f2e0fcddd5baf2fa9939462f14f8139da171b2bdc35594b297911a3b",
+      "git_blob_sha": "278d8ff9b4a9f77f95b0be821f1193b54b6a1969"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3313.sldprt",
+      "source": "Rpi components/Raspberry Pi 3313.sldprt",
+      "bytes": 24318,
+      "sha256": "e082bd48b97443b03f321ee9a335eb853471a8474fbb9ea0575b8a73efc1e1e5",
+      "git_blob_sha": "c7f32e9ec59a88d594a1c7d35611e1549a569f22"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3314.sldprt",
+      "source": "Rpi components/Raspberry Pi 3314.sldprt",
+      "bytes": 25013,
+      "sha256": "3bbeb81830cbf8e238b62818b670e8fbff3e80934d8107d61be7d19d89381161",
+      "git_blob_sha": "ff4ea6e2e13802b7063913acc23c66a66f480cc0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3315.sldprt",
+      "source": "Rpi components/Raspberry Pi 3315.sldprt",
+      "bytes": 24162,
+      "sha256": "162f42688a42a2470cefc8ae0f7fedbad1ed956c94f1a6225ef2821ff5479d51",
+      "git_blob_sha": "b9d7e32b0c889d73063aac4248f6a0801257a831"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3316.sldprt",
+      "source": "Rpi components/Raspberry Pi 3316.sldprt",
+      "bytes": 23663,
+      "sha256": "4d7a559a136f5449d546c6f686442f132a298c1ce8711005f68d156d028c3d35",
+      "git_blob_sha": "9baa40881beca546c0fe8baedbd8ce955ae4992e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3317.sldprt",
+      "source": "Rpi components/Raspberry Pi 3317.sldprt",
+      "bytes": 24332,
+      "sha256": "c0f83f803d5c67894b72c0913cfc348c09d880872b98c253aee0e792e37e39f8",
+      "git_blob_sha": "fb3c209ba5689606629cb87d57e2e95041075714"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3318.sldprt",
+      "source": "Rpi components/Raspberry Pi 3318.sldprt",
+      "bytes": 24859,
+      "sha256": "2665fc721036f6abc49bb6e530d267bfecc26f730a51d77350e29059231de8e0",
+      "git_blob_sha": "87db14eb6d34d2c10fad5234e0d19d8c33c88a2f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3319.sldprt",
+      "source": "Rpi components/Raspberry Pi 3319.sldprt",
+      "bytes": 24198,
+      "sha256": "cf4ccb0ddbc91ee6956dbf55947262352478222ee4589fd0f4a7b4eb08eb0999",
+      "git_blob_sha": "f8dc819cfe56ffd90c973fa7e32da441d9f48c62"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 332.sldprt",
+      "source": "Rpi components/Raspberry Pi 332.sldprt",
+      "bytes": 54744,
+      "sha256": "347a679bc5a2a019c532b1e69c3486c6476b959ea4c7d1de612d8659d96daaeb",
+      "git_blob_sha": "fd923a2d8789de4a3fbd211fca8618962091c667"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3320.sldprt",
+      "source": "Rpi components/Raspberry Pi 3320.sldprt",
+      "bytes": 25468,
+      "sha256": "bcc54057c817df4f32a98d29542de0831914abad378cf19396d8413580728908",
+      "git_blob_sha": "61661c83e962bd4cf8a8d1d365415e0a43748026"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3321.sldprt",
+      "source": "Rpi components/Raspberry Pi 3321.sldprt",
+      "bytes": 24686,
+      "sha256": "3e05466f6d3ec9c9196799dfa0b301ef0e4508301002746339ec60c6e5077e18",
+      "git_blob_sha": "e99007d011fc3143e54dc1302f09d880e7d6b85b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3322.sldprt",
+      "source": "Rpi components/Raspberry Pi 3322.sldprt",
+      "bytes": 24656,
+      "sha256": "5ad0318cf58069baa8a3d78e27a09ee25f87759bdfa203f84212f90a2b4a05eb",
+      "git_blob_sha": "2e28061cc42d977750ba04be61ec03f5b32607c3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3323.sldprt",
+      "source": "Rpi components/Raspberry Pi 3323.sldprt",
+      "bytes": 24689,
+      "sha256": "46fce48c3addb1b67deabd00bb1f8911afc1f593f5165835d3ac0f570de81966",
+      "git_blob_sha": "02223f8ed2bd43b8883f9634348ceb6083eb8c34"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3324.sldprt",
+      "source": "Rpi components/Raspberry Pi 3324.sldprt",
+      "bytes": 24256,
+      "sha256": "a61af9656d90f1838d48793bab2e5b56242e61c970095913e0b233fb4b6b384c",
+      "git_blob_sha": "48a1305b9865c9083e771d767ae57117853fddc4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3325.sldprt",
+      "source": "Rpi components/Raspberry Pi 3325.sldprt",
+      "bytes": 23879,
+      "sha256": "23d71aff4572e457e549f63a815a033124231ae8fdd76ab96bc3ad4a121a0842",
+      "git_blob_sha": "f60bbe005ba7364903ec65e33d37268353bb8a93"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3326.sldprt",
+      "source": "Rpi components/Raspberry Pi 3326.sldprt",
+      "bytes": 24268,
+      "sha256": "cfa3a39a3b64df659c5ae9dfc312fe1beb97f37112b70c0b8e5ee70dec02ec99",
+      "git_blob_sha": "6a35ee016b10a30e6cfa828d7229ec92450de41b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3327.sldprt",
+      "source": "Rpi components/Raspberry Pi 3327.sldprt",
+      "bytes": 24375,
+      "sha256": "79f91dd4a6c23b02949b7efc209b14b570274e40c3a0418dc7a717adbfcc510a",
+      "git_blob_sha": "75ec394b93c35d4778bb6f9bfafc6b4743a677a0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3328.sldprt",
+      "source": "Rpi components/Raspberry Pi 3328.sldprt",
+      "bytes": 24105,
+      "sha256": "7e44aa5939810c6250505fe6240a9cb58b00c10a9b633add2823f31dc4fe22cb",
+      "git_blob_sha": "f1d19b26d51577adfe543a3f09cbdc1f1cddfba7"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3329.sldprt",
+      "source": "Rpi components/Raspberry Pi 3329.sldprt",
+      "bytes": 25027,
+      "sha256": "43d5e56c5cb3b7b3b1112a03ac777f29c7f9dbc7fb915cb3a8ac5738074a3c52",
+      "git_blob_sha": "4b1a1d54fea1bff1407c1b4534e12fbaa9aeba55"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 333.sldprt",
+      "source": "Rpi components/Raspberry Pi 333.sldprt",
+      "bytes": 24140,
+      "sha256": "f722e8f520c3dd28145f12f2a2174d11ea315fced18cd4efabf3aac0a00d9a82",
+      "git_blob_sha": "104e0f5e3d8e0930e33162a98164c0b4df74e1bb"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3330.sldprt",
+      "source": "Rpi components/Raspberry Pi 3330.sldprt",
+      "bytes": 24254,
+      "sha256": "6dca23b66a6d4c32266973288dafe4e8342ec5982482e73e3032fc764dcb3798",
+      "git_blob_sha": "cdbe94cf12c2a2852528903fe623f7b1508d283e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3331.sldprt",
+      "source": "Rpi components/Raspberry Pi 3331.sldprt",
+      "bytes": 24626,
+      "sha256": "94beecb38a02798fcdc7c1be3dca9f45788fd43c44f579247159b0ad9b9bac89",
+      "git_blob_sha": "31aba94a784213edf189cb08ebfea614e12cf9cf"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3332.sldprt",
+      "source": "Rpi components/Raspberry Pi 3332.sldprt",
+      "bytes": 24154,
+      "sha256": "89af4a34fc9c9e61df91857f57a3dff63d87be58b38f04f4a24ff4cc3b541836",
+      "git_blob_sha": "00cc946bea754852836f92e71282f5d19d9f8633"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3333.sldprt",
+      "source": "Rpi components/Raspberry Pi 3333.sldprt",
+      "bytes": 24519,
+      "sha256": "354c4c673d7bd16587b6333564992c6bc1222d914b01c28cbe967da9e3719ff0",
+      "git_blob_sha": "edebec6eb8ebc71f7a58d257f825e7c2ac585623"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3334.sldprt",
+      "source": "Rpi components/Raspberry Pi 3334.sldprt",
+      "bytes": 24428,
+      "sha256": "91024893f27f1f81c139ff3f2aadcc9dc9f50a08d896d576fe56f8bd6fd8b69b",
+      "git_blob_sha": "2a554ff4998629208ac274f5d3859e4d706b7131"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3335.sldprt",
+      "source": "Rpi components/Raspberry Pi 3335.sldprt",
+      "bytes": 24585,
+      "sha256": "2a0a2211b511eaf8c6d07a0b17d008b9a061fcc92377377ca00b3fd520cd1e62",
+      "git_blob_sha": "71c4e278888a96c1d072ecc81bd44df8320505bf"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3336.sldprt",
+      "source": "Rpi components/Raspberry Pi 3336.sldprt",
+      "bytes": 24732,
+      "sha256": "7ab6c0253df72d2be152e68797670078f355a623e8d2eb57d50debd1602ed499",
+      "git_blob_sha": "66d3d68d4b8dddfc15609267c16a766f7db2292d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3337.sldprt",
+      "source": "Rpi components/Raspberry Pi 3337.sldprt",
+      "bytes": 24240,
+      "sha256": "59084d311a3247a860102da5c1499e040475aba5111c5e6c5a145feba162cf1c",
+      "git_blob_sha": "4929f2081715af754636687559778d380fcb5116"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3338.sldprt",
+      "source": "Rpi components/Raspberry Pi 3338.sldprt",
+      "bytes": 24594,
+      "sha256": "5f1cfec53526ebaf160b8312036f3309f1dea1c96f37fed303702fefd0f1c781",
+      "git_blob_sha": "2947a07e23d43bf4866d04f8d20b9ca7f511a37a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3339.sldprt",
+      "source": "Rpi components/Raspberry Pi 3339.sldprt",
+      "bytes": 24272,
+      "sha256": "82f7f31b12ec435e134a7a0eaf019724ff5ac83063e1b1ea5e6df2e2a9a2880e",
+      "git_blob_sha": "b19bc29bdd31e48c54e5abebcf779b30f6090a5e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 334.sldprt",
+      "source": "Rpi components/Raspberry Pi 334.sldprt",
+      "bytes": 63390,
+      "sha256": "202ea95d12665037234a6787789aa6d5af97a904ad94e05ff985982e06ea3b96",
+      "git_blob_sha": "282471cd5f7e5a14861b26a0b2122e60440ebcde"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3340.sldprt",
+      "source": "Rpi components/Raspberry Pi 3340.sldprt",
+      "bytes": 25005,
+      "sha256": "2a17b399904b88e56b363a01a557fd87887791bf893dc1b5e4ee51b5130fa9d8",
+      "git_blob_sha": "57a10ab5e69088cda39fe3691a2f354b181d37d4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3341.sldprt",
+      "source": "Rpi components/Raspberry Pi 3341.sldprt",
+      "bytes": 24834,
+      "sha256": "4f8b56f74fd070a04ea54317e5330c4bfa21d6d6f787a8eb1fff774659283bf9",
+      "git_blob_sha": "b36b16dfbdb2f312687c72efb1df8485099862f2"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3342.sldprt",
+      "source": "Rpi components/Raspberry Pi 3342.sldprt",
+      "bytes": 23911,
+      "sha256": "03e373f582024102fdb0e45d06d439476db11a23d6352491a49a2d35e6d6899d",
+      "git_blob_sha": "879b70953fa82ec1ce8d558111d0be9436ed2bd5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3343.sldprt",
+      "source": "Rpi components/Raspberry Pi 3343.sldprt",
+      "bytes": 24511,
+      "sha256": "a7996c41fc94057de483ea01ec0c2adfbc8a1634163d21bccaef592880217a90",
+      "git_blob_sha": "0b6f1825ec1167cd1a05189baae633e129706420"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3344.sldprt",
+      "source": "Rpi components/Raspberry Pi 3344.sldprt",
+      "bytes": 24914,
+      "sha256": "38885d3072cf069ca804a1b88631cf0f8c998a5e415beaff3519eb2942a0798d",
+      "git_blob_sha": "a28580e805c3aaa1801d064aaf8da1e415252d74"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3345.sldprt",
+      "source": "Rpi components/Raspberry Pi 3345.sldprt",
+      "bytes": 24557,
+      "sha256": "7682760ba0e49eb7674570562e12df3f3067ef63024117ecaebb89ffa72b8032",
+      "git_blob_sha": "e8f72ccab98055360f69c4f01a4977369c6a0739"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3346.sldprt",
+      "source": "Rpi components/Raspberry Pi 3346.sldprt",
+      "bytes": 25432,
+      "sha256": "4a68fdb8e64ded45f518332b9fe2c834d6e384c6cfb5aa15fbc2fc39e070e7d3",
+      "git_blob_sha": "8fdcce0b0c16f2ec029a1400578236f9d214c8e4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3347.sldprt",
+      "source": "Rpi components/Raspberry Pi 3347.sldprt",
+      "bytes": 23885,
+      "sha256": "a8c6424302db399b44580f8629b00c4948724eeec40973e27e273ecccf60bf0d",
+      "git_blob_sha": "79eb71f59f2b3a94f82691287036380db2935419"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3348.sldprt",
+      "source": "Rpi components/Raspberry Pi 3348.sldprt",
+      "bytes": 23920,
+      "sha256": "9544a39043ef3d52fe2033a667da472dbde18649ecb3074fe442bf1bf0f1b43c",
+      "git_blob_sha": "b9f4d6cf4ac221ce2a538e4408a5171a7e01840c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3349.sldprt",
+      "source": "Rpi components/Raspberry Pi 3349.sldprt",
+      "bytes": 24942,
+      "sha256": "f988468da44bfac387138886ba677de038ba63ce5406c3a59210dc0f4c58bf9a",
+      "git_blob_sha": "c0dc7a3e88679d2a14430bf9f7bcfa25124deaa0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 335.sldprt",
+      "source": "Rpi components/Raspberry Pi 335.sldprt",
+      "bytes": 24888,
+      "sha256": "258a4a59372d50104990d276d050c63b3b68ecef66bbd6bd4b866f183d1f2dbf",
+      "git_blob_sha": "66bb9c549df20045ff53945bd5fe25b5ac0a7d14"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3350.sldprt",
+      "source": "Rpi components/Raspberry Pi 3350.sldprt",
+      "bytes": 23940,
+      "sha256": "b8520be6a1458d8abacd4b31270c94bba49d8231cea1269153862ce4026cf296",
+      "git_blob_sha": "fe311062d8614ed35d6538db924fc81d62682b1c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3351.sldprt",
+      "source": "Rpi components/Raspberry Pi 3351.sldprt",
+      "bytes": 24702,
+      "sha256": "9a294b97c9a097eb76ee3624b6710fb4677813868dfbe544e9a6f2fdbab105f4",
+      "git_blob_sha": "afbc1f4a4e98b5ace815b3663889aa73ae0d5e1d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3352.sldprt",
+      "source": "Rpi components/Raspberry Pi 3352.sldprt",
+      "bytes": 24529,
+      "sha256": "0d4dd43e350322be39a1c2657a366470dbe28586a8fabeec34c4ccb6117b597e",
+      "git_blob_sha": "006b4894e1401125d364d82c750bc1446eb7c89a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3353.sldprt",
+      "source": "Rpi components/Raspberry Pi 3353.sldprt",
+      "bytes": 23613,
+      "sha256": "762dd990cbadcc1d8a7940f368e90ad8ede923e5585426f2abfed0f5815d9967",
+      "git_blob_sha": "541724e9b4ccc2d3f67ad55720fe7912445d2cfc"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3354.sldprt",
+      "source": "Rpi components/Raspberry Pi 3354.sldprt",
+      "bytes": 23899,
+      "sha256": "166a9a8dbf6c2906d68792a57c8b1d2fecd6de7b0e065aea5534c91abb61d5bd",
+      "git_blob_sha": "cec08eb38e7e9219f416a2900c1633ed081ef4f3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3355.sldprt",
+      "source": "Rpi components/Raspberry Pi 3355.sldprt",
+      "bytes": 39354,
+      "sha256": "3da85f73d5563aac17b8183d24d050fdf7e623deef1c8966755f175b160ac29f",
+      "git_blob_sha": "fdb8f9d44964c625cc56de8088371ad80d26218f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3356.sldprt",
+      "source": "Rpi components/Raspberry Pi 3356.sldprt",
+      "bytes": 37881,
+      "sha256": "b868c32ac97277d4f4119bedbf1907706a2f35b2c83c6be9ad6518e3ab330372",
+      "git_blob_sha": "b95d633a17ebb410d9bc5fb7bf5ee302e5afab76"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3357.sldprt",
+      "source": "Rpi components/Raspberry Pi 3357.sldprt",
+      "bytes": 79823,
+      "sha256": "dabfc59781c9ac34fa65a2c53ba3674aeff9e8253758778729d0e1e8879fe43e",
+      "git_blob_sha": "396d393da12ea2870036d8725b298125c1671f55"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3358.sldprt",
+      "source": "Rpi components/Raspberry Pi 3358.sldprt",
+      "bytes": 31292,
+      "sha256": "114cd5cd7e817c8594f218a4a3909c69fac1c304fe037bf84f543fb926948ef7",
+      "git_blob_sha": "25e4d7f44de622c5b571610cf1e80900528027f6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3359.sldprt",
+      "source": "Rpi components/Raspberry Pi 3359.sldprt",
+      "bytes": 48382,
+      "sha256": "00cc4068e8347d40710b064880892555a97b92e439c492ee411d5529ffb075ba",
+      "git_blob_sha": "b37cf5957995252855f0ffaf25c2b8684e851665"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 336.sldprt",
+      "source": "Rpi components/Raspberry Pi 336.sldprt",
+      "bytes": 55960,
+      "sha256": "c2e58b1ae0b1826087dfe1da02af10fe5551aab61b510e3d14f7bb6aa09df8ae",
+      "git_blob_sha": "c0abf2b988b88e19ac13273cdbcb2c02deabdb93"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 3360.sldprt",
+      "source": "Rpi components/Raspberry Pi 3360.sldprt",
+      "bytes": 37488,
+      "sha256": "179a6d8b21a5684a8efb128ce8d9539e8268a5272696683080e7a62921832235",
+      "git_blob_sha": "2d3ee268fcf62684ba6600cee265622770d41a21"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 337.sldprt",
+      "source": "Rpi components/Raspberry Pi 337.sldprt",
+      "bytes": 25566,
+      "sha256": "60feb07ea606b77002f3f40e3d58950d2d6366a527588ba7640680f19203f9a5",
+      "git_blob_sha": "06e14ca6302fc016d0fad45284c6856ab3dd42d3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 338.sldprt",
+      "source": "Rpi components/Raspberry Pi 338.sldprt",
+      "bytes": 24064,
+      "sha256": "8e2db2c8b1c6d02f1522cfad581483efe7e50817b24d941efa313be07d0e0d9b",
+      "git_blob_sha": "86414d8f910afaa01a81a4a4902e2d5847404a82"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 339.sldprt",
+      "source": "Rpi components/Raspberry Pi 339.sldprt",
+      "bytes": 24251,
+      "sha256": "6150825fdabab7f7afc0fdf4388b8d3e7b6066b30137182e1cb12d2c456f1a51",
+      "git_blob_sha": "55753222d3e78becae84ef80541f79df0b54ad25"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 34.sldprt",
+      "source": "Rpi components/Raspberry Pi 34.sldprt",
+      "bytes": 24478,
+      "sha256": "b4ad329f6fd7e5f95a4bc45f6c8c07bcf7693c4d21fb5527ca1d4af4d4632569",
+      "git_blob_sha": "17c2124584dc38b4e3e974f358d4c65c6c002bf3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 340.sldprt",
+      "source": "Rpi components/Raspberry Pi 340.sldprt",
+      "bytes": 23935,
+      "sha256": "2a23fbdbc94262d193cd9ba72e01683826a3c71c6fb4f9e02201a2b58768c936",
+      "git_blob_sha": "ef4657df7528151c2600c2765c33c2d28910eff4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 341.sldprt",
+      "source": "Rpi components/Raspberry Pi 341.sldprt",
+      "bytes": 119447,
+      "sha256": "3c392a4df0ccbba89da2f39918fa7c573335118f0e8bd5082577bce1a3269e2e",
+      "git_blob_sha": "3301e41ee974731e724e02deebe52c0e0328363a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 342.sldprt",
+      "source": "Rpi components/Raspberry Pi 342.sldprt",
+      "bytes": 24176,
+      "sha256": "46e1ce5fe0e67754fef27be55b08092d379d626a0069d1c686922c5dbc4e1a40",
+      "git_blob_sha": "e48bf41420f31b0ea6c513cc56f9f7fb99487054"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 343.sldprt",
+      "source": "Rpi components/Raspberry Pi 343.sldprt",
+      "bytes": 119592,
+      "sha256": "05f5258084dd6ceb1fa16e2b154a4b158e531aa1e5a02a89b7df17238edba428",
+      "git_blob_sha": "de37b56a60d9202d64271d0ca9cd02e5fad5fde8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 344.sldprt",
+      "source": "Rpi components/Raspberry Pi 344.sldprt",
+      "bytes": 24755,
+      "sha256": "4772037a974536b48af804a0d7c78769c1aa0bb851e390239b5fad060dbbe45b",
+      "git_blob_sha": "ff0b62aa2b4f40ff54711510d5d3b85f23a2cbb5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 345.sldprt",
+      "source": "Rpi components/Raspberry Pi 345.sldprt",
+      "bytes": 59934,
+      "sha256": "b4435bc98e75f02862c8e8c9fd650e0ec743c5e9d8c891aad342643977e0e750",
+      "git_blob_sha": "0a1fa1fb4228339a8ae1b1a8799212daef5e246b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 346.sldprt",
+      "source": "Rpi components/Raspberry Pi 346.sldprt",
+      "bytes": 26131,
+      "sha256": "84befde8426cc55d31076802e6da49694684bae09fe2ef49cd1b77bf5abe6688",
+      "git_blob_sha": "050f9e484a5fca896998d68687aad10fdba94744"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 347.sldprt",
+      "source": "Rpi components/Raspberry Pi 347.sldprt",
+      "bytes": 60432,
+      "sha256": "119d9cd01e2896e9877939b76b2d43dc01eed8550ae1555249b5148e227ecebe",
+      "git_blob_sha": "e4979a85d15630986c6220f0f5477c101b2478e9"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 348.sldprt",
+      "source": "Rpi components/Raspberry Pi 348.sldprt",
+      "bytes": 25456,
+      "sha256": "139c4175b60abc3af44d7954191a378cc9fab097732a04119692f870ded995db",
+      "git_blob_sha": "29545ea4807bbec9633ee9ca47b96f3ab425ba48"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 349.sldprt",
+      "source": "Rpi components/Raspberry Pi 349.sldprt",
+      "bytes": 59372,
+      "sha256": "45cbbb1727b31dc02756a309d58a32712b7ac99996d93f4f11c28bbaee50e7d9",
+      "git_blob_sha": "2b763216264ee55be4fc9fc321669ba5e1ef4a5f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 35.sldprt",
+      "source": "Rpi components/Raspberry Pi 35.sldprt",
+      "bytes": 24132,
+      "sha256": "1af72306c20b7f7a1b48c2ac2bedfef738c288b03f090eb60be3f034dbe6b2f2",
+      "git_blob_sha": "64bda43e4e50274c3d57f6214216c2901f67841a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 350.sldprt",
+      "source": "Rpi components/Raspberry Pi 350.sldprt",
+      "bytes": 24670,
+      "sha256": "00c1fabec759de160f2379b96b1a0ce172d31dfb30e4b265ef0d011f22243214",
+      "git_blob_sha": "25c79f3248676d51631c70f8ad4dfe46cbe977f2"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 351.sldprt",
+      "source": "Rpi components/Raspberry Pi 351.sldprt",
+      "bytes": 59147,
+      "sha256": "3a0301cab7b0bda5d5730879b1c630aad0ac9fab3888ccaec77d2baefe5e3a51",
+      "git_blob_sha": "63f0ab3e670e6fb5fefaac8088bd38f05226c882"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 352.sldprt",
+      "source": "Rpi components/Raspberry Pi 352.sldprt",
+      "bytes": 24022,
+      "sha256": "dd5324fbdcee71776ae300e48fbc8d9b75ecfc0dcfe8566a241f13ed6780d906",
+      "git_blob_sha": "41b26365a87708323c532d1a2c9d9043d17c8095"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 353.sldprt",
+      "source": "Rpi components/Raspberry Pi 353.sldprt",
+      "bytes": 55206,
+      "sha256": "22ba56f8ddf9c6886260554955c9141faf74154193439d7d4b8c06dd655d8656",
+      "git_blob_sha": "c482e598a8549cb38c60cd4a5cee16205317aa76"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 354.sldprt",
+      "source": "Rpi components/Raspberry Pi 354.sldprt",
+      "bytes": 24584,
+      "sha256": "0ed489f2ae40e89e7cbedcd389e690a504569e81b8058184f174745637c5b126",
+      "git_blob_sha": "fd646aec484d714ba5735db823a76825e20504b4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 355.sldprt",
+      "source": "Rpi components/Raspberry Pi 355.sldprt",
+      "bytes": 24870,
+      "sha256": "8fa076d09553166468b1a0483e432bccf3179012738ea1e1a04bb3affae19d2d",
+      "git_blob_sha": "4c294b2702f9b1e4b61ae2a0ce3c8c2758f45444"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 356.sldprt",
+      "source": "Rpi components/Raspberry Pi 356.sldprt",
+      "bytes": 24239,
+      "sha256": "cb3a0e795c9b46f9936d436fa947cfa6d0efeb1f19f06bab14311a58f9613b3c",
+      "git_blob_sha": "0518997522c884e731545550a50794547baf5513"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 357.sldprt",
+      "source": "Rpi components/Raspberry Pi 357.sldprt",
+      "bytes": 24609,
+      "sha256": "56d2a7e3ff9203ed3cbf6d738f1c77aad5e4f8af4912e2bcf9fabfbb16a8d6b6",
+      "git_blob_sha": "ac28bbd6e2f96da8c60c9baea7a08cb8a4495b4d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 358.sldprt",
+      "source": "Rpi components/Raspberry Pi 358.sldprt",
+      "bytes": 24678,
+      "sha256": "f8af561cd9feb573fd80a1427865c3ca85a7add46c27423aaec39b3169a31960",
+      "git_blob_sha": "d36f4812e8e706d8a8b7a203bc66f79695b67290"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 359.sldprt",
+      "source": "Rpi components/Raspberry Pi 359.sldprt",
+      "bytes": 25280,
+      "sha256": "b42400fe046cd8ef39e305fb789bab0681abf77ac619973c1c1ac8f39c70b0af",
+      "git_blob_sha": "dd7d0bc97994d2e3b29ca349a01d843f70eed13a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 36.sldprt",
+      "source": "Rpi components/Raspberry Pi 36.sldprt",
+      "bytes": 26401,
+      "sha256": "99ac21af2ad7410f62009ea99af816755e362a4762a2f9761e649f03c1ee2e4c",
+      "git_blob_sha": "af7b154e525c2df5aa2848761375b89fe9ab30b2"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 360.sldprt",
+      "source": "Rpi components/Raspberry Pi 360.sldprt",
+      "bytes": 24580,
+      "sha256": "1b3b883782ca1a834d32861397c30429f63c58c10e53ab4198417ac22f5de455",
+      "git_blob_sha": "dbfa95e584f47feb93b21c5588266e3f169ec1de"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 361.sldprt",
+      "source": "Rpi components/Raspberry Pi 361.sldprt",
+      "bytes": 24342,
+      "sha256": "f43ac561d9add7c4813f24ef4f9c1e54841b1168d64755c10309d942b286630b",
+      "git_blob_sha": "6282be4d5883ce96897e1df31f50af8dac0a95f3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 362.sldprt",
+      "source": "Rpi components/Raspberry Pi 362.sldprt",
+      "bytes": 24774,
+      "sha256": "d15be8c27ff0fddbb8a5a6e41f72967588ad60b28ec0acb0a16f866abe7a9b5f",
+      "git_blob_sha": "2836aa11bfdf04018ecb2c35fb2d08a06752f7ec"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 363.sldprt",
+      "source": "Rpi components/Raspberry Pi 363.sldprt",
+      "bytes": 24178,
+      "sha256": "9246cfc02dc7a8add741a99c63a76be4a72b1ddeb1419624d86af8791d543098",
+      "git_blob_sha": "33268c52d79a5c857f14183f982c5b17572c8604"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 364.sldprt",
+      "source": "Rpi components/Raspberry Pi 364.sldprt",
+      "bytes": 23677,
+      "sha256": "98ab4a89cdd0ae8583484117ad0e0a47441160c7e74061965b00a10afc582503",
+      "git_blob_sha": "60f681ecb2bcc35d41abb30e1de31bcf6530a00e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 365.sldprt",
+      "source": "Rpi components/Raspberry Pi 365.sldprt",
+      "bytes": 25302,
+      "sha256": "c0c7781f6120619bd6b107d427d7c2d3e223dbe34479f6065190457b375c83dc",
+      "git_blob_sha": "7bb286a8d8b9c11944dbcf8153ecb3554acdcb0e"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 366.sldprt",
+      "source": "Rpi components/Raspberry Pi 366.sldprt",
+      "bytes": 24419,
+      "sha256": "428d002bcc086e5075255c2bd81ccae9737dfdc4d8ea5cf4206194d3152651a5",
+      "git_blob_sha": "e451bbb3fc4c1f672a4dc51b60ed9a94b5d55096"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 367.sldprt",
+      "source": "Rpi components/Raspberry Pi 367.sldprt",
+      "bytes": 24940,
+      "sha256": "1eba8ba7e4dc7e164236c7339079f118b95080252fd0a7fd4e70644f0ebbfc4a",
+      "git_blob_sha": "7dbc91bc45d636aa89bd593b85d38baed96738ab"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 368.sldprt",
+      "source": "Rpi components/Raspberry Pi 368.sldprt",
+      "bytes": 24748,
+      "sha256": "c6b1c862fbbb02c6b979b3e75f5f821c76e248d20076debd7533529d916c8078",
+      "git_blob_sha": "7ba9940ab33dd1b3e8613afa4da14316ac0d3370"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 369.sldprt",
+      "source": "Rpi components/Raspberry Pi 369.sldprt",
+      "bytes": 23824,
+      "sha256": "433193ebc8483cb0ce48bce842d91a671161e1087eeda0f293d50a898de3b46f",
+      "git_blob_sha": "f6239f6b393c8704cbbb3e73a0757a8764b867c1"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 37.sldprt",
+      "source": "Rpi components/Raspberry Pi 37.sldprt",
+      "bytes": 25165,
+      "sha256": "6a3ea176bfd869532bc16795d80dbc9e418b73e8b0a60dc084231384681307eb",
+      "git_blob_sha": "36c79d732c0dfc04a88afdcab642cb45c42a24c8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 370.sldprt",
+      "source": "Rpi components/Raspberry Pi 370.sldprt",
+      "bytes": 24045,
+      "sha256": "a48f6cee13cfcdd02931d2c53699961798254fe965c9eecf0455a61ed01b4d48",
+      "git_blob_sha": "b750b540dd6a9a3d487f9b46434441b33b0b5d98"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 371.sldprt",
+      "source": "Rpi components/Raspberry Pi 371.sldprt",
+      "bytes": 25666,
+      "sha256": "086bd10141d6dfa364d33f101502fd371ecffaf4c2ca989b01d7cb4df3a784e6",
+      "git_blob_sha": "aef1b3f586f3274634a4fbd117a926e09d8caf70"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 372.sldprt",
+      "source": "Rpi components/Raspberry Pi 372.sldprt",
+      "bytes": 24887,
+      "sha256": "2561edd318bc8539e28c783cae63361df362c163ece05327e997716f83a4688e",
+      "git_blob_sha": "ebc1a0ca5bd2288431a167406b20366a0128e363"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 373.sldprt",
+      "source": "Rpi components/Raspberry Pi 373.sldprt",
+      "bytes": 24029,
+      "sha256": "7825c213e24907e4b4e9dc6d22c3ee8d3e1dfa394a62817ac16a0ee4c18621e4",
+      "git_blob_sha": "9a57be641541865d1f279dc95c64ce8dc7d0348d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 374.sldprt",
+      "source": "Rpi components/Raspberry Pi 374.sldprt",
+      "bytes": 23957,
+      "sha256": "458caf82bec5483fd707f539d8696d20ba4e491bb0609c08920cef853a258250",
+      "git_blob_sha": "301d85e13f34e23136e8bd9266dcba2be32f9284"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 375.sldprt",
+      "source": "Rpi components/Raspberry Pi 375.sldprt",
+      "bytes": 25203,
+      "sha256": "5ea5b6365a1b03a9ca893b187f6c7828ed9c415db684f83b5fdc46b4dacfd71e",
+      "git_blob_sha": "713965a60e62bb213e3955edea31b3a727c64fb6"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 376.sldprt",
+      "source": "Rpi components/Raspberry Pi 376.sldprt",
+      "bytes": 25075,
+      "sha256": "e9ede036fe41676794158aef400b19c23550d41d7ee7dc58101618c2737940ac",
+      "git_blob_sha": "7046b0445536c0b8a2b49ad84d42ebec18465123"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 377.sldprt",
+      "source": "Rpi components/Raspberry Pi 377.sldprt",
+      "bytes": 24946,
+      "sha256": "2109762ae7b5cf0152359f6e159331d599608bc6779fb08d070931b6934099c9",
+      "git_blob_sha": "13b10c666115961aa18ddffd5a8bc11f81eb725b"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 378.sldprt",
+      "source": "Rpi components/Raspberry Pi 378.sldprt",
+      "bytes": 25137,
+      "sha256": "42ae35fee2c01f7245b456342f90cefe37cd0097f79819a7ca2f61a06ffbf081",
+      "git_blob_sha": "da13574c250fbc1b09407a961b0af0f9ff69dd52"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 379.sldprt",
+      "source": "Rpi components/Raspberry Pi 379.sldprt",
+      "bytes": 25522,
+      "sha256": "c4704defae5295c6cbe268d8f163b12de44eea0102c7e08ef2b101974699c3c7",
+      "git_blob_sha": "c613953d23b5a702f62b979c84d820f2f9044f5f"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 38.sldprt",
+      "source": "Rpi components/Raspberry Pi 38.sldprt",
+      "bytes": 25196,
+      "sha256": "1e154ea23e21e44e1817cbac3091591a682609de5067fc575449c4c9477c8a16",
+      "git_blob_sha": "932cf3d0ca0d0c36eb6a728a5a32c98ed4f4d529"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 380.sldprt",
+      "source": "Rpi components/Raspberry Pi 380.sldprt",
+      "bytes": 24346,
+      "sha256": "af379e1c630c673088f2cc4ba1bc863b95ca155a6482d57792026216d7c13709",
+      "git_blob_sha": "96095b019c1bfa2ee6dd4a67ccf0b37888be7632"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 381.sldprt",
+      "source": "Rpi components/Raspberry Pi 381.sldprt",
+      "bytes": 24842,
+      "sha256": "a6f34e82cc2d3cb989469b5d0c2e8cf4f85ad2b9bc27fa59fe42f93e76ac8d12",
+      "git_blob_sha": "1d7072d46cdb468b25e511ffad4251ff142c728d"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 382.sldprt",
+      "source": "Rpi components/Raspberry Pi 382.sldprt",
+      "bytes": 24408,
+      "sha256": "3b2e2751ead6e851e47fc432f50a8a2e0a458f7c77cfdd89f53d877e6bc42dbe",
+      "git_blob_sha": "0345749a7903ad71b11a961e5b5dd7ab2473407a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 383.sldprt",
+      "source": "Rpi components/Raspberry Pi 383.sldprt",
+      "bytes": 24670,
+      "sha256": "759fcfa359cad655c58992ee645db58f69c8746c18a804d987340dd60ea2e93e",
+      "git_blob_sha": "a1dd1c5a7bd8eddd0fad8dfe26980559ec905b91"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 384.sldprt",
+      "source": "Rpi components/Raspberry Pi 384.sldprt",
+      "bytes": 24311,
+      "sha256": "3eb230cd9012f3a6500da30fc2aac4744cc4d35140340f7103494511bcee38a1",
+      "git_blob_sha": "1f2431fc89e88ffd89cef50308271524184e19af"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 385.sldprt",
+      "source": "Rpi components/Raspberry Pi 385.sldprt",
+      "bytes": 25288,
+      "sha256": "8c1b2ed4cc16ce78cd34d273cd11e947891c720e7d00159236810bae713d6962",
+      "git_blob_sha": "00a92b71498e413ccbb9683d73e2232a4ade6acb"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 386.sldprt",
+      "source": "Rpi components/Raspberry Pi 386.sldprt",
+      "bytes": 25435,
+      "sha256": "b908284ac2ed2452b209fc5a6c77fbdc9802d60429a94b4f30f85abcb5f79295",
+      "git_blob_sha": "71e088e4d3bab4ec09bfeeb4c5195d9124bb2ce0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 387.sldprt",
+      "source": "Rpi components/Raspberry Pi 387.sldprt",
+      "bytes": 25395,
+      "sha256": "eeb87fef8b273698c45c34c8724dc90d891804d81327563442d3c14e451a32a2",
+      "git_blob_sha": "62973e834d80b3754542c9ac4b0dc36e1dedf3a2"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 388.sldprt",
+      "source": "Rpi components/Raspberry Pi 388.sldprt",
+      "bytes": 24932,
+      "sha256": "f08b9f7adbf6c8f785e98339dde640e039859ccd43e585de0cf3aa66997cc9b9",
+      "git_blob_sha": "be11fa4b192469fad4710838b773b3ffbd96cabc"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 389.sldprt",
+      "source": "Rpi components/Raspberry Pi 389.sldprt",
+      "bytes": 23482,
+      "sha256": "78d7c58de55ef12f0ea8272d7c4cd4078bdb1afff00f17164ef3683492173fbc",
+      "git_blob_sha": "f2251e3fabeeba0321ad178151842009b99a260a"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 39.sldprt",
+      "source": "Rpi components/Raspberry Pi 39.sldprt",
+      "bytes": 25873,
+      "sha256": "bef9b0928ad8ac569f1f25ac6d6efce3a47d3f9f75130d2aca45d9ae77f9f0aa",
+      "git_blob_sha": "34b7c61bbbde9dc2e8c128ceadb6276f87f8a15c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 390.sldprt",
+      "source": "Rpi components/Raspberry Pi 390.sldprt",
+      "bytes": 25396,
+      "sha256": "7f9fd405747e1995b4d393ea9236603149c6b98016fc2480e9eefd9eea168708",
+      "git_blob_sha": "b4895c04bd38a4ad5a631d4330607d0387c20801"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 391.sldprt",
+      "source": "Rpi components/Raspberry Pi 391.sldprt",
+      "bytes": 25105,
+      "sha256": "1b6b421bab6fcc02fd990807107dbaa05bef3a7e2391f37cf812222b44f66d18",
+      "git_blob_sha": "766307f5a0a0bab2bb8c469572f65fe539ac10e1"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 392.sldprt",
+      "source": "Rpi components/Raspberry Pi 392.sldprt",
+      "bytes": 23713,
+      "sha256": "0ceab45246bfdda260e53367642b29af62ebfbdde7c5e857f96797923ac1b7c3",
+      "git_blob_sha": "edaba396a0f0b16b93199fa4be2d23ff1e74523c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 393.sldprt",
+      "source": "Rpi components/Raspberry Pi 393.sldprt",
+      "bytes": 25122,
+      "sha256": "9ed1462c96047c5f3dcd16c31f4a9a9ebedbae4e286bbbdfb2a8d1558fffe2f2",
+      "git_blob_sha": "a9cc0059cf09b82e2fe61b81ed441ebd5c8500c8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 394.sldprt",
+      "source": "Rpi components/Raspberry Pi 394.sldprt",
+      "bytes": 25076,
+      "sha256": "c91a1de92209605273a4bd32cf49885b283f1c142fce696803af96c4850444a1",
+      "git_blob_sha": "a8bb641f421785f6aa8bf1443ae8e2b817856f31"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 395.sldprt",
+      "source": "Rpi components/Raspberry Pi 395.sldprt",
+      "bytes": 23969,
+      "sha256": "8b635131c4141589a0643b8c2e849b4677c6d843ed59b0354c2bcda143578d08",
+      "git_blob_sha": "76b977fcaa2e4d169492bf0ec950c0adfdc46bf5"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 396.sldprt",
+      "source": "Rpi components/Raspberry Pi 396.sldprt",
+      "bytes": 25653,
+      "sha256": "ae4ce23095faa30c088e47ea92f5edfa886b31221d6b8e55f73e1cc236afed17",
+      "git_blob_sha": "0bf33826618fb6ddc28555caa7526277d55dbd03"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 397.sldprt",
+      "source": "Rpi components/Raspberry Pi 397.sldprt",
+      "bytes": 24119,
+      "sha256": "580f9437bb571de5bec475395c05dec33b0266d93a4ebb0b24ffafab3ca350a4",
+      "git_blob_sha": "33397034d783db027b03b830346ef7d0a679af12"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 398.sldprt",
+      "source": "Rpi components/Raspberry Pi 398.sldprt",
+      "bytes": 25157,
+      "sha256": "427f790c9a66fe5ea7c96b71f4bc2041b4bedbffe853e3749ba9e8e9fbca70e6",
+      "git_blob_sha": "93f89fb753f2b8db02ff23e3b37f6cb923143de4"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Raspberry Pi 399.sldprt",
+      "source": "Rpi components/Raspberry Pi 399.sldprt",
+      "bytes": 23612,
+      "sha256": "55d62de31ad5bb88069ff3d9884fb75bba2ba0bdc2b1c677675a6a18729f0880",
+      "git_blob_sha": "91c8f3285cb8a5dad276ec6f03dccdea1174e684"
+    },
+    {
+      "path": "hardware/cad/Rpi components/raspberry_pi_3(bar_180_2x20).SLDPRT",
+      "source": "Rpi components/raspberry_pi_3(bar_180_2x20).SLDPRT",
+      "bytes": 835237,
+      "sha256": "28f630e7c27847829e461f93676537712423b058a83239116e75e74432afc473",
+      "git_blob_sha": "80d13fe9d90832ff90c55c610955c75d36ebb967"
+    },
+    {
+      "path": "hardware/cad/Rpi components/raspberry_pi_3(RJ45).SLDPRT",
+      "source": "Rpi components/raspberry_pi_3(RJ45).SLDPRT",
+      "bytes": 501115,
+      "sha256": "feacf14c1e95bf329aa0537eccaecfc80d0211c8e717198e207dd6e00bdb2ddc",
+      "git_blob_sha": "17571b34de113f6c85bcb7ef2c8b4cd0827b8664"
+    },
+    {
+      "path": "hardware/cad/Rpi components/raspberry_pi_B+_(microsd2).SLDPRT",
+      "source": "Rpi components/raspberry_pi_B+_(microsd2).SLDPRT",
+      "bytes": 2369899,
+      "sha256": "69360f9fe2fe6a4b929d73f1dc82c61ec4cefc0129e951e44fad856ee2666470",
+      "git_blob_sha": "1c44b714abb29cf67b83a9db811f81ed6ea4f34c"
+    },
+    {
+      "path": "hardware/cad/Rpi components/raspberry_pi_B_(RJ45).SLDPRT",
+      "source": "Rpi components/raspberry_pi_B_(RJ45).SLDPRT",
+      "bytes": 886673,
+      "sha256": "315e1523b64f44be2e79adec47b8c8e7f5ada4b513ce5c01289daab70fe680c3",
+      "git_blob_sha": "cc7a8cad17aaa08561c3076118595d535a229da0"
+    },
+    {
+      "path": "hardware/cad/Rpi components/RPi3_ModelB v1.sldasm",
+      "source": "Rpi components/RPi3_ModelB v1.sldasm",
+      "bytes": 1082078,
+      "sha256": "9b9541b1814ad3bc8c3b854164d5ff61fa1b7ade02c7c696aa0367dae6edf6c0",
+      "git_blob_sha": "cd107a1c34410675a97d6d4722bfe25ed26379c8"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Solder2.sldprt",
+      "source": "Rpi components/Solder2.sldprt",
+      "bytes": 238796,
+      "sha256": "dd8f1f7c6b6f82216ea226040ed5ed7e0c17691c49557a3c35134d90d1cf060c",
+      "git_blob_sha": "5ce66f67423d4b6b4884d39c57e6dfb90c7eac68"
+    },
+    {
+      "path": "hardware/cad/Rpi components/Strait Headers.SLDPRT",
+      "source": "Rpi components/Strait Headers.SLDPRT",
+      "bytes": 1073959,
+      "sha256": "dc84164f30ea0345a99abe5f0f05ec6fb856e52ab99ebfef394fe91672e97878",
+      "git_blob_sha": "2108edaaa1bbe7e12a5eaa7ba4fe15346e7276c3"
+    },
+    {
+      "path": "hardware/cad/Rpi components/te_1-1734248-5.sldprt",
+      "source": "Rpi components/te_1-1734248-5.sldprt",
+      "bytes": 565923,
+      "sha256": "984c60bd55b3743371877adb9a612e04913721f09183a2927b802dcb037f3662",
+      "git_blob_sha": "18dbd6ee0bc161ca5ac95da826ad62435c27aeb3"
+    },
+    {
+      "path": "hardware/cad/Same_Sky_CES-703116-28PM.SLDPRT",
+      "source": "Same_Sky_CES-703116-28PM.SLDPRT",
+      "bytes": 695027,
+      "sha256": "50e396ef3a298484e8be4b4bf0ecb3ec943ba3e242ccb5deaef29c6a6d2cb13e",
+      "git_blob_sha": "566178eddd9f31c881ddfb2b11c06682d255fdfe"
+    },
+    {
+      "path": "hardware/cad/seeed-studio-respeaker-v2-1.snapshot.2/seeedstudio_respeaker_v1.2.png",
+      "source": "seeed-studio-respeaker-v2-1.snapshot.2/seeedstudio_respeaker_v1.2.png",
+      "bytes": 356696,
+      "sha256": "8a38e496ed0bcdf0be4ff93208503d5d12f257db26ebfddcb3c4418b22efadc1",
+      "git_blob_sha": "201aeb460da079286dbd47a47ac5b4e04aeca8d2"
+    },
+    {
+      "path": "hardware/cad/seeed-studio-respeaker-v2-1.snapshot.2/seeedstudio_respeaker_v2.step",
+      "source": "seeed-studio-respeaker-v2-1.snapshot.2/seeedstudio_respeaker_v2.step",
+      "bytes": 3864154,
+      "sha256": "74855164ae2ea7dd530678ee7c3557ebca59d6458d1b01cf6bb82fb53f3b4889",
+      "git_blob_sha": "adbf5a1c8bf8d32799847e8710879042f7f8f99e"
+    },
+    {
+      "path": "hardware/cad/SG90 - Micro Servo 9g - Tower Pro.SLDASM",
+      "source": "SG90 - Micro Servo 9g - Tower Pro.SLDASM",
+      "bytes": 2482311,
+      "sha256": "f613b0e07b98138cce62523a8c730ba3ae352e507f1098acb1cf7ed3e528d802",
+      "git_blob_sha": "798b271bc981e2f1406053360afddf684d6ec5a0"
+    },
+    {
+      "path": "hardware/cad/SG90 - Micro Servo 9g - Tower Pro.SLDPRT",
+      "source": "SG90 - Micro Servo 9g - Tower Pro.SLDPRT",
+      "bytes": 2456839,
+      "sha256": "7d6581855eca37e9a77e52b4371ae10cb29a680a0a6cf4d9e604d6b1b18d7ce6",
+      "git_blob_sha": "8f213553e0dc26ecb3c4bf2e4d27d99d232d59e6"
+    },
+    {
+      "path": "hardware/cad/Talking_Robot_Electronics.SLDASM",
+      "source": "Talking_Robot_Electronics.SLDASM",
+      "bytes": 15719729,
+      "sha256": "3e4dfaa4c963300a9d8a2efe5c675b51677c33f8f9ee80bdb32f65b756101004",
+      "git_blob_sha": "fb02da7a2105d4cf5c0b247bc4e1695c1d4e6918"
+    },
+    {
+      "path": "hardware/cad/Talking_Robot_Electronics.step",
+      "source": "Talking_Robot_Electronics.step",
+      "bytes": 553829,
+      "sha256": "fb275dd94a17aa5903982505439af2a7e65fd97f09e7babf0902baa39413f467",
+      "git_blob_sha": "b436717e122d0004126f11169ebe8dc9c621944f"
+    },
+    {
+      "path": "hardware/cad/Talking_Robot_Electronics_Master.SLDPRT",
+      "source": "Talking_Robot_Electronics_Master.SLDPRT",
+      "bytes": 40254015,
+      "sha256": "1e829c8ceac74982ff1120bcff3718559f0f5c7a46c5e2f54b4f90e2b2370a48",
+      "git_blob_sha": "3d194c59ed865d28af3ac9c32222edf6ea34ca83"
+    }
+  ],
+  "excluded": [
+    "raspberry-pi-3-model-b-reference-design-solidworks-cad-rpi-raspberrypi-raspberry-pi-1.snapshot.83 (1).zip",
+    "raspberry-pi-3-model-b-reference-design-solidworks-cad-rpi-raspberrypi-raspberry-pi-1.snapshot.83.zip",
+    "ReSpeaker 2-Mics Pi HAT.stl/__MACOSX/._ReSpeaker 2-Mics Pi HAT.stl",
+    "ReSpeaker 2-Mics Pi HAT.stl.zip",
+    "ReSpeaker 2-Mics Pi HAT.zip",
+    "Rpi components/~$Raspberry Pi 3157.sldprt",
+    "seeed-studio-respeaker-v2-1.snapshot.2.zip",
+    "~$100SP1T1B1M1QEH.SLDPRT",
+    "~$54-00063 (1).SLDASM",
+    "~$54-00063.SLDPRT",
+    "~$815.SLDPRT",
+    "~$Assem.SLDASM",
+    "~$Base.SLDPRT",
+    "~$Body.SLDPRT",
+    "~$Driver_Holder.SLDPRT",
+    "~$electronics insert.SLDPRT",
+    "~$Head.SLDPRT",
+    "~$Head_Panel.SLDPRT",
+    "~$Market_Bot_Master.SLDPRT",
+    "~$Mask_Eyes.SLDPRT",
+    "~$Motor_Adapter.SLDPRT",
+    "~$Motor_Adapter_ARMs.SLDPRT",
+    "~$Motor_Mount.SLDPRT",
+    "~$OLED 128 x 32 Display Assembly.SLDPRT",
+    "~$PCA9685_Servo_Controller_Board.SLDPRT",
+    "~$Perf.SLDPRT",
+    "~$Power Clip.SLDPRT",
+    "~$Raspberry Pi 3.SLDASM",
+    "~$ReSpeaker 2-Mics Pi HAT.SLDPRT",
+    "~$Same_Sky_CES-703116-28PM.SLDPRT",
+    "~$SG90 - Micro Servo 9g - Tower Pro.SLDPRT",
+    "~$Talking_Robot_Electronics.SLDASM"
+  ],
+  "notes": [
+    "Source folder structure and file bytes preserved.",
+    "ZIP downloads omitted because expanded reference folders are included; two identical Raspberry Pi ZIP downloads omitted.",
+    "SOLIDWORKS lock files and macOS metadata omitted.",
+    "Assembly references and rebuild require verification in SOLIDWORKS."
+  ]
+}
