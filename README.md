@@ -2,6 +2,8 @@
 
 An offline marketing study companion for the existing Raspberry Pi 3, ReSpeaker 2-Mics HAT V2, two 128x32 SSD1306 eyes, and three positional SG90 servos on a PCA9685. The microphones, speaker, eyes, and servo wiring stay as built.
 
+[Watch the demo video](docs/media/Lamb_Noah.MOV)
+
 ## Behavior
 
 | After application initialization | Eyes | Head, channel 0 | Arms, channels 1 and 2 |
