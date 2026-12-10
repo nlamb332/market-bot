@@ -23,7 +23,7 @@ The BOM records historical and revised parts separately. In particular, the curr
 
 1. With electronics disconnected, verify selector isolation, polarity, and both regulator outputs. Confirm the regulators' permitted input range with the actual wall/battery source.
 2. Connect the Pi/HAT and I2C peripherals. Check the [pin table](wiring.md#signal-connections) before connecting the separate servo rail.
-3. Run `.venv/bin/python -m market_bot --doctor` after [Pi setup](../../README.md#install-on-the-pi). An address marked `UU` can already be owned by the kernel driver.
+3. Run `.venv/bin/python -m market_bot --doctor` after [Pi setup](../../docs/operations.md#install-on-the-pi). An address marked `UU` can already be owned by the kernel driver.
 4. Stop the service before testing one servo at a time; calibrate neutral, direction, pulse range, and mechanical limits before full animation.
 
 The speaker connects across the HAT's two speaker outputs. Both are active outputs; neither speaker lead is circuit ground.

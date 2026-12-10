@@ -1,6 +1,6 @@
 # Firmware / Raspberry Pi software
 
-[Project](../README.md) | [Mechanical model](../hardware/README.md) | [Electronics and wiring](../hardware/electronics/README.md)
+[Project](../README.md) | [Mechanical model](../hardware/README.md) | [Electronics and wiring](../hardware/electronics/README.md) | [Operations guide](../docs/operations.md)
 
 Market Bot runs a Python application on Raspberry Pi OS. The application controls the PCA9685 and SSD1306 devices; there is no separate microcontroller firmware image to flash.
 
@@ -29,7 +29,7 @@ bash scripts/setup_pi.sh
 .venv/bin/python -m market_bot --doctor
 ```
 
-Verify the [wiring](../hardware/electronics/wiring.md), then follow [joint calibration](../README.md#joint-limits-and-physical-validation) before running animation. The versioned defaults use head/arm channels 0/1/2, a 90-degree neutral, and commanded 45-135 degree limits. Actual safe travel depends on the assembled mechanism and pulse calibration. `config/robot.json` on the Pi is the active local configuration.
+Verify the [wiring](../hardware/electronics/wiring.md), then follow [joint calibration](../docs/operations.md#joint-limits-and-physical-validation) before running animation. The versioned defaults use head/arm channels 0/1/2, a 90-degree neutral, and commanded 45-135 degree limits. Actual safe travel depends on the assembled mechanism and pulse calibration. `config/robot.json` on the Pi is the active local configuration.
 
 ```bash
 .venv/bin/python -m market_bot --once --diagnostic-transcripts
@@ -39,12 +39,11 @@ Say "Hello Market Bot", wait for acknowledgement, then ask "Tell me about positi
 
 ## Detailed operations
 
-- [Installation and model setup](../README.md#install-on-the-pi)
-- [Applying a full release to an existing Pi](../README.md#apply-a-full-release-to-an-existing-pi-installation)
-- [Joint limits and calibration](../README.md#joint-limits-and-physical-validation)
-- [Speech and recognition checks](../README.md#voice-and-recognition-checks)
-- [Editing categories and lessons](../README.md#editable-categories-and-answers)
-- [Boot service](../README.md#automatic-startup)
-- [Validation notes](../VALIDATION.md)
+- [Installation and model setup](../docs/operations.md#install-on-the-pi)
+- [Updating an existing installation](../docs/operations.md#update-an-existing-installation-from-a-release-archive)
+- [Joint limits and calibration](../docs/operations.md#joint-limits-and-physical-validation)
+- [Speech and recognition checks](../docs/operations.md#voice-and-recognition-checks)
+- [Editing categories and lessons](../docs/operations.md#editable-categories-and-answers)
+- [Boot service](../docs/operations.md#automatic-startup)
 
 Speech models, generated audio, caches, local configuration, and the Python virtual environment are generated/installed locally and excluded from Git. Updating the CAD does not require reflashing or changing the Pi software.

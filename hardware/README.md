@@ -30,7 +30,7 @@ The print package includes STEP exports of the base, body, electronics insert, h
 
 `Print_Package/Arm_Body_Head.gcode.3mf` is a sliced printer project. The other 3MFs also contain slicer project data. Check printer, material, scale/units, orientation, supports, and machine instructions in your own slicer before printing. These files do not establish a universal printer setup, print quantity, or verified fit. Confirm part counts against the assembly.
 
-Center the three servos using the [software commissioning instructions](../README.md#joint-limits-and-physical-validation) before installing horns. Check mechanical clearance throughout the calibrated joint range. Match component dimensions and connector openings to the installed electronics.
+Center the three servos using the [software commissioning instructions](../docs/operations.md#joint-limits-and-physical-validation) before installing horns. Check mechanical clearance throughout the calibrated joint range. Match component dimensions and connector openings to the installed electronics.
 
 ## Reference-model differences
 
