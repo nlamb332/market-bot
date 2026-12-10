@@ -5,3 +5,6 @@
 
 # Preserve imported CAD and slicer project bytes, including existing line endings.
 hardware/cad/** -text
+*.gif binary
+*.mp4 binary
+*.xlsx binary

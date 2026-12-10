@@ -3,7 +3,7 @@
   "content_note": "Noah's condensed, reviewed lessons. Values and bucket keys are imported verbatim from the Lessons tab.",
   "source_document": {
     "path": "docs/Market_Bot_Lessons_and_Buckets.xlsx",
-    "sha256": "62298dd404b4368636cb1544cd281e80c1bc0b7c0360cf863f1b9f5f3d7c28be",
+    "sha256": "29419c62b1c1fb543d9c3abb0cca96ee413cc5b0ddea18e37069898f89e6e3b3",
     "sheet": "Lessons"
   },
   "identity_triggers": [
